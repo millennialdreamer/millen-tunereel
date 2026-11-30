@@ -73,7 +73,7 @@ Exit code 0 means no hard fault failed. It does not mean "publishable": the self
 - Built from a few dozen test previews by one author. Fewer than ten were listened to and commented on by a person. Most numbers are starting values with one or two samples behind them, and are marked as such.
 - The agent cannot hear. The tools measure mechanical faults only (speech masked by music, unstable levels, loudness). Whether the music *fits* is for a person to judge.
 - English is the main interface and the authoritative documentation. Inside, the measuring code works in Chinese (file names, identifiers, output file suffixes). Sentences the translation catalog does not cover are printed in Chinese rather than guessed at: on the author's test films that is about four in ten of the self-check's explanatory sentences.
-- Tested on one Mac. Real films have not been scored on Windows or Linux. Long videos (half an hour and more) are read into memory whole.
+- Real films have been scored on one Mac only. The offline test suites and the `demo` run also pass in CI on Linux, Windows and macOS; no real film has been scored there. Long videos (half an hour and more) are read into memory whole.
 - "Which songs does this audience recognise" has been exercised mostly for Chinese-speaking audiences. For English, Japanese, Korean and Spanish it has only been shown to return data.
 - If many people use the recognition-first direction, their videos will converge on the same well-known tracks. The used-songs list only prevents repeats within your own projects.
 
