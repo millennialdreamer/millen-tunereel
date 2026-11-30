@@ -8,6 +8,7 @@ reactions/
 *.mp3
 *.wav
 *.mp4
+!docs/demo/*.mp4
 *.歌词.json
 *.量.json
 *.analysis.json

@@ -33,6 +33,9 @@ _SHEET = ("lay", "check", "preview")
 _SHEET_USAGE = {"en": "usage: python bgm.py {0} <cue_sheet.json>\n\n{1}\nThe cue sheet format is in references/07_cue_sheet_format.md.",
                 "zh": "用法：python bgm.py {0} <编排单.json>\n\n{1}\n编排单怎么写见 zh/references/07_编排单格式.md。",
                 "ja": "使い方: python bgm.py {0} <cue_sheet.json>\n\n{1}\nキューシートの書き方は ja/references/07_cue_sheet_format.md を参照。"}
+_MISSING = {"en": "Python package \"{0}\" is not installed. Run: pip install -r requirements.txt",
+            "zh": "缺 Python 包「{0}」。先跑：pip install -r requirements.txt",
+            "ja": "Python パッケージ「{0}」がインストールされていません。実行: pip install -r requirements.txt"}
 _UNKNOWN = {"en": "unknown command: {0}", "zh": "没有这个命令：{0}", "ja": "不明なコマンド: {0}"}
 
 
@@ -81,6 +84,9 @@ def main(argv=None):
     _hide_non_ascii_options()
     try:
         runpy.run_module(module, run_name="__main__", alter_sys=True)
+    except ModuleNotFoundError as exc:                  # a dependency is missing: say what to run, no traceback
+        if not exc.name or exc.name.split(".")[0] in {name for name, _ in COMMANDS.values()} | {"common", "config", "i18n"}: raise
+        print(_MISSING[i18n.lang()].format(exc.name), file=sys.stderr); return 1
     except SystemExit as exc:
         if isinstance(exc.code, str):
             print(exc.code, file=sys.stderr); return 1

@@ -114,7 +114,7 @@ def analyze_visual_sections(metrics_per_second, cut_times_s, duration_s):
             before, after = X[i - w:i].mean(axis=0), X[i:i + w].mean(axis=0); changes = []
             for j, (increase_id, decrease_id) in enumerate([("brighter", "darker"), ("more_saturated", "less_saturated"), ("more_motion", "less_motion"), ("denser_cuts", "sparser_cuts")]):
                 if abs(after[j] - before[j]) >= 0.8: changes.append(t(f"analyze_video.change_{increase_id}" if after[j] > before[j] else f"analyze_video.change_{decrease_id}"))
-            out.append({"time_s": round(time_s, 2), "change_description": "、".join(changes) or t("analyze_video.change_overall"), "strength": round(float(nov[i]), 2)})
+            out.append({"time_s": round(time_s, 2), "change_description": t("common.list_separator").join(changes) or t("analyze_video.change_overall"), "strength": round(float(nov[i]), 2)})
     return out
 
 
@@ -224,7 +224,7 @@ def analyze_video(path, subtitle_path=None, output_dir=None, make_contact_sheets
     if audio_shortfall_s is not None and audio_shortfall_s > 1.0:
         res["audio_track_shortfall_s"] = audio_shortfall_s
         res["review_first"] = t("analyze_video.audio_shortfall", seconds=str(audio_shortfall_s))
-        print("！" + res["review_first"])
+        print(t("common.alert", text=res["review_first"]))
     save(res, os.path.join(output_dir, "video_analysis.json"))
     return res, output_dir
 
@@ -244,7 +244,7 @@ if __name__ == "__main__":
     if pace.get("beat_cut_editing") is not None:
         beat_note = t("analyze_video.on_beat", bpm=str(pace["best_fit_tempo_bpm"])) if pace["beat_cut_editing"] else t("analyze_video.not_on_beat")
         print(t("analyze_video.pace_summary", cuts_per_minute=str(pace["cuts_per_minute"]), beat_note=beat_note, alignment=str(pace["alignment_strength"]), random_median=str(pace["random_alignment_baseline"]["median"]), random_high=str(pace["random_alignment_baseline"]["p95"])))
-    if r["visual_breathing_points"]: print(t("analyze_video.visual_summary", points="、".join(f"{x['time_s']}s（{x['change_description']}）" for x in r["visual_breathing_points"])))
+    if r["visual_breathing_points"]: print(t("analyze_video.visual_summary", points=t("common.list_separator").join(t("analyze_video.visual_point", time=x["time_s"], change=x["change_description"]) for x in r["visual_breathing_points"])))
     if isinstance(r["dialogue"], list):
         print(t("analyze_video.dialogue_summary", lines=str(r["dialogue_line_count"]), share=f"{r['speech_ratio']:.0%}", units_per_second=str(r["text_units_per_second_speech"]), gap_count=str(len(r["speech_gaps_over_3_s"]))))
     else:

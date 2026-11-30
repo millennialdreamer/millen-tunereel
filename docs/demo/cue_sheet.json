@@ -1,0 +1,15 @@
+{
+  "film": "film.mp4",
+  "song": "tracks/sneaky_snitch.mp3",
+  "direction": "fit-first",
+  "film_type": "no_dialogue",
+  "original_audio": "mute",
+  "segments": [
+    {"film_start": 0, "film_end": 30.87, "song_start": 1.38,
+     "why": "The sneaking half. Song start is set so that the phrase gap the analysis found at 32.25 s lands where the music stops."},
+    {"film_start": 32.37, "film_end": 70.0, "song_start": 98.5,
+     "why": "Back in on the zap, from a phrase start, so the track reaches its own ending (133.5 s) under the credits instead of being faded."}
+  ],
+  "key_moment": 32.37,
+  "out": "scored.mp4"
+}

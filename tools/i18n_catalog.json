@@ -505,6 +505,224 @@
 "status",
 "strongest_repeat_class"
 ],
+"labels": {
+"hard_faults": {
+"en": "hard fault",
+"ja": "機械的な欠陥"
+},
+"warnings": {
+"en": "reminder",
+"ja": "注意"
+},
+"pairing": {
+"en": "fit",
+"ja": "組み合わせ"
+},
+"design_checks": {
+"en": "design",
+"ja": "設計"
+},
+"source_off": {
+"en": "off",
+"ja": "オフ"
+},
+"fetched": {
+"en": "fetched",
+"ja": "取得済み"
+},
+"cached": {
+"en": "cached",
+"ja": "キャッシュ使用"
+},
+"search_only": {
+"en": "search only",
+"ja": "検索のみ"
+},
+"no_match": {
+"en": "no match",
+"ja": "該当なし"
+},
+"not_downloaded": {
+"en": "not downloaded",
+"ja": "未ダウンロード"
+},
+"fetch_failed": {
+"en": "fetch failed",
+"ja": "取得失敗"
+},
+"not_found": {
+"en": "not found",
+"ja": "なし"
+},
+"read": {
+"en": "read",
+"ja": "読み取り済み"
+},
+"auto_detected": {
+"en": "auto-detected",
+"ja": "自動検出"
+},
+"self_detected": {
+"en": "self-detected",
+"ja": "自動判定"
+},
+"from_cue_sheet": {
+"en": "from the cue sheet",
+"ja": "キューシートの指定"
+},
+"follow_dialogue": {
+"en": "follows dialogue",
+"ja": "セリフに追従"
+},
+"fixed_level": {
+"en": "fixed level",
+"ja": "固定レベル"
+},
+"music_focus": {
+"en": "music leads",
+"ja": "音楽が主役"
+},
+"live_sound_leads": {
+"en": "live sound leads",
+"ja": "現場音が主役"
+},
+"same_loudness_as_original": {
+"en": "same loudness as the original audio",
+"ja": "元の音声と同じ音量"
+},
+"phone_audible_band": {
+"en": "phone-audible band only (above 200 Hz)",
+"ja": "スマートフォンで聞こえる帯域のみ（200 Hz 以上）"
+},
+"full_range": {
+"en": "full range",
+"ja": "全帯域"
+},
+"mute": {
+"en": "mute",
+"ja": "消す（mute）"
+},
+"keep": {
+"en": "keep",
+"ja": "残す（keep）"
+},
+"whole_segment": {
+"en": "whole_segment",
+"ja": "区間ごと（whole_segment）"
+},
+"per_line": {
+"en": "per_line",
+"ja": "セリフごと（per_line）"
+},
+"drama": {
+"en": "drama",
+"ja": "ドラマ（drama）"
+},
+"voiceover": {
+"en": "voiceover",
+"ja": "ナレーション（voiceover）"
+},
+"no_dialogue": {
+"en": "no_dialogue",
+"ja": "セリフなし（no_dialogue）"
+},
+"netease": {
+"en": "NetEase Cloud Music",
+"ja": "NetEase Cloud Music"
+},
+"bilibili": {
+"en": "Bilibili",
+"ja": "bilibili"
+},
+"wikipedia": {
+"en": "Wikipedia",
+"ja": "Wikipedia"
+},
+"niconico": {
+"en": "Niconico Pedia",
+"ja": "ニコニコ大百科"
+},
+"knowyourmeme": {
+"en": "Know Your Meme",
+"ja": "Know Your Meme"
+},
+"Japanese": {
+"en": "Japanese",
+"ja": "日本語"
+},
+"Korean": {
+"en": "Korean",
+"ja": "韓国語"
+},
+"Chinese": {
+"en": "Chinese",
+"ja": "中国語"
+},
+"Russian": {
+"en": "Russian",
+"ja": "ロシア語"
+},
+"Arabic": {
+"en": "Arabic",
+"ja": "アラビア語"
+},
+"Thai": {
+"en": "Thai",
+"ja": "タイ語"
+},
+"Hindi": {
+"en": "Hindi",
+"ja": "ヒンディー語"
+},
+"Vietnamese": {
+"en": "Vietnamese",
+"ja": "ベトナム語"
+},
+"other": {
+"en": "other",
+"ja": "その他"
+},
+"English": {
+"en": "English",
+"ja": "英語"
+},
+"Spanish": {
+"en": "Spanish",
+"ja": "スペイン語"
+},
+"Portuguese": {
+"en": "Portuguese",
+"ja": "ポルトガル語"
+},
+"French": {
+"en": "French",
+"ja": "フランス語"
+},
+"German": {
+"en": "German",
+"ja": "ドイツ語"
+},
+"Indonesian": {
+"en": "Indonesian",
+"ja": "インドネシア語"
+},
+"Italian": {
+"en": "Italian",
+"ja": "イタリア語"
+},
+"Turkish": {
+"en": "Turkish",
+"ja": "トルコ語"
+},
+"United Kingdom": {
+"en": "United Kingdom",
+"ja": "イギリス"
+},
+"United States": {
+"en": "United States",
+"ja": "アメリカ"
+}
+},
 "messages": {
 "analyze_track.fullness_note": {
 "zh": "每一帧里离最强不到 30 dB 的频带占多少（%）。尺子见 04_质感词典.md 第七节；量不出性格",
@@ -1808,7 +2026,7 @@
 },
 "fetch.reason_requested_version": {
 "zh": "是要的版本「{term}」",
-"en": "Matches the requested version「{term}」",
+"en": "Matches the requested version \"{term}\"",
 "ja": "指定されたバージョン「{term}」に合う"
 },
 "fetch.reason_same_duration": {
@@ -2328,7 +2546,7 @@
 },
 "lyrics.summary": {
 "zh": "《{track}》{artist}｜歌词库 {lyrics_duration} 秒，音频 {audio_duration} 秒，差 {difference}｜{reliability}｜{line_count} 句",
-"en": "《{track}》{artist} | lyrics database {lyrics_duration} seconds, audio {audio_duration} seconds, difference {difference} | {reliability} | {line_count} lines",
+"en": "\"{track}\" {artist} | lyrics database {lyrics_duration} seconds, audio {audio_duration} seconds, difference {difference} | {reliability} | {line_count} lines",
 "ja": "《{track}》{artist}｜歌詞データベース {lyrics_duration} 秒、音声 {audio_duration} 秒、差 {difference} 秒｜{reliability}｜{line_count} 行"
 },
 "lyrics.unreliable": {
@@ -3015,6 +3233,16 @@
 "zh": "  ⚠ {warning}",
 "en": "  ⚠ {warning}",
 "ja": "  ⚠ {warning}"
+},
+"common.alert": {
+"zh": "！{text}",
+"en": "! {text}",
+"ja": "！{text}"
+},
+"analyze_video.visual_point": {
+"zh": "{time}s（{change}）",
+"en": "{time}s ({change})",
+"ja": "{time}s（{change}）"
 }
 }
 }

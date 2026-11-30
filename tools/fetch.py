@@ -31,6 +31,7 @@ EXCLUDED_VERSION_TERMS = ["cover", "翻唱", "カバー", "live", "现场", "現
 CLICKBAIT_TITLE_TERMS = ["纯享", "歌手20", "好声音", "没想到", "才叫", "王炸", "一开口", "开口跪", "听哭", "惊艳", "太好听", "原来是", "竟然", "居然", "翻唱", "挑战", "模仿", "改编", "演奏", "弹唱", "reaction", "cover", "performed by", "plays", "演唱会", "合唱"]  # Terms matching external video titles.
 AUTHOR_CREDIT_SUFFIX_PATTERN = r"(作曲|作词|编曲|改编|并演奏|演奏|演唱|指挥|本人|钢琴|吉他|名下录音).*$"  # Chinese credit phrases found in external artist strings.
 ARTIST_PARENTHESIS_PATTERN = r"[（(]([^（）()]+)[）)]"  # Parenthesized alternate artist spellings in external metadata.
+ARTIST_ALTERNATE_SPLIT_PATTERN = r"[、,]"  # Separators between alternate spellings inside the parentheses.
 ARTIST_CREDIT_SPLIT_PATTERN = r"[，,；;、/／]"  # Separators used in external artist credits.
 ARTIST_CREDIT_ROLE_STRIP_PATTERN = r"[（(].*?[）)]"  # Parenthetical roles in external artist credits.
 SEARCH_NORMALIZATION_PATTERN = r"[\s\-'_\"“”‘’·・,，.。!！?？()（）\[\]【】]+"  # Punctuation variants in external search text.
@@ -49,7 +50,7 @@ def get_artist_variants(artist):
     with role words removed, then no artist."""
     out = [artist.strip()] if artist.strip() else []
     for match in re.findall(ARTIST_PARENTHESIS_PATTERN, artist):
-        out.append(match.split("、")[0].split(",")[0].strip())
+        out.append(re.split(ARTIST_ALTERNATE_SPLIT_PATTERN, match)[0].strip())
     head = re.split(ARTIST_CREDIT_SPLIT_PATTERN, artist)[0]
     head = re.sub(ARTIST_CREDIT_ROLE_STRIP_PATTERN, "", head)
     head = re.sub(AUTHOR_CREDIT_SUFFIX_PATTERN, "", head).strip()

@@ -249,10 +249,10 @@ if __name__ == "__main__":
     print(t("analyze_track.summary", duration=r["duration_s"], tempo=r["tempo_bpm"], melody=r["melody_entry_s"], loudest=r["loudest_point_s_smoothed_8_s"], variation=r["variation_db"], vocals=r.get("vocal_ratio", r.get("vocals")), headroom=r["headroom_use_estimate"]))
     section_text = "  ".join(t("analyze_track.section_item", label=i18n.display(s["class_label"], "class_label"), start=f"{s['start']:.0f}", end=f"{s['end']:.0f}", loudness=f"{s['loudness_db']:.0f}", fullness=s.get("fullness")) for s in r["sections"])
     print(t("analyze_track.sections", sections=section_text))
-    starts = "、".join(f"{s['start']:.1f}s" for s in r["strongest_repeat_sections"])
+    starts = t("common.list_separator").join(f"{s['start']:.1f}s" for s in r["strongest_repeat_sections"])
     print(t("analyze_track.strongest_sections", label=i18n.display(r["strongest_repeat_class"], "strongest_repeat_class"), starts=starts))
     print(t("analyze_track.phrase_gaps", count=len(r["phrase_gaps_s"])))
     q = r.get("texture") or {}
     if q: print(t("analyze_track.texture", roughness=q["roughness"], centroid=q["spectral_centroid_hz"], high=f"{q['high_frequency_ratio']:.1%}", percussive=f"{q['percussive_ratio']:.0%}", low=f"{q['low_frequency_ratio_below_120_hz']:.0%}", phone=r.get("phone_loss_db")))
-    rising = "、".join(t("analyze_track.rising_item", time=f"{x['time_s']:.1f}", trim=x["trim_s"], from_db=f"{x['from_db']:.0f}", to_db=f"{x['to_db']:.0f}") for x in r["rising_boundaries"]) or t("analyze_track.none")
+    rising = t("common.list_separator").join(t("analyze_track.rising_item", time=f"{x['time_s']:.1f}", trim=x["trim_s"], from_db=f"{x['from_db']:.0f}", to_db=f"{x['to_db']:.0f}") for x in r["rising_boundaries"]) or t("analyze_track.none")
     print(t("analyze_track.rising_boundaries", boundaries=rising))

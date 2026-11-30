@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Demo on a real film** (`docs/demo/`): seventy seconds of the open film *Caminandes 2: Gran Dillama* (CC BY 3.0) scored with "Sneaky Snitch" by Kevin MacLeod (CC BY 4.0), next to the film's own soundtrack, with the cue sheet, the self-check output in three languages and a list of what the demo does not show.
+- English and Japanese output no longer shows internal tokens where a label reads better: check categories (`hard fault`, `reminder`, `fit`, `design`), statuses, source and language names. Values you write in a cue sheet keep their token (in Japanese: label plus token).
+- English output no longer contains full-width punctuation (list separators, brackets); `check_i18n.py` now rejects it in code and in English messages.
+- A missing Python package is reported in one line with the command to run, instead of a traceback.
+
 ## v0.12 (2026-11-30)
 
 The tools are now written in English, every message exists in three languages, and the licence is MIT.

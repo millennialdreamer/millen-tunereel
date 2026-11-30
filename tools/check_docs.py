@@ -16,6 +16,7 @@ TRIPLES = [
     ("README.md", "README.zh.md", "README.ja.md"),
     ("UPDATING.md", "zh/更新办法.md", "ja/UPDATING.md"),
     ("CONTRIBUTING.md", "zh/CONTRIBUTING.zh.md", "ja/CONTRIBUTING.ja.md"),
+    ("docs/demo/README.md", "docs/demo/README.zh.md", "docs/demo/README.ja.md"),
     ("tools/README.md", "zh/tools/README.md", "ja/tools/README.md"),
     ("references/01_method.md", "zh/references/01_方法论.md", "ja/references/01_method.md"),
     ("references/02_sound_worlds.md", "zh/references/02_声音世界包.md", "ja/references/02_sound_worlds.md"),

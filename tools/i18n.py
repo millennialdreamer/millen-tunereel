@@ -67,7 +67,7 @@ def catalog():
     keys = raw.get("keys", {}); values = raw.get("values", {})
     _cat = {"keys": keys, "keys_back": {zh: en for en, zh in keys.items()},
             "values": values, "values_back": {zh: en for en, zh in values.items()},
-            "enum": set(raw.get("enum_keys", [])), "messages": raw.get("messages", {})}
+            "enum": set(raw.get("enum_keys", [])), "messages": raw.get("messages", {}), "labels": raw.get("labels", {})}
     return _cat
 
 
@@ -143,9 +143,10 @@ def unknown_fields(path):
 
 def display(value, field=None):
     """An enum value or field name as this language shows it (for printing one on its own)."""
-    if lang() != "zh" or not isinstance(value, str): return value
+    if not isinstance(value, str): return value
     c = catalog()
     if field is not None and field not in c["enum"]: return value
+    if lang() != "zh": return c["labels"].get(value, {}).get(lang(), value)      # en/ja: a readable label where one exists
     return c["values"].get(value, c["keys"].get(value, value))
 
 

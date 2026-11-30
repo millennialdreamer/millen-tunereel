@@ -17,6 +17,7 @@ import ast, glob, json, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = re.compile(r"[぀-ヿ㐀-鿿]")
+WIDE = re.compile(r"[\u3000-\u303f\uff00-\uffef]")          # full-width punctuation: wrong in English output
 OWN_TEXT = ("bgm.py", "demo.py", "i18n.py")           # carry their own three-language text or aliases
 
 
@@ -41,7 +42,7 @@ def scan(path):
                 calls.append((n.lineno, n.args[0].value, kws))
             else:
                 calls.append((n.lineno, None, None))
-        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and CJK.search(n.value) and id(n) not in allowed and id(n) not in docs and not n.value.startswith("--"):      # "--观众": an option alias kept for old users
+        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and (CJK.search(n.value) or WIDE.search(n.value)) and id(n) not in allowed and id(n) not in docs and not n.value.startswith("--"):      # "--观众": an option alias kept for old users
             stray.append((n.lineno, n.value[:60]))
     return calls, stray
 
@@ -56,6 +57,11 @@ def check(directory=HERE):
         missing = [L for L in ("en", "zh", "ja") if not str(m.get(L, "")).strip() and m.get("zh", "x") != ""]
         if missing: problems.append(f"message {mid}: no text for {', '.join(missing)}")
         elif len({tuple(placeholders(m[L])) for L in ("en", "zh", "ja")}) > 1: problems.append(f"message {mid}: the three languages use different placeholders")
+        if WIDE.search(str(m.get("en", ""))): problems.append(f"message {mid}: full-width punctuation in the English text")
+    for token, label in cat.get("labels", {}).items():       # how en/ja show an enum value on its own
+        if token not in cat["values"]: problems.append(f"label {token!r}: not a known value")
+        if not all(str(label.get(L, "")).strip() for L in ("en", "ja")): problems.append(f"label {token!r}: needs en and ja")
+        if WIDE.search(str(label.get("en", ""))): problems.append(f"label {token!r}: full-width punctuation in the English text")
     for path in sorted(glob.glob(os.path.join(directory, "*.py"))):
         name = os.path.basename(path)
         if name.startswith("test_"): continue           # tests call unknown ids on purpose

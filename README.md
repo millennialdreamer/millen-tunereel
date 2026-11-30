@@ -28,6 +28,10 @@ It does **not** generate music, and it does not hand you a list to choose from. 
 - A first pass before an editor listens: the hard faults are already measured, so the listening can be about whether it fits.
 - Pipelines that make many videos, as long as a person stays at the publish step.
 
+## Hear it on a real film
+
+Seventy seconds of the open film *Caminandes 2*, scored by the skill from three tracks that may be redistributed: [the result](docs/demo/caminandes2_scored.mp4), [the film's own soundtrack for comparison](docs/demo/caminandes2_original.mp4), and [how the run went](docs/demo/README.md): which track it named and why, the one place it stopped the music, what the self-check printed, and what the demo does not show.
+
 ## Try it in two minutes
 
 No network, no model, no real music: this only proves the install works.
@@ -112,6 +116,7 @@ By default the tools read only Wikipedia (official API) and, for timed lyrics, L
 | `references/` | Method notes, about 30 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
 | `tools/` | `bgm.py` and the tools behind it: analyse the cut, look up reactions to a song, analyse a track, lay music under the film, self-check. See [`tools/README.md`](tools/README.md) |
 | `templates/` | Empty templates: taste profile, project config, used-songs list, track brief |
+| `docs/demo/` | A real run on an open film: the scored result, the original for comparison, the cue sheet, and what the self-check said |
 | `zh/`, `ja/` | The same documents in Chinese and Japanese |
 | `UPDATING.md`, `CONTRIBUTING.md` | How to keep the notes current, and how to contribute |
 

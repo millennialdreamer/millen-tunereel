@@ -29,7 +29,7 @@ The fields used below are: `film`（片）, `song`（歌）, `segments`（段）
        "speed"      1.03 = 3% faster, without changing pitch. Use only to line the beat up with the edit: up to 3% is safe, 3–5% gets a warning, and over 5% is easy to hear. Write "song_start" in seconds of the original song
        "fade_in_s" "fade_out_s" (seconds)
        "gain_db"    make this segment several dB louder or quieter than the others. Note: in a segment with dialogue, the tightest dialogue line sets the final level, so the gain may not be audible
-       "steps": [{"at_s": 47.3, "ramp_s": 2.5, "drop_db": 4, "why": "换场"}]
+       "steps": [{"at_s": 47.3, "ramp_s": 2.5, "drop_db": 4, "why": "scene change"}]
                     deliberately change by one level gradually here. "why" is a note for people and AI; the tools do not read or use it. "at_s" is the moment the change is finished; the transition is made during the preceding "ramp_s" seconds.
                     If "drop_db" is omitted, the next level is set by its own dialogue lines (it may not drop). A negative number means raise it (only when dialogue does not hold it down)
      To skip part of a song: set the next segment's "film_start" to the previous segment's "film_end" (no gap), and set "song_start" to the jump destination → an automatic cross-seam is made ("seam_s" defaults to 0.3).
