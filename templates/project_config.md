@@ -7,7 +7,7 @@ How to use: One series, one account, or one client counts as one project. Copy t
 |---|---|
 | What kind of film (subject, duration, landscape or portrait) | |
 | Intended audience (language, region, platform) | |
-| Film type (片型) (drama (戏) / voiceover (口播) / no-dialogue (无台词)) | |
+| Film type (片型) (drama (scripted scenes with dialogue; 戏) / voiceover (talk from start to end; 口播) / no-dialogue (无台词)) | |
 | Default direction (fit-first (契合向) / recognition-first (流量向)) | |
 
 ## Sound world (声音世界)
@@ -32,7 +32,7 @@ How to use: One series, one account, or one client counts as one project. Copy t
 - Steps required before release (review, acknowledgement, client approval):
 - Whose approval means it may be released:
 
-## Films actually completed under this project
+## Films actually tried under this project
 | Date | Film | Song | What the listener said |
 |---|---|---|---|
 | | | | |

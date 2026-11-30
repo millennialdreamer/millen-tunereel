@@ -1,19 +1,19 @@
 # 05 Arrangement Technique Card (v0.1)
 
-Source labels: 〔single-film feedback〕 is supported only by preview feedback on one film; 〔shot analysis〕 comes from shot-analysis observations; 〔MediaStorm〕 is the MediaStorm method; 〔research〕 comes from research into industry practice. Single-film feedback does not mean it has been verified on other film types.
+Source labels: 〔single-film feedback〕 means feedback from a listen to just one film supports the practice. 〔shot analysis〕 comes from studying shots. 〔MediaStorm〕 describes MediaStorm's practice. 〔research〕 draws on research into industry practice. Feedback on one film does not establish that the practice has been verified on other film types (片型).
 
-**Choose the song and plan the arrangement together. The pairing comes first.** The song must first fit the film for scoring (配乐). If it fits but cannot do the things below, first use skipping, a stop, or an early ending to save it; change the song only if that does not work.
+**Choose the song and plan the arrangement together. The pairing comes first.** If the song fits but cannot do what's needed below, first try skipping a section, stopping the music, or ending it early. Change songs only if those measures fail.
 
 > **Read this first**: Use the techniques on this card to design where needed and tidy details. The song must fit the film first; only then consider these. Do not choose a song just so you can use a technique.
 
-## 1. Hold one climax: set the high point first, then work backwards 〔MediaStorm〕〔single-film feedback〕 (do this only if the film has that moment)
+## 1. Time one musical climax to the picture. Set the high point first, then work backwards 〔MediaStorm〕〔single-film feedback〕 (only if the film has that moment)
 1. Find which second the film's most important moment is at (T).
 2. Find which second the first beat of the song's strongest section is at (t).
 3. Song start = t − T. Put t on T.
-4. If there is not enough or there is too much before the start: delete or repeat a verse at a phrase boundary. Do not cut in the middle of a phrase.
-5. Use only the verse before it. Give the chorus to this one moment only. Preview (试听片) feedback (one film) once said, “唱的高潮部分…放早了” (the vocal climax was put too early); use this only as a starting reference.
+4. If there is too little or too much music before the start, cut a section or repeat a verse at a phrase boundary. Keep each phrase intact.
+5. Use only verse material before that point. Save the chorus for that one moment. Feedback from a listen to one film said, “唱的高潮部分…放早了” (the vocal climax came too early). Use this practice only as a starting reference.
 
-Single-film arrangement example: the climax at 120 seconds within 《人生のメリーゴーランド》 lands on the 5.0-second shot, “人物开始寻找” (the character starts searching); so start at 115 seconds within the track. This time point is a single-film example.
+Single-film arrangement example: the climax 120 seconds into 《人生のメリーゴーランド》 lands at 5.0 seconds into the film, when the character starts searching. Start the track at 115 seconds. This timing is an example from one film.
 
 ## 2. Bring music in
 - **Music coming in means “something has changed.”** Put the entry on the film's own change: a cut to a new scene, the protagonist appearing, an action beginning, or after a sentence ends.
@@ -24,26 +24,26 @@ Single-film arrangement example: the climax at 120 seconds within 《人生の�
 ## 3. End and close
 - Put the final note on the final image. Find the end of a musical phrase in the song to match the film ending; do not cut it off with a fade.
 - If the song ending does not match the film ending: find the end of the previous phrase. End the music a little earlier, then leave original audio or silence. Ending early is better than cutting it off.
-- The ending can pass between two pieces of music: the first full and weighty, the second gentle 〔MediaStorm〕. For changing songs, use overlap, a short seam, or a gap; see “Change to another song.”
+- Two pieces of music can take turns at the ending, the first weighty and the second gentle 〔MediaStorm〕. When changing songs, you can use an overlap, a short seam, or a gap. See “Change to another song.”
 
 ## 4. Leave space
 - Mark where music must be absent while reading the film.
-- Key words and original audio that carries content (rain, footsteps, breathing) must be clear. Adjust song choice and volume first; stop only when there is a real narrative reason. Whether not to score follows the exception criteria in the main file.
+- Important spoken lines and original audio that conveys something (rain, footsteps, breathing) must be clearly audible. Adjust the song choice and volume first. Stop the music only for a genuine narrative reason. Use the exception criteria in the main file to decide whether to forgo scoring (配乐).
 - **Let repeated phrases continue through variation in the picture**: when the same section of music returns, there must be something more new in the picture, or it is just treading water 〔shot analysis〕.
 
 ## 5. Stop (decide the number by film length, chapters, and narrative purpose)
 Stop only when the first three conditions are all met:
 1. **There is something the viewer is waiting for.** The weight of quiet depends on what is awaited, not on how long the stop is 〔shot analysis〕.
-2. There is a picture event at the stop, preferably an event with sound that original audio can carry.
+2. Something happens on screen at the stop, preferably something with a sound of its own. The original audio can carry the moment when the music stops.
 3. There is a visual hook where it returns.
-4. What to give on return depends on the film. Two single-film arrangements both chose to return straight into the strongest section, on the frame with the hook; for a small film, return with the “opening” section instead of forcing the strongest section. This is only how two films did it.
+4. What the music returns with depends on the film. In two single-film arrangements, the strongest section came in immediately, right on the frame with the visual hook. If the film calls for less fullness (体量), the music can return with a section that opens up, without forcing the strongest section. These were choices made for just two films.
 
 Leave original audio during the stop; do not mute everything. Stop at a natural break in the phrase. When listening to the music on its own, it should sound as if the song was written that way 〔research〕.
 
 Two single-film examples:
 | Example | Stop at | What the viewer is waiting for | Return at | What to give on return |
 |---|---|---|---|---|
-| Example A | The first thunderclap at 38.75 seconds | What happened to the child | Falling into the caregiver's arms at 45.0 seconds | Directly the biggest climax (from 162 seconds within the track) |
+| Example A | The first thunderclap at 38.75 seconds | How the child is doing | The child rushing into the caregiver's arms at 45.0 seconds | Straight into the biggest climax (starting 162 seconds into the track) |
 | Example B | Blowing out the lantern at 75.25 seconds | Dawn; the child waking | The character pointing at the mountain at 90.75 seconds | Enter from the chorus (from 49.6 seconds within the track) |
 
 **Do not stop if there is no suitable place.** Not every film needs this effect; preview feedback (one film) thought that timing the climax and using stops suit occasional use.
@@ -60,16 +60,16 @@ Two single-film examples:
 
 ## 8. Fast-paced films such as hot-topic commentary
 - The first sentence at the start can have an accent.
-- When changing sections (news → analysis → conclusion), change the music: change a section, add a layer, or remove a layer.
+- Change the music when the commentary moves from reporting the news to analysing it and then to what it means more broadly. Switch sections, add a layer, or remove one.
 - You can leave half a beat after a question.
 - End on a chord.
-- Stops in this type of film can be very short (half a second to one second), with a rising sound effect and an impact; do not add sound effects to a quiet film. Half a second to one second is a starting value (起步值) from a single workflow; the sample size has not been verified.
+- Stops in this type of film can be very short (half a second to one second). You can add a rising sound effect and an impact. Keep sound effects out of quiet films. Half a second to one second is a starting value (起步值) from a single workflow. The sample size has not been verified.
 
 ## 9. Check these five things after you lay (lay the music under the film) (铺片)
 | Bad practice | How to tell |
 |---|---|
 | Padding | Turn off the music and watch once more; it feels no different |
-| Upstaging (抢戏) | Use the scored audio to recognise words; you recognise fewer than without scoring |
+| Upstaging (抢戏) | Run speech recognition on the scored audio. It picks up fewer words than it does on the audio without music. |
 | Emotional overdraw | At the strongest point in the music, nothing has actually happened in the picture |
 | Breaking immersion | Check against the association risk (联想风险) card |
 | Breakage | The ending is not at the end of a phrase; the high point does not match; nobody is waiting where the music stops |
@@ -77,10 +77,10 @@ Two single-film examples:
 ## Volume: do not let laying music under the film make it go unpredictably up and down
 > Single-film preview feedback (one film): “对上了，但声音忽高忽低，不应该高潮就拉低。” (It matches, but the volume goes unpredictably up and down; it should not be lowered just because it is the climax.)
 
-- It has been tried to lower every dialogue line by 9 dB and raise it back after the line. In one film, the band had just entered at 32 seconds; when voiceover (talk from start to end) (口播) started at 36 seconds, it was lowered, then raised back after the speech, then lowered again at 47 seconds. This example shows that lowering volume line by line causes pumping.
-- **Optional method: “whole section”**: set one fixed volume for each music section, based on the most demanding dialogue line in that section. The music retains only its own natural rises and falls; whether to enable “stabilise first” follows the current project settings.
-- **One very quiet dialogue line can pull down the whole section**: the lay process will name the line and how much it pulls down. You can stop before and after that line, or set a step (a level step) (台阶) before it.
-- **If you need to close, close once with a plan**: when changing scenes or entering the ending, you can slowly close by one level over 2–3 seconds (write “steps” in the cue sheet (编排单)); 2–3 seconds is a starting value, with a sample of one film. Not closing within 10 seconds after the most important moment was a protection window in a single-film experiment (sample of one film), not a general restriction; check planned changes against narrative intent.
+- One trial lowered the music by 9 dB under each dialogue line and brought it back up after the line. In one film, the band came in at 32 seconds. The music dropped as soon as an off-screen voice began speaking at 36 seconds, rose again after the line, and dropped again at 47 seconds. The example shows how lowering the music line by line causes pumping.
+- **Optional whole-section method.** Set one fixed music level for each section, based on the dialogue line that leaves the least room for music. Only the music's natural dynamics remain. The current project settings determine whether `stabilize_first` is enabled.
+- **One very quiet dialogue line can pull down the whole section.** The lay process identifies the line and reports how much it lowers the music level. You can leave the music out around that line or put a step (a level step) (台阶) before it.
+- **If you lower the music level, plan one reduction.** At a scene change or the start of the ending, you can ease the volume down one step over 2–3 seconds. Enter it under `steps` in the cue sheet (编排单). The 2–3 seconds is a starting value from one film. A trial on one film kept the level from dropping for 10 seconds after the most important moment. That window was specific to the trial. Check planned changes against the narrative intent.
 - **Cost (single-film measurement)**: this workflow once required dialogue to be 15 dB above the music; this is a parameter for a specific delivery workflow, not a general hard rule. If you do not lower the music with dialogue, the whole-section volume must be set to the most demanding dialogue line; the climax is about 4 dB quieter than when lowering line by line (single-film measurement, one film).
 - Self-check (自查) item 8 measures this: whether laying music under the film lowered the music, whether the cue sheet says so, and whether it is too close to the climax.
 
@@ -88,22 +88,22 @@ Two single-film examples:
 > Preview feedback (one film) lists music stops and skipping unsuitable sections as designs for occasional use.
 
 Overall fit does not mean every section of a song fits. Skip unsuitable sections; you do not need to change the song because of them.
-- **What counts as unsuitable**: it suddenly becomes bigger and fuller than the film's fullness (体量); vocals enter and cover dialogue; the mood changes (a bridge or key change); the intro is too long; the tail drags.
-- **Where to cut**: both ends land at the end and the beginning of a phrase. The most reliable option is to jump to **where the same melody returns** (use `python tools/bgm.py find-repeats`); the speed and key are the same.
+- **What makes a section unsuitable?** It suddenly gets louder and fuller, exceeding the fullness the film can support. Vocals can come in and mask dialogue, or the mood can shift at a bridge or key change. An overlong intro or a dragging ending can also make a section unsuitable.
+- **Where to cut.** Leave at the end of a phrase and resume at the start of a phrase. The most reliable place to jump to is **where the same melodic phrase recurs**. Use `python tools/bgm.py find-repeats` to find it. The tempo and key match.
 - **How to join**:
   - Put the two sections right next to each other: in the cue sheet, the later section's `film_start` equals the earlier section's `film_end`; `python tools/bgm.py lay` automatically makes a 0.3-second crossfade seam.
   - Let the film cover it: put the seam on a dialogue line, a sound, or a cut.
   - Leave a gap between them: that is a “stop,” and it needs a reason.
 - Decide the number of jump cuts by film length, chapters, and narrative purpose; one or two places are only a starting reference for a short-film test mix, with a limited sample size.
-- Self-check item 5 checks whether both ends of every seam are at song boundaries.
+- Self-check item 5 checks whether both sides of each join land on musical boundaries within the song.
 
 ## No-dialogue (无台词) films
 - **Music is the protagonist, and also the only sound.** Work to final-program loudness; do not duck.
 - **First distinguish which type it is**:
-  - Stream of consciousness, atmosphere, landscape: give the music one line. Match only two things—the music breathing to the picture breathing, and the fullest point in the music to the fullest point in the film. Let the music run through ordinary cut points.
+  - In stream-of-consciousness, atmospheric, or landscape films, the music gives the images a continuous thread. Match just two things. Let the music breathe where the images breathe, and put the music's fullest moment at the film's fullest moment. Let the music flow across ordinary cut points.
   - Beat-driven montage or trailer: the film was already cut to the beat (`python tools/bgm.py analyze-video` reports this). The pace must match, then use `python tools/bgm.py beat-match` to find the start.
 - **Putting every cut on a beat looks like an MV; viewers start predicting cuts.** Reserve big changes in the music for only the one or two most important images. Being very close to a hard drum hit but not matching it looks like “trying to match but missing”—either match it or clearly separate it.
-- **The intro is too quiet**: in classical recordings and songs that build slowly, the first half-minute may be more than ten dB quieter than the main body. It may be inaudible on a phone. Raise that section by about 6 dB (write gain_db, or use “steps” to bring it back down when the main body enters); do not raise it to the same level as the main body—keep the feeling of “building out.” The first half-minute, more than ten dB, and 6 dB are starting references; the sample size has not been verified.
+- **When the intro is too quiet.** In classical recordings and tracks that build gradually, the first half-minute can be roughly 11–19 dB quieter than the main section. It may be hard to hear clearly on a phone. Raise that section by about 6 dB using `gain_db`, or use `steps` to bring the level back down when the main section enters. Keep the intro quieter than the main section so the build still comes through. The first half-minute, the roughly 11–19 dB difference, and the 6 dB boost are starting references. The sample size has not been verified.
 - **Stop**: when the film itself has no sound, a stop is a vacuum. A short stop can be powerful; more than 3 seconds may be heard as a playback fault. Three seconds is a starting prompt from short-film experience; decide by narrative purpose and film length. If you want to stop longer, let the later section come in gradually earlier.
 - **Original audio**:
   - A completely silent film (a silent film, an AI film with no audio track): music covers everything.
@@ -116,17 +116,17 @@ Overall fit does not mean every section of a song fits. Skip unsuitable sections
 - **Fast is fine, but not fiery or agitated**: a voiceover-film preview said, “快可以，但有点太燃太躁” (fast is fine, but it is a little too fiery and agitated). Agitation is in the texture (hi-hats, distorted rasp), not tempo: to fix agitation, change to one with a clean texture, not a slower song. `python tools/bgm.py analyze-track` can show “texture”; the scale is in section 10 of `references/04_texture_dictionary.md`.
 - **Do not generate**: music for voiceover films is also selected from existing music. Score sections in original soundtracks can be candidates; they are often used under dialogue.
 - **Measure section by section when a song is dark and bass-heavy**: in the same song, a dark section can be five or six dB quieter than a bright section on a phone, even though full-band measurement does not show it. You can raise the quiet section by two or three dB using “steps.” Five or six dB and two or three dB are starting values from a single-film workflow; the sample size has not been verified.
-- One volume for the whole section, without going up and down with every sentence, can be one voiceover option. Voiceover films have almost no gaps; their “rise and fall” can rely on the song's own changes, so choose a song that has changes.
+- One option for voiceover films is to hold the music at one level throughout a section, without riding the volume for every sentence. Voiceover films have very few gaps, so the track's own rises and falls can supply the dynamics. You can choose a track that has those changes.
 - You can try moving the whole song so its own “rise” lands where the script changes section, its “rise again” lands on the film's thesis line, and its own ending lands on the final sentence. Decide whether to cut the song by narrative need.
-- Shots are cut to follow the voiceover, not the music's beat. Do not beat-match.
+- The shots follow the voiceover. Their timing is independent of the musical beat. Skip beat-matching (对拍).
 
 ## Change to another song
-- Change where the picture breathes. Stop the earlier song at the end of one of its own phrases. Decide the number of song changes by film length, chapters, and narrative purpose; at most one in 30–90 seconds is a starting value for a short-film test mix, with a sample of one film.
-- Slow songs without drums can overlap for 2–3 seconds (starting value, limited sample size). If both songs have drums and similar tempo: they can join briefly on the beat (write 0.1 seconds for the seam, starting value, limited sample size). If they differ greatly: leave a breath in between; do not force an overlap.
-- The lay process first brings both songs to the same loudness, then sets the volume consistently.
+- Change songs where the picture takes a breath. End the first song at the end of one of its own phrases. The number of changes depends on film length, chapters, and narrative purpose. For a test mix of a 30–90-second short, at most one change in the whole film is a starting value drawn from one film.
+- Slow songs without a drumbeat can overlap for 2–3 seconds (starting value, limited sample). If both songs have a drumbeat and their tempos are close, you can make a short join on the beat (set the seam to 0.1 seconds, a starting value from a limited sample). If they differ greatly, leave a little breathing space between them and avoid forcing an overlap.
+- The lay process first matches the loudness of the two songs, then sets one volume level for both.
 - The industry also adds a rise and an impact at seams to cover them. The lay process does not do this.
-- **Change by leaving a breath**: the earlier section's `film_end` is about 0.3 seconds earlier than the later section's `film_start` (starting value, limited sample size); write “fade out” for the earlier song to close it, and bring in the later song hard. Use this when the picture has a gradual-transition cut and the later song starts with an accent; the accent will not be eaten by an overlap.
-- **When the later song's accent is sharper than the earlier song's** (percussion, a stomp chord versus woodwinds): after both songs are brought to the same loudness, the later song's peaks may be several dB higher and get clipped by limiting when making platform loudness. The lay process reports how much was clipped; if it exceeds 6 dB, lower output_loudness_lufs by 1 dB. Do not add gain to the later song (the more you add, the more it clips). Six dB and 1 dB are starting parameters for the tool workflow; the sample size has not been verified.
+- **Leave a breath between songs.** Set the first section's `film_end` about 0.3 seconds before the next section's `film_start` (a starting value from a limited sample). Use `fade_out_s` to end the first song and bring the next one straight in. Use this for a gradual visual transition when the next song opens with an accent, so the overlap doesn't swallow the accent.
+- **When the second song has a sharper accent than the first** (percussion or stomping chords against woodwinds), its peaks can be several dB higher even after the songs are matched for loudness. The limiter reduces those peaks when bringing the mix to platform loudness. The lay process reports the reduction. If it exceeds 6 dB, you can lower `output_loudness_lufs` by 1 dB. Avoid adding gain to the second song, since more gain means more limiting. The 6 dB and 1 dB figures are starting parameters for this tool workflow. The sample size has not been verified.
 - **Two adjacent sections within the same work are the most reliable relay** (the same soundtrack or adjacent movements in the same suite): the recording, instruments, and associations all connect.
 
 ## When jump-cutting, keep the beat connected

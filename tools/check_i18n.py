@@ -1,139 +1,82 @@
 #!/usr/bin/env python3
-"""check_i18n.py - is the word list (i18n_catalog.json) complete and consistent?
+"""check_i18n.py - are the messages and the word list complete and consistent?
 
-    python check_i18n.py            report; exit 1 if something is missing or inconsistent
-    python check_i18n.py --dump X   also write every extracted string to X (json), for translators
+    python tools/check_i18n.py          exit 1 if anything is wrong
 
-The tools keep Chinese strings in the code. This script pulls them out of the source with `ast`
-and checks that each one is accounted for in the catalog as one of:
-  keys      a JSON field name            -> English name
-  values    an enum value                -> English token
-  messages  a sentence shown to a person -> en / ja templates ({0} {1} ... are the f-string holes)
-  skip      not for people: search terms, parsing tables, file suffixes, argparse dest names
-A string in none of the four is printed in Chinese whatever the interface language is.
+It reads the tools' source with `ast` and checks:
+  - every t("some.id", name=...) call uses an id that exists in i18n_catalog.json;
+  - every message has en, zh and ja text, and the three use the same placeholder names;
+  - the call passes exactly the names the message needs;
+  - field names and enum values map one-to-one between English and Chinese;
+  - the code itself contains no CJK text, except option aliases kept for old users ("--观众") and
+    UPPER_CASE module constants that hold data for matching what other sites publish (search terms,
+    section names, country names).
+Messages nobody calls are listed as a note, not an error.
 """
 import ast, glob, json, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CJK = re.compile(r"[㐀-鿿]")
-SELF = ("bgm.py", "i18n.py", "check_i18n.py", "demo.py", "run_tests.py", "check_docs.py")
+CJK = re.compile(r"[぀-ヿ㐀-鿿]")
+OWN_TEXT = ("bgm.py", "demo.py", "i18n.py")           # carry their own three-language text or aliases
 
 
-def _template(node, src):
-    """f-strings and '+' chains -> one template with {0} {1} holes."""
-    parts = []; holes = []
-
-    def walk(n):
-        if isinstance(n, ast.Constant) and isinstance(n.value, str): parts.append(n.value.replace("{", "{{").replace("}", "}}"))
-        elif isinstance(n, ast.JoinedStr):
-            for v in n.values:
-                if isinstance(v, ast.Constant): parts.append(str(v.value).replace("{", "{{").replace("}", "}}"))
-                else: parts.append("{%d}" % len(holes)); holes.append(ast.get_source_segment(src, v.value) or "?")
-        elif isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): walk(n.left); walk(n.right)
-        else: parts.append("{%d}" % len(holes)); holes.append(ast.get_source_segment(src, n) or "?")
-    walk(node)
-    return "".join(parts), holes
+def placeholders(s):
+    return sorted(set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)\}", s.replace("{{", "").replace("}}", ""))))
 
 
-def _is_str(n):
-    return (isinstance(n, ast.Constant) and isinstance(n.value, str)) or isinstance(n, ast.JoinedStr)
-
-
-def _str_add(n):
-    if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): return _str_add(n.left) or _str_add(n.right)
-    return _is_str(n)
-
-
-def extract_file(path):
-    """-> (field names used as dict keys, [{'l': line, 'zh': template, 'holes': [...]}, ...])"""
+def scan(path):
+    """-> (calls: [(line, id, kw names or None if **kw)], stray CJK literals: [(line, text)])"""
     with open(path, encoding="utf-8") as fh: src = fh.read()
-    tree = ast.parse(src)
-    keys = set(); out = []; done = set(); docs = set()
+    tree = ast.parse(src); calls = []; stray = []; allowed = set(); docs = set()
     for n in ast.walk(tree):
         if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(getattr(n.body[0], "value", None), ast.Constant):
             docs.add(id(n.body[0].value))
-
-    def key(k, short=False):
-        if isinstance(k, ast.Constant) and isinstance(k.value, str) and CJK.search(k.value) and (not short or len(k.value) <= 12):
-            keys.add(k.value); done.add(id(k))
+    for n in tree.body:                                # data constants: NAME = ... at module level, NAME upper case
+        if isinstance(n, ast.Assign) and all(isinstance(x, ast.Name) and x.id.upper() == x.id for x in n.targets):
+            for c in ast.walk(n.value): allowed.add(id(c))
     for n in ast.walk(tree):
-        if isinstance(n, ast.Dict):
-            for k in n.keys: key(k)
-        elif isinstance(n, ast.Subscript): key(n.slice)
-        elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("get", "setdefault", "pop") and n.args: key(n.args[0])
-        elif isinstance(n, ast.Compare) and len(n.ops) == 1 and isinstance(n.ops[0], (ast.In, ast.NotIn)): key(n.left, short=True)
-
-    def visit(n):
-        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add) and _str_add(n):
-            t, holes = _template(n, src)
-            if CJK.search(t): out.append({"l": n.lineno, "zh": t, "holes": holes})
-            for c in ast.walk(n):
-                if _is_str(c): done.add(id(c))
-            inner(n); return
-        if isinstance(n, ast.JoinedStr) and id(n) not in done:
-            t, holes = _template(n, src)
-            if CJK.search(t): out.append({"l": n.lineno, "zh": t, "holes": holes})
-            done.add(id(n))
-            for v in n.values:
-                if not isinstance(v, ast.Constant): visit(v)
-            return
-        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in done and id(n) not in docs and CJK.search(n.value):
-            out.append({"l": n.lineno, "zh": n.value.replace("{", "{{").replace("}", "}}"), "holes": []}); done.add(id(n)); return
-        for c in ast.iter_child_nodes(n): visit(c)
-
-    def inner(n):
-        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): inner(n.left); inner(n.right)
-        elif isinstance(n, ast.JoinedStr):
-            for v in n.values:
-                if not isinstance(v, ast.Constant): visit(v)
-        elif not isinstance(n, ast.Constant): visit(n)
-    visit(tree)
-    return sorted(keys), out
-
-
-def extract(directory=HERE):
-    keys = {}; strings = {}
-    for p in sorted(glob.glob(os.path.join(directory, "*.py"))):
-        name = os.path.basename(p)
-        if name.startswith("测_") or name.startswith("test_") or name in SELF: continue
-        k, s = extract_file(p)
-        for x in k: keys.setdefault(x, []).append(name)
-        strings[name] = s
-    return keys, strings
-
-
-def holes(s):
-    return sorted(re.findall(r"\{(\d+)\}", s))
+        if isinstance(n, ast.Call) and ((isinstance(n.func, ast.Name) and n.func.id == "t") or (isinstance(n.func, ast.Attribute) and n.func.attr == "t" and isinstance(n.func.value, ast.Name) and n.func.value.id == "i18n")):
+            if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+                kws = None if any(k.arg is None for k in n.keywords) else sorted(k.arg for k in n.keywords)
+                calls.append((n.lineno, n.args[0].value, kws))
+            else:
+                calls.append((n.lineno, None, None))
+        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and CJK.search(n.value) and id(n) not in allowed and id(n) not in docs and not n.value.startswith("--"):      # "--观众": an option alias kept for old users
+            stray.append((n.lineno, n.value[:60]))
+    return calls, stray
 
 
 def check(directory=HERE):
     with open(os.path.join(directory, "i18n_catalog.json"), encoding="utf-8") as fh: cat = json.load(fh)
-    keys, strings = extract(directory)
-    problems = []; missing = []
-    for k in keys:
-        if k not in cat["keys"] and k not in cat.get("skip", []): missing.append(("field name", ",".join(keys[k]), 0, k))
-    for name, n in collections.Counter(cat["keys"].values()).items():
-        if n > 1: problems.append(f"two field names map to {name!r}")
-    for name, n in collections.Counter(cat["values"].values()).items():
-        if n > 1: problems.append(f"two values map to {name!r}")
-    known = {m["zh"] for m in cat["messages"]} | set(cat.get("skip", [])) | set(cat["values"]) | set(cat["keys"])
-    for f, lst in strings.items():
-        for x in lst:
-            if x["zh"] not in known and re.search(r"[一-鿿]{2}", x["zh"]): missing.append(("string", f, x["l"], x["zh"]))
-    for m in cat["messages"]:
-        for L in ("en", "ja"):
-            if not m.get(L, "").strip(): problems.append(f"{m.get('f')}:{m.get('l')} has no {L} text")
-            elif holes(m[L]) != holes(m["zh"]): problems.append(f"{m.get('f')}:{m.get('l')} {L} placeholders differ from the source: {m['zh'][:50]}")
-    return cat, keys, strings, missing, problems
+    problems = []; notes = []; used = set()
+    for name, table in (("field names", cat["keys"]), ("values", cat["values"])):
+        for zh, n in collections.Counter(table.values()).items():
+            if n > 1: problems.append(f"{name}: two English names map to {zh!r}")
+    for mid, m in cat["messages"].items():
+        missing = [L for L in ("en", "zh", "ja") if not str(m.get(L, "")).strip() and m.get("zh", "x") != ""]
+        if missing: problems.append(f"message {mid}: no text for {', '.join(missing)}")
+        elif len({tuple(placeholders(m[L])) for L in ("en", "zh", "ja")}) > 1: problems.append(f"message {mid}: the three languages use different placeholders")
+    for path in sorted(glob.glob(os.path.join(directory, "*.py"))):
+        name = os.path.basename(path)
+        if name.startswith("test_"): continue           # tests call unknown ids on purpose
+        calls, stray = scan(path)
+        for line, mid, kws in calls:
+            if mid is None: notes.append(f"{name}:{line} t() called with a computed id (not checked)"); continue
+            used.add(mid)
+            if mid not in cat["messages"]: problems.append(f"{name}:{line} unknown message id {mid!r}"); continue
+            if kws is not None and kws != placeholders(cat["messages"][mid]["en"]):
+                problems.append(f"{name}:{line} {mid}: passes {kws}, the message needs {placeholders(cat['messages'][mid]['en'])}")
+        if name not in OWN_TEXT and not name.startswith("test_"):
+            for line, text in stray: problems.append(f"{name}:{line} CJK text in code: {text!r}")
+    unused = sorted(set(cat["messages"]) - used)
+    if unused: notes.append(f"{len(unused)} message(s) no call refers to: " + ", ".join(unused[:12]) + (" ..." if len(unused) > 12 else ""))
+    return cat, problems, notes
 
 
 if __name__ == "__main__":
-    cat, keys, strings, missing, problems = check()
-    if "--dump" in sys.argv:
-        json.dump({"keys": keys, "strings": strings}, open(sys.argv[sys.argv.index("--dump") + 1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    n = sum(len(v) for v in strings.values())
-    print(f"catalog: {len(cat['keys'])} field names, {len(cat['values'])} values, {len(cat['messages'])} messages, {len(cat.get('skip', []))} skipped; source: {len(keys)} field names, {n} strings")
-    for kind, f, l, s in missing: print(f"  missing {kind}  {f}:{l}  {s[:100]!r}")
-    for p in problems: print("  problem ", p)
-    print("ok" if not missing and not problems else f"{len(missing)} missing, {len(problems)} problems")
-    sys.exit(1 if missing or problems else 0)
+    cat, problems, notes = check()
+    print(f"catalog: {len(cat['keys'])} field names, {len(cat['values'])} values, {len(cat['messages'])} messages in en/zh/ja")
+    for p in problems: print("  problem:", p)
+    for n in notes: print("  note:", n)
+    print("ok" if not problems else f"{len(problems)} problem(s)")
+    sys.exit(1 if problems else 0)

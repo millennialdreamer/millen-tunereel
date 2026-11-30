@@ -1,8 +1,8 @@
-# 03 Association Risk Cards (association risk／联想风险) (v0.1, compiled 2026-11-30)
+# 03 Association Risk Card (association risk／联想风险) (v0.1, compiled 2026-11-30)
 
-> The two lists serve different purposes: **this card covers only association risk judgments about things that have become memes and may break the target audience's immersion**; tracks that are “overused” in each sound world are listed under “Worn-out pairings” on each card in `references/02_sound_worlds.md`. A worn-out pairing does not mean a track is forbidden. When borrowing an association, a recognised song can be used if the public reaction it brings matches the film's goal and there is a corresponding place for it in the film. The current status of each track is maintained only on its corresponding sound-world card in `references/02_sound_worlds.md`. Track names retained on this card are examples for risk judgments and a historical index; their status is not maintained here separately.
+> The two lists serve different purposes: **this card covers only association risk judgments about things that have become memes (梗) and may break the target audience's immersion**; tracks that are “overused” in each sound world (声音世界) are listed under “Worn-out pairings” (套路) on each card in `references/02_sound_worlds.md`. A worn-out pairing does not mean a track is forbidden. When borrowing an association, a recognised (认得) song can be used if the public reaction it brings matches the film's goal and there is a corresponding place for it in the film. The current status of each track is maintained only on its corresponding sound-world card in `references/02_sound_worlds.md`. Track names retained on this card are examples for risk judgments and a historical index; their status is not maintained here separately.
 
-Source and scope: starting research on 2026-11-28/29: NetEase Cloud Music top comments, YouTube and Bilibili titles, and searches within Douyin. Eight songs were reviewed, along with existing knowledge that was not checked item by item. The no-go zones and worn-out pairing prompts below mainly reflect observations of Chinese-platform / Chinese-language internet audiences at that time. Unless there is evidence about another target audience, they must not be treated as conclusions about other regions, languages, platforms, or communities. The evidence status of every existing prompt is “starting research or awaiting verification.” During scheduled updates, check against the current target audience.
+Source and scope: starting research on 2026-11-28/29: NetEase Cloud Music top comments (热评), YouTube and Bilibili titles, and searches within Douyin. Eight songs were reviewed, along with existing knowledge that was not checked item by item. The no-go zones (雷区) and worn-out pairing prompts below mainly reflect observations of Chinese-platform / Chinese-language internet audiences at that time. Unless there is evidence about another target audience, they must not be treated as conclusions about other regions, languages, platforms, or communities. The evidence status of every existing prompt is “starting research or awaiting verification.” During scheduled updates, check against the current target audience.
 
 ## 1. First decide: should this film borrow an association, and is the song's association stable?
 | Should the film borrow an association? | Is the song's association stable? | What to do |
@@ -28,7 +28,7 @@ If two or more apply, you can initially treat the association as “unstable,”
 - A **remix, sped-up version, or DJ version is popular**.
 - An **old song suddenly became popular again**. The resurgence may be tied to a meme.
 - The melody is **extremely recognisable and extremely simple**, making it suitable for looping (《Monkeys Spinning Monkeys》).
-- It was originally used in an **extremely serious** context, creating a strong contrast that suits parody (《O Fortuna》, the opening of 《查拉图斯特拉如是说》, 《Chariots of Fire》).
+- It was originally used in an **extremely serious** context, creating a strong contrast that suits parody (《O Fortuna》, 《查拉图斯特拉如是说》, 《Chariots of Fire》).
 - It is free, copyright-free, and everyone has used it (those tracks by Kevin MacLeod).
 
 ## 4. Different versions of the same song carry different associations
@@ -40,14 +40,14 @@ If two or more apply, you can initially treat the association as “unstable,”
 | Cover version | The audience may think of the person who covered it. |
 | Remix, sped-up version, DJ version | It may be a different thing and is often treated as meme material. |
 
-Choosing a version means choosing associations as well as texture. These judgments must be based on the target audience's reactions.
+Choosing a version means choosing associations as well as texture (质感). These judgments must be based on the target audience's reactions.
 
 ## 5. The same song means different things on different platforms (starting-research examples)
 All examples below come from starting observations of eight songs among Chinese-platform / Chinese-language internet audiences on 2026-11-28/29. Do not generalise them to other target audiences or platforms:
 - 《人生的旋转木马》 (“Merry-Go-Round of Life”): its origin is love and war. On Douyin, a Chinese short-video platform, it is a piano showpiece that makes the player look skilled; comments praise the fingers and ask for sheet music.
 - 《Time》: its origin is dreams and time. On Douyin, a Chinese short-video platform, it is associated with concert finales and “whether the spinning top has stopped.” Likes are low; it is not popular background music.
-- 《すずめ》: on Douyin, a Chinese short-video platform, it is mainly used for a singing challenge. 《東京上空》 (“Tokyo Above”) from the same film is the meme (“the most oppressive music in a cinema”).
-- 《風のとおり道》: it was the cleanest of these eight samples. Comments were all about childhood, wanting to cry, and freedom. Not one was a meme.
+- 《すずめ》: on Douyin, a Chinese short-video platform, it is mainly used for an unaccompanied singing challenge. 《東京上空》 (“Tokyo Above”) from the same film is the meme (“the most oppressive music in a cinema”).
+- 《風のとおり道》: it was the cleanest of these eight samples. Comments were all about childhood, wanting to cry, and freedom. Not one comment made a meme reference.
 - 《Monkeys Spinning Monkeys》: people who use it almost never write the song title. The top NetEase Cloud Music comment says, “I wonder how many uploaders this author has kept fed.”
 
 ## 6. No-go zone list (meme risks observed; check against the target audience for serious films)
@@ -63,17 +63,17 @@ The track names below are starting prompts based on Chinese-platform / Chinese-l
 - Various “Chinese-style DJ remixes”
 
 ## 7. Worn-out pairing list (not memes, but used too often; some target audiences no longer react to them)
-**The sole place where this list is maintained is `references/02_sound_worlds.md`: the last line, “Worn-out pairings,” on each sound-world card.** They are not listed again here. When preparing a track brief, check that line for the relevant sound world. Scheduled updates should also change only that line. The list must record and check region, language, platform, audience, observation date, and evidence status. Without evidence about the current target audience, mark it as awaiting verification; do not use it as a global reason to avoid a song.
+**The sole place where this list is maintained is `references/02_sound_worlds.md`: the last line, “Worn-out pairings,” on each sound-world card.** They are not listed again here. When choosing a song, check that line for the relevant sound world. Scheduled updates should also change only that line. The list must record and check region, language, platform, audience, observation date, and evidence status. Without evidence about the current target audience, mark it as awaiting verification; do not use it as a global reason to avoid a song.
 
 **Note**: An animated short-drama series with an established sound world explicitly named famous songs by Studio Ghibli and Makoto Shinkai for use. This is an explicit intention to borrow their associations. The worn-out pairing list is a reminder to “avoid by default,” not a ban. Whether it applies still depends on the target audience, the required public reaction, and the place in the film.
 
-## 8. What to do when the “association” part of the rationale says “uncertain”
-Check the target audience in the current project config. If the target audience cannot be inferred, explicitly record “target audience unknown”; do not silently assume a Chinese audience.
+## 8. What to do when the “association” part of the rationale (理由书) says “uncertain”
+Check reactions for the target audience indicated by the current project config (项目配置). If the target audience cannot be inferred, explicitly record “target audience unknown”; do not silently assume a Chinese audience.
 
 - **Recognition-first**: check the target audience's reaction to every candidate.
 - **Fit-first**: gather more evidence only for candidates whose associations are uncertain.
 - Read existing records that cover the current target audience first. Search only if the records do not cover it. The following are examples of starting research methods for Chinese audiences, not default methods for other audiences:
   1. Search for the song on NetEase Cloud Music and check the tone of the first 10 top comments. One request.
-  2. Or search for “song title meme” or “song title remix.” One search.
+  2. Or search for “歌名 梗” or “歌名 混音”. One search.
 - If you find a meme-like tone or a popular remix, judge whether the public reaction it brings matches the film's goal and whether there is a corresponding place for it in the film. Use it if they match; change the song only if they conflict.
 - Do not look at play counts or count how many people have used it—these two measures did not distinguish anything in this starting research of eight songs.

@@ -1,5 +1,7 @@
-"""量歌、找重复的回归测试；外部响应均用替身，不联网、不启动子进程。"""
-import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
+"""Regression tests for track analysis and repeated-section search."""
+import os as _os
+_os.environ["BGM_LANG"] = "zh"
+_os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"
 import json
 import os
 import sys
@@ -11,71 +13,76 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 os.environ.setdefault("NUMBA_CACHE_DIR", tempfile.gettempdir() + "/bgm-numba-test-cache")
-import 量歌
-import 找重复
+import analyze_track
+import find_repeats
 
 
-class 测量歌(unittest.TestCase):
-    def _歌(self, d, 内容=b"fake audio file"):
-        p = os.path.join(d, "歌.wav")
-        with open(p, "wb") as f: f.write(内容)
-        return p
+class TrackAnalysisTests(unittest.TestCase):
+    def _make_track(self, directory, contents=b"fake audio file"):
+        path = os.path.join(directory, "track.wav")
+        with open(path, "wb") as stream:
+            stream.write(contents)
+        return path
 
-    def test_换文件丢弃旧重复结果并提醒(self):
-        with tempfile.TemporaryDirectory() as d:
-            歌 = self._歌(d); 出 = 歌 + ".量.json"
-            重复 = [{"给的秒": 20, "贴到最近的起音": 20.1}]
-            with open(出, "w", encoding="utf-8") as f:
-                json.dump({"找重复": 重复, "音频身份": {"文件大小": 999, "修改时间": 1.0}}, f)      # 记的是另一个文件
-            r = 量歌.合并找重复({}, 出, 量歌.音频身份(歌), 歌)
-            self.assertNotIn("找重复", r)
-            self.assertTrue(r.get("提醒"))
-            print("换文件：旧找重复已丢弃，提醒已生成")
+    def test_changed_file_discards_repeat_results_and_warns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            track = self._make_track(directory)
+            output = track + ".analysis.json"
+            repeats = [{"requested_time_s": 20, "snap_to_nearest_onset": 20.1}]
+            with open(output, "w", encoding="utf-8") as stream:
+                json.dump({"repeat_search": repeats, "audio_identity": {"file_size_bytes": 999, "modified_at": 1.0}}, stream)
+            result = analyze_track.merge_repeat_search_results({}, output, analyze_track.get_audio_identity(track), track)
+            self.assertNotIn("repeat_search", result)
+            self.assertTrue(result.get("warnings"))
+            print("Changed file: old repeat results discarded and warning added")
 
-    def test_同一文件重算沿用重复结果(self):
-        with tempfile.TemporaryDirectory() as d:
-            歌 = self._歌(d); 出 = 歌 + ".量.json"; 身份 = 量歌.音频身份(歌)
-            重复 = [{"给的秒": 20, "贴到最近的起音": 20.1}]
-            with open(出, "w", encoding="utf-8") as f:
-                json.dump({"找重复": 重复, "音频身份": 身份}, f)
-            r = 量歌.合并找重复({}, 出, 身份, 歌)
-            self.assertEqual(r["找重复"], 重复)
-            print("同一文件重算：旧找重复已沿用")
+    def test_recompute_keeps_repeat_results_for_same_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            track = self._make_track(directory)
+            output = track + ".analysis.json"
+            identity = analyze_track.get_audio_identity(track)
+            repeats = [{"requested_time_s": 20, "snap_to_nearest_onset": 20.1}]
+            with open(output, "w", encoding="utf-8") as stream:
+                json.dump({"repeat_search": repeats, "audio_identity": identity}, stream)
+            result = analyze_track.merge_repeat_search_results({}, output, identity, track)
+            self.assertEqual(result["repeat_search"], repeats)
+            print("Same-file recompute: old repeat results kept")
 
-    def test_老量测没记身份照老办法认(self):
-        with tempfile.TemporaryDirectory() as d:
-            歌 = self._歌(d); 出 = 歌 + ".量.json"; 身份 = 量歌.音频身份(歌)
-            with open(出, "w", encoding="utf-8") as f:
-                json.dump({"文件大小": os.path.getsize(歌), "找重复": [{"给的秒": 5}]}, f)      # 老格式：没有"音频身份"
-            self.assertTrue(量歌.同一个文件(json.load(open(出, encoding="utf-8")), 身份, 出, 歌))
-            with mock.patch.object(量歌, "load", side_effect=AssertionError("命中老量测时不该再读音频")):
-                self.assertEqual(量歌.量(歌)["找重复"], [{"给的秒": 5}])
-            with open(出, "w", encoding="utf-8") as f:
-                json.dump({"文件大小": 12345, "找重复": [{"给的秒": 5}]}, f)      # 大小对不上：不认
-            self.assertFalse(量歌.同一个文件(json.load(open(出, encoding="utf-8")), 身份, 出, 歌))
-            print("老量测：大小没变照旧命中、不重读音频；大小变了不认")
+    def test_legacy_analysis_without_identity_uses_size_and_mtime(self):
+        with tempfile.TemporaryDirectory() as directory:
+            track = self._make_track(directory)
+            output = track + ".\u91cf.json"
+            identity = analyze_track.get_audio_identity(track)
+            with open(output, "w", encoding="utf-8") as stream:
+                json.dump({"\u6587\u4ef6\u5927\u5c0f": os.path.getsize(track), "\u627e\u91cd\u590d": [{"\u7ed9\u7684\u79d2": 5}]}, stream)
+            self.assertTrue(analyze_track.is_same_audio_file(__import__("i18n").load_path(output), identity, output, track))
+            with mock.patch.object(analyze_track, "load", side_effect=AssertionError("legacy hit must not reread audio")):
+                self.assertEqual(analyze_track.analyze_track(track)["repeat_search"], [{"requested_time_s": 5}])
+            with open(output, "w", encoding="utf-8") as stream:
+                json.dump({"\u6587\u4ef6\u5927\u5c0f": 12345, "\u627e\u91cd\u590d": [{"\u7ed9\u7684\u79d2": 5}]}, stream)
+            self.assertFalse(analyze_track.is_same_audio_file(__import__("i18n").load_path(output), identity, output, track))
+            print("Legacy analysis: matching size reuses cache; changed size misses")
 
-    def test_找重复结果附带身份(self):
-        with tempfile.TemporaryDirectory() as d:
-            p = self._歌(d)
-            y = np.zeros(22050 * 12, dtype=np.float32)
-            with mock.patch.object(找重复, "load", return_value=y), \
-                 mock.patch.object(找重复.librosa.feature, "chroma_cqt", return_value=np.ones((12, 500))), \
-                 mock.patch.object(找重复.librosa.onset, "onset_detect", return_value=np.array([1.0])), \
-                 mock.patch.object(找重复.ss, "find_peaks", return_value=(np.array([], dtype=int), {})):
-                r = 找重复.找(p, 1.0)
-            self.assertEqual(r["音频身份"], 量歌.音频身份(p))
-            print("找重复结果：带着音频身份（大小、修改时间）")
+    def test_repeat_result_includes_file_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self._make_track(directory)
+            audio = np.zeros(22050 * 12, dtype=np.float32)
+            with mock.patch.object(find_repeats, "load", return_value=audio), \
+                 mock.patch.object(find_repeats.librosa.feature, "chroma_cqt", return_value=np.ones((12, 500))), \
+                 mock.patch.object(find_repeats.librosa.onset, "onset_detect", return_value=np.array([1.0])), \
+                 mock.patch.object(find_repeats.signal, "find_peaks", return_value=(np.array([], dtype=int), {})):
+                result = find_repeats.find_repeated_sections(path, 1.0)
+            self.assertEqual(result["audio_identity"], analyze_track.get_audio_identity(path))
+            print("Repeat search result includes file size and modification time")
 
-    def test_十秒音频段落不崩且为单段(self):
-        # 生成确定性的 10 秒测试音频；仅走段落分段入口，不触发外部模型或网络。
-        sr = 量歌.SR
-        t = np.arange(sr * 10, dtype=np.float32) / sr
-        y = 0.2 * np.sin(2 * np.pi * 440 * t)
-        _, _, 段 = 量歌.段落(y)
-        self.assertEqual(len(段), 1)
-        self.assertEqual(段[0][:2], [0.0, 10.0])
-        print("10 秒测试音频：段落成功，输出单段 [0, 10]")
+    def test_ten_second_track_returns_one_section(self):
+        sample_rate = analyze_track.SR
+        time = np.arange(sample_rate * 10, dtype=np.float32) / sample_rate
+        audio = 0.2 * np.sin(2 * np.pi * 440 * time)
+        _, _, sections = analyze_track.analyze_sections(audio)
+        self.assertEqual(len(sections), 1)
+        self.assertEqual(sections[0][:2], [0.0, 10.0])
+        print("10-second sample: one section [0, 10]")
 
 
 if __name__ == "__main__":

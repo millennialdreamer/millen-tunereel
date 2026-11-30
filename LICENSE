@@ -1,38 +1,21 @@
-bgm-director — Non-Commercial Research License
+MIT License
 
 Copyright (c) 2026 millennialdreamer
 
-This project (the skill text, reference notes and tools) is provided for
-learning, research and personal, non-commercial use only. By using it, you
-agree to the following:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. No commercial use of any kind without the author's written permission.
-
-2. Music rights are yours to clear. This project helps you choose and place
-   existing music under a video. It does not grant, imply or check any right
-   to the recordings or compositions it points to. Before you download, edit
-   or publish anything, make sure you are allowed to use that recording in
-   that way, in that place. Short clips, non-commercial use or "only a few
-   seconds" are not exemptions.
-
-3. You are responsible for complying with the terms of service and robots.txt
-   of any platform the tools read from (music platforms, video platforms,
-   encyclopedias, lyric databases). Many platforms' terms restrict automated
-   access — this license does not override that, and using this software does
-   not make such access permitted.
-
-4. No large-scale scraping, and nothing that interferes with the normal
-   operation of a platform. Keep request rates low. Do not republish other
-   people's comments or lyrics that the tools cache on your machine.
-
-5. A person must listen before anything is published. The tools only measure
-   mechanical faults (speech masked by music, unstable levels, loudness). They
-   cannot judge fit, cultural associations or rights.
-
-6. No illegal or otherwise improper use.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED. ALL CONSEQUENCES OF USE — INCLUDING BUT NOT LIMITED TO COPYRIGHT
-CLAIMS, TAKEDOWNS, MUTED OR DEMONETISED VIDEOS, ACCOUNT RESTRICTION, RATE
-LIMITING OR BANS — ARE BORNE ENTIRELY BY THE USER. THE AUTHOR ACCEPTS NO
-LIABILITY.
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

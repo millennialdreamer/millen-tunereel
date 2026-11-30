@@ -25,35 +25,38 @@ TEXT = {
 }
 
 
-def say(key, *a, file=sys.stdout):
-    print(TEXT[key][i18n.lang()].format(*a), file=file)
+def say(key, *args, file=sys.stdout):
+    print(TEXT[key][i18n.lang()].format(*args), file=file)
 
 
-def run(cmd):
-    r = subprocess.run(cmd)
-    if r.returncode not in (0,):
-        say("failed", " ".join(os.path.basename(str(c)) if os.sep in str(c) else str(c) for c in cmd[:4]), file=sys.stderr); sys.exit(r.returncode or 1)
+def run(command):
+    result = subprocess.run(command)
+    if result.returncode not in (0,):
+        say("failed", " ".join(os.path.basename(str(part)) if os.sep in str(part) else str(part) for part in command[:4]), file=sys.stderr)
+        sys.exit(result.returncode or 1)
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     for tool in ("ffmpeg", "ffprobe"):
-        if not shutil.which(tool): say("missing", tool, file=sys.stderr); return 2
+        if not shutil.which(tool):
+            say("missing", tool, file=sys.stderr); return 2
     folder = os.path.abspath(argv[0]) if argv else tempfile.mkdtemp(prefix="bgm-director-demo-")
     os.makedirs(folder, exist_ok=True)
-    film, song, cue, out = (os.path.join(folder, n) for n in ("film.mp4", "tone.wav", "cue_sheet.json", "preview.mp4"))
+    film, song, cue, output = (os.path.join(folder, name) for name in ("film.mp4", "tone.wav", "cue_sheet.json", "preview.mp4"))
     say("making", folder)
     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=d=12:s=320x240", "-f", "lavfi", "-i", "anullsrc", "-shortest", film])
     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=220:d=40", song])
-    with open(cue, "w", encoding="utf-8") as f:
+    with open(cue, "w", encoding="utf-8") as stream:
         json.dump({"film": film, "song": song, "film_type": "no_dialogue",
-                   "segments": [{"film_start": 0, "film_end": 12, "song_start": 5}], "out": out}, f, indent=1)
+                   "segments": [{"film_start": 0, "film_end": 12, "song_start": 5}], "out": output}, stream, indent=1)
     bgm = os.path.join(HERE, "bgm.py"); env = dict(os.environ, BGM_LANG=i18n.lang())
     for step in (["analyze-track", song], ["preview", cue]):
-        r = subprocess.run([sys.executable, "-B", bgm] + step, env=env)
-        if r.returncode != 0: say("failed", "bgm.py " + step[0], file=sys.stderr); return r.returncode
-    check = next((p for p in (out + s for s in (".自查单.json",)) if os.path.exists(p)), out + ".自查单.json")
-    say("done", out, cue, check)
+        result = subprocess.run([sys.executable, "-B", bgm] + step, env=env)
+        if result.returncode != 0:
+            say("failed", "bgm.py " + step[0], file=sys.stderr); return result.returncode
+    check = next((path for path in (output + suffix for suffix in (".self_check.json",)) if os.path.exists(path)), output + ".self_check.json")
+    say("done", output, cue, check)
     return 0
 
 

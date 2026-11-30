@@ -8,7 +8,25 @@ A skill for AI coding agents (Claude Code and similar) that scores a video with 
 
 It does **not** generate music, and it does not hand you a list to choose from. It is a set of judgement rules (`SKILL.md`), reference notes, and small measuring tools.
 
-> **Read this first.** The licence is non-commercial (see [License](#license)). The output is a preview: a person listens before anything is published. Whether you may use a given recording is yours to settle; the tools do not download music unless you turn that on.
+> **Read this first.** The output is a preview: a person listens before anything is published. Whether you may use a given recording is yours to settle; the tools do not download music unless you turn that on.
+
+## What is different about it
+
+- **It chooses, it does not generate.** The agent names one real, existing track and says why. It is not limited to a library, and it does not hand you a list to pick from.
+- **Fit comes before beat-sync.** Most automatic scoring starts from tempo and energy. Here the order is fixed: does this music belong to this film; will it upstage the film; only then, is there one place worth designing (a stop, a skipped section, one timed climax). A track is never chosen because it lines up with a cut.
+- **Two directions, stated up front.** *Fit-first* looks for the track that belongs. *Recognition-first* looks for a track this film's audience already recognises, and checks that against what that audience actually says about the song, in their language, one named candidate at a time. No chart scraping, no trend lists.
+- **Three film types, three sets of level rules.** Scripted drama scenes with dialogue, wall-to-wall voiceover and films without speech are mixed differently, with the numbers written down and marked with how many samples stand behind each.
+- **A cue sheet you can read.** The plan is a small JSON file: which part of the song under which part of the film, where it stops, where it steps down. You can edit it by hand and lay it again; the result is reproducible.
+- **A self-check that knows its limits.** It reports what failed, what was not measured, and what a machine cannot measure at all. The agent cannot hear, and the files it writes say so: every result is marked as needing a person's approval.
+- **Your taste is a layer, not a fork.** Shared rules, then your taste profile, then the project config, then what you said just now; each later layer overrides the earlier ones. Feedback goes into your own profile and changes your own way of working only.
+- **Careful by default.** You bring the audio. Only sources whose terms permit automated reading are on. What each platform's terms say is written down with links.
+
+## Where it is useful
+
+- Short videos, vlogs, explainers and AI-made films that need one fitting track under them, with dialogue kept clear.
+- Iterating in plain words: "too grand", "stop the music here", "change the song", "it is fighting the voiceover". The rules say which layer each of these changes.
+- A first pass before an editor listens: the hard faults are already measured, so the listening can be about whether it fits.
+- Pipelines that make many videos, as long as a person stays at the publish step.
 
 ## Try it in two minutes
 
@@ -64,18 +82,18 @@ Exit code 0 means no hard fault failed. It does not mean "publishable": the self
 
 <p align="center"><img src="docs/seven-steps.en.png" width="100%" alt="Seven steps: read the film, name candidates, get the audio, analyse and choose, design if any, write the cue sheet, lay and self-check. A person listens before anything is published."></p>
 
-- **Two directions.** *Fit-first*: the track that belongs to this film. *Recognition-first*: a track this film's audience already knows, checked against what that audience says about it.
+- **Two directions.** *Fit-first*: the track that belongs to this film. *Recognition-first*: a track this film's audience already recognises, checked against what that audience says about it.
 - **Three film types**, each with its own level rules: drama (scenes with dialogue), voiceover (talk from start to end), no-dialogue.
-- **Your taste overrides the defaults.** Your own profile and project settings live in `local/` (git-ignored) and are read first, so your feedback shapes your copy without rewriting the shared rules.
+- **Your taste overrides the starting values.** Your taste profile and project config live in `local/` (git-ignored), and the agent reads them first. Your feedback changes your own way of working without rewriting the shared rules.
 
 ## Honest status
 
 - Built from a few dozen test previews by one author. Fewer than ten were listened to and commented on by a person. Most numbers are starting values with one or two samples behind them, and are marked as such.
-- The agent cannot hear. The tools measure mechanical faults only (speech masked by music, unstable levels, loudness). Whether the music *fits* is for a person to judge.
-- English is the main interface and the authoritative documentation. Inside, the measuring code works in Chinese (file names, identifiers, output file suffixes). Sentences the translation catalog does not cover are printed in Chinese rather than guessed at: on the author's test films that is about four in ten of the self-check's explanatory sentences.
+- The agent cannot hear. The tools measure hard faults only (speech masked by music, unstable levels, loudness). Whether the music *fits* is for a person to judge.
+- English is the main interface, and the English documentation is authoritative. The program is written entirely in English: file names, function names, field names, values, and output file names. Every prompt, warning, and error has an ID and English, Chinese, and Japanese wording in `tools/i18n_catalog.json`; it outputs each whole message in the interface language instead of leaving untranslated sentences in Chinese.
 - Real films have been scored on one Mac only. The offline test suites and the `demo` run also pass in CI on Linux, Windows and macOS; no real film has been scored there. Long videos (half an hour and more) are read into memory whole.
 - "Which songs does this audience recognise" has been exercised mostly for Chinese-speaking audiences. For English, Japanese, Korean and Spanish it has only been shown to return data.
-- If many people use the recognition-first direction, their videos will converge on the same well-known tracks. The used-songs list only prevents repeats within your own projects.
+- If many people use the recognition-first direction, their videos may converge on the same well-known tracks. The used-songs list only prevents repeats within your own projects.
 
 ## Two things you must handle yourself
 
@@ -91,7 +109,7 @@ By default the tools read only Wikipedia (official API) and, for timed lyrics, L
 | Path | What |
 |---|---|
 | `SKILL.md` | The rules the agent follows: priorities, two directions, three film types, seven steps per film |
-| `references/` | Method notes, about 30 "sound world" cards, association risks, measurement dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
+| `references/` | Method notes, about 30 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
 | `tools/` | `bgm.py` and the tools behind it: analyse the cut, look up reactions to a song, analyse a track, lay music under the film, self-check. See [`tools/README.md`](tools/README.md) |
 | `templates/` | Empty templates: taste profile, project config, used-songs list, track brief |
 | `zh/`, `ja/` | The same documents in Chinese and Japanese |
@@ -105,4 +123,4 @@ The most useful contribution is a listening report: a film type, the track that 
 
 ## License
 
-Non-commercial research license: learning, research and personal non-commercial use only. See [`LICENSE`](LICENSE). It covers this repository, not the music: every recording you use has its own rights holder.
+MIT. See [`LICENSE`](LICENSE). It covers this repository, not the music: every recording you use has its own rights holder.

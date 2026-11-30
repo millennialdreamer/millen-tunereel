@@ -10,6 +10,13 @@ reactions/
 *.mp4
 *.歌词.json
 *.量.json
+*.analysis.json
+*.lyrics.json
+*.lay_report.json
+*.self_check.json
+*.music.wav
+*.limiter.npy
+_bgm_analysis_*/
 # Misc
 __pycache__/
 *.pyc

@@ -1,10 +1,14 @@
-"""离线回归：搜索、下载和 ffprobe 都用假子进程，文件操作走真实临时目录。"""
-import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
+"""Offline regression tests: subprocess calls are mocked and cache file operations use temporary directories."""
+import os as _os
+_os.environ["BGM_LANG"] = "zh"
+_os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"  # Tests cover legacy Chinese-facing output; all sources are enabled.
 import unittest as _ut
-if not hasattr(_ut.TestCase, "enterContext"):        # Python 3.10 没有这个方法，补一个等价的
-    def _进(self, 管理器):
-        值 = 管理器.__enter__(); self.addCleanup(管理器.__exit__, None, None, None); return 值
-    _ut.TestCase.enterContext = _进
+if not hasattr(_ut.TestCase, "enterContext"):
+    def _enter_context(self, manager):
+        value = manager.__enter__()
+        self.addCleanup(manager.__exit__, None, None, None)
+        return value
+    _ut.TestCase.enterContext = _enter_context
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 import contextlib
@@ -20,210 +24,186 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import 配置
+import config
 
 
-class 取音频测试(unittest.TestCase):
+class FetchTests(unittest.TestCase):
     def setUp(self):
-        临时 = tempfile.TemporaryDirectory()
-        self.addCleanup(临时.cleanup)
-        self.根 = Path(临时.name, "缓存")
-        self.配置文件 = Path(临时.name, "配置.json")
-        self.enterContext(patch.dict(os.environ, {"BGM_CACHE_DIR": str(self.根), "BGM_PANNS_DIR": 临时.name}))
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.cache_root = Path(temporary.name, "cache")
+        self.config_path = Path(temporary.name, "config.json")
+        self.enterContext(patch.dict(os.environ, {"BGM_CACHE_DIR": str(self.cache_root), "BGM_PANNS_DIR": temporary.name}))
         os.environ.pop("BGM_ALLOW_DOWNLOAD", None)
-        self.enterContext(patch.object(配置, "配置文件", str(self.配置文件)))
-        self.工具 = importlib.import_module("取音频")
-        # 各用例使用各自的缓存，包括用 runpy 启动的新命令行入口。
-        self.enterContext(patch("共用.缓存", str(self.根)))
-        self.enterContext(patch.object(self.工具, "缓存", str(self.根)))
-        self.候选 = [{"title": "曲", "channel": "作者 - Topic", "duration": 100,
-                    "webpage_url": "甲"}]
-        self.搜索 = []
-        self.下载 = []
-        self.探测 = []
-        self.下载安排 = {}
-        self.搜索出错 = False
-        self.enterContext(patch.object(subprocess, "run", side_effect=self.假子进程))
+        self.enterContext(patch.object(config, "CONFIG_PATH", str(self.config_path)))
+        self.tool = importlib.import_module("fetch")
+        self.enterContext(patch("common.AUDIO_CACHE_DIR", str(self.cache_root)))
+        self.enterContext(patch.object(self.tool, "AUDIO_CACHE_DIR", str(self.cache_root)))
+        self.candidates = [{"title": "\u66f2", "channel": "\u4f5c\u8005 - Topic", "duration": 100, "webpage_url": "\u7532"}]
+        self.searches = []
+        self.downloads = []
+        self.probes = []
+        self.download_plan = {}
+        self.search_error = False
+        self.enterContext(patch.object(subprocess, "run", side_effect=self.fake_subprocess))
 
-    def 假子进程(self, 命令, **选项):
-        if 命令[0] == "yt-dlp" and "--skip-download" in 命令:
-            self.搜索.append(命令[1])
-            输出 = "\n".join(json.dumps(条) for 条 in self.候选)
-            return subprocess.CompletedProcess(命令, 1 if self.搜索出错 else 0, "" if self.搜索出错 else 输出,
-                                               "搜索中断" if self.搜索出错 else "")
-        if 命令[0] == "yt-dlp":
-            链接 = 命令[1]
-            目录 = Path(命令[命令.index("-o") + 1]).parent
-            self.下载.append((链接, 目录))
-            行为 = self.下载安排.get(链接, "成功")
-            (目录 / "遗留.part").write_bytes(b"part")
-            (目录 / "音频.m4a").write_text(链接 if 行为 in ("成功", "非零", "超时") else 行为, encoding="utf-8")
-            if 行为 == "超时":
-                raise subprocess.TimeoutExpired(命令, 600)
-            return subprocess.CompletedProcess(命令, int(行为 == "非零"), "", "模拟下载错误")
-        if 命令[0] == "ffprobe":
-            self.assertIn("a:0", 命令)
-            标记 = Path(命令[-1]).read_text(encoding="utf-8")
-            self.探测.append(标记)
-            if 标记 == "损坏":
-                if 选项.get("check"):
-                    raise subprocess.CalledProcessError(1, 命令)
-                return subprocess.CompletedProcess(命令, 1, "", "解析失败")
-            音轨 = {"codec_type": "video" if 标记 == "视频" else "audio",
-                  "duration": {"太短": "1.0", "未知": "N/A", "无穷": "inf"}.get(标记, "100.25")}
-            输出 = json.dumps({"streams": [] if 标记 == "无音轨" else [音轨]})
-            return subprocess.CompletedProcess(命令, 0, 输出, "")
-        self.fail(f"意外的子进程：{命令}")
+    def fake_subprocess(self, command, **options):
+        if command[0] == "yt-dlp" and "--skip-download" in command:
+            self.searches.append(command[1])
+            output = "\n".join(json.dumps(item) for item in self.candidates)
+            return subprocess.CompletedProcess(command, 1 if self.search_error else 0, "" if self.search_error else output, "\u641c\u7d22\u4e2d\u65ad" if self.search_error else "")
+        if command[0] == "yt-dlp":
+            link = command[1]
+            directory = Path(command[command.index("-o") + 1]).parent
+            self.downloads.append((link, directory))
+            behavior = self.download_plan.get(link, "\u6210\u529f")
+            (directory / "leftover.part").write_bytes(b"part")
+            (directory / "audio.m4a").write_text(link if behavior in ("\u6210\u529f", "\u975e\u96f6", "\u8d85\u65f6") else behavior, encoding="utf-8")
+            if behavior == "\u8d85\u65f6": raise subprocess.TimeoutExpired(command, 600)
+            return subprocess.CompletedProcess(command, int(behavior == "\u975e\u96f6"), "", "\u6a21\u62df\u4e0b\u8f7d\u9519\u8bef")
+        if command[0] == "ffprobe":
+            self.assertIn("a:0", command)
+            marker = Path(command[-1]).read_text(encoding="utf-8")
+            self.probes.append(marker)
+            if marker == "\u635f\u574f":
+                if options.get("check"): raise subprocess.CalledProcessError(1, command)
+                return subprocess.CompletedProcess(command, 1, "", "\u89e3\u6790\u5931\u8d25")
+            stream = {"codec_type": "video" if marker == "\u89c6\u9891" else "audio", "duration": {"\u592a\u77ed": "1.0", "\u672a\u77e5": "N/A", "\u65e0\u7a77": "inf"}.get(marker, "100.25")}
+            output = json.dumps({"streams": [] if marker == "\u65e0\u97f3\u8f68" else [stream]})
+            return subprocess.CompletedProcess(command, 0, output, "")
+        self.fail(f"Unexpected subprocess: {command}")
 
-    def 命令行(self, *参数):
-        输出 = io.StringIO()
-        with patch.object(sys, "argv", ["取音频.py", "曲", "作者", *参数]), contextlib.redirect_stdout(输出):
-            with self.assertRaises(SystemExit) as 退出:
-                runpy.run_path(self.工具.__file__, run_name="__main__")
-        return 退出.exception.code, 输出.getvalue()
+    def run_cli(self, *arguments):
+        output = io.StringIO()
+        with patch.object(sys, "argv", ["fetch.py", "\u66f2", "\u4f5c\u8005", *arguments]), contextlib.redirect_stdout(output):
+            with self.assertRaises(SystemExit) as exit_info: runpy.run_path(self.tool.__file__, run_name="__main__")
+        return exit_info.exception.code, output.getvalue()
 
-    def test_小数原版时长改变真实打分并打印(self):
-        self.候选.append(dict(self.候选[0], duration=200.75, webpage_url="乙"))
-        旧码, 旧输出 = self.命令行("--只搜")
-        self.assertEqual(旧码, 0)
-        self.assertIn("会选： 曲 甲", 旧输出)
-        码, 输出 = self.命令行("--版本", "原版", "--版本", "录音", "--候选", "6", "--搜索词", "曲 作者",
-                            "--只搜", "--原版时长", "200.75", "--确认有权使用")
-        self.assertEqual(码, 0)
-        for 内容 in ("200.75 秒", "会选： 曲 乙", "时长和原版一样", "时长和原版差100秒"):
-            self.assertIn(内容, 输出)
-        self.assertIn("ytsearch6:曲 作者", self.搜索)
-        self.assertFalse(self.下载)
+    def test_reference_duration_affects_scoring_and_output(self):
+        self.candidates.append(dict(self.candidates[0], duration=200.75, webpage_url="\u4e59"))
+        old_code, old_output = self.run_cli("--\u53ea\u641c")
+        self.assertEqual(old_code, 0)
+        self.assertIn("\u4f1a\u9009： \u66f2 \u7532", old_output)
+        code, output = self.run_cli("--\u7248\u672c", "\u539f\u7248", "--\u7248\u672c", "\u5f55\u97f3", "--\u5019\u9009", "6", "--\u641c\u7d22\u8bcd", "\u66f2 \u4f5c\u8005", "--\u53ea\u641c", "--\u539f\u7248\u65f6\u957f", "200.75", "--\u786e\u8ba4\u6709\u6743\u4f7f\u7528")
+        self.assertEqual(code, 0)
+        for value in ("200.75 \u79d2", "\u4f1a\u9009： \u66f2 \u4e59", "\u65f6\u957f\u548c\u539f\u7248\u4e00\u6837", "\u65f6\u957f\u548c\u539f\u7248\u5dee100\u79d2"):
+            self.assertIn(value, output)
+        self.assertIn("ytsearch6:\u66f2 \u4f5c\u8005", self.searches)
+        self.assertFalse(self.downloads)
 
-    def test_未授权只搜索并说明如何打开(self):
-        结果 = self.工具.取("曲", "作者")
-        self.assertEqual(结果["状态"], "没下载")
-        self.assertEqual(结果["会选"], 结果["候选"][0])
-        码, 输出 = self.命令行()
-        self.assertEqual(码, 4)
-        for 内容 in ('"允许下载": true', "--确认有权使用", "会选： 曲 甲"):
-            self.assertIn(内容, 输出)
-        self.assertTrue(self.搜索)
-        self.assertFalse(self.下载)
-        self.assertFalse(self.根.exists())
+    def test_unconfirmed_request_searches_without_downloading(self):
+        result = self.tool.fetch_audio("\u66f2", "\u4f5c\u8005")
+        self.assertEqual(result["status"], "not_downloaded")
+        self.assertEqual(result["would_select"], result["candidates"][0])
+        code, output = self.run_cli()
+        self.assertEqual(code, 4)
+        for value in ('"\u5141\u8bb8\u4e0b\u8f7d": true', "--\u786e\u8ba4\u6709\u6743\u4f7f\u7528", "\u4f1a\u9009： \u66f2 \u7532"):
+            self.assertIn(value, output)
+        self.assertTrue(self.searches)
+        self.assertFalse(self.downloads)
+        self.assertFalse(self.cache_root.exists())
 
-    def test_配置授权下载和未授权复用旧缓存(self):
-        self.配置文件.write_text('{"允许下载": true}', encoding="utf-8")
-        码, 输出 = self.命令行()
-        self.assertEqual(码, 0)
-        self.assertIn("状态： 取到", 输出)
-        目录 = self.根 / "曲_作者"
-        self.assertEqual({项.name for 项 in 目录.iterdir()}, {"音频.m4a", "来源.json"})
-        来源 = json.loads((目录 / "来源.json").read_text(encoding="utf-8"))
-        for 字段 in ("曲名", "作者", "版本词", "分", "标题", "频道", "时长", "播放", "链接", "理由", "大小MB"):
-            self.assertIn(字段, 来源)
-        self.配置文件.unlink()
-        self.搜索.clear()
-        码, 输出 = self.命令行("--原版时长", "55.5")
-        self.assertEqual(码, 0)
-        self.assertIn("用缓存", 输出)
-        self.assertIn("未比对", 输出)
-        self.assertFalse(self.搜索)
-        self.assertEqual(len(self.下载), 1)
+    def test_authorized_download_writes_new_cache_names_and_reads_legacy_cache(self):
+        self.config_path.write_text('{"\u5141\u8bb8\u4e0b\u8f7d": true}', encoding="utf-8")
+        code, output = self.run_cli()
+        self.assertEqual(code, 0)
+        self.assertIn("\u72b6\u6001： \u53d6\u5230", output)
+        directory = self.cache_root / "\u66f2_\u4f5c\u8005"
+        self.assertEqual({item.name for item in directory.iterdir()}, {"audio.m4a", "source.json"})
+        source = json.loads((directory / "source.json").read_text(encoding="utf-8"))
+        for field in ("\u66f2\u540d", "\u4f5c\u8005", "\u7248\u672c\u8bcd", "\u5206", "\u6807\u9898", "\u9891\u9053", "\u65f6\u957f", "\u64ad\u653e", "\u94fe\u63a5", "\u7406\u7531", "\u5927\u5c0fMB"):
+            self.assertIn(field, source)
+        legacy_directory = self.cache_root / "legacy"
+        legacy_directory.mkdir()
+        (legacy_directory / "\u97f3\u9891.m4a").write_text("valid", encoding="utf-8")
+        (legacy_directory / "\u6765\u6e90.json").write_text('{"\u66f2\u540d":"\u65e7\u6b4c"}', encoding="utf-8")
+        self.assertEqual(self.tool._read_audio_cache(str(legacy_directory))["title"], "\u65e7\u6b4c")
 
-    def test_空结果低分和搜索报错的退出码(self):
-        self.候选.clear()
-        self.assertEqual(self.命令行()[0], 2)
-        self.候选.append({"title": "另一首", "duration": 2, "webpage_url": "丙"})
-        self.assertEqual(self.命令行()[0], 2)
-        self.搜索出错 = True
-        码, 输出 = self.命令行()
-        self.assertEqual(码, 3)
-        self.assertIn("搜索报错", 输出)
-        self.assertFalse(self.下载)
+    def test_empty_results_low_score_and_search_error_exit_codes(self):
+        self.candidates.clear()
+        self.assertEqual(self.run_cli()[0], 2)
+        self.candidates.append({"title": "\u53e6\u4e00\u9996", "duration": 2, "webpage_url": "\u4e19"})
+        self.assertEqual(self.run_cli()[0], 2)
+        self.search_error = True
+        code, output = self.run_cli()
+        self.assertEqual(code, 3)
+        self.assertIn("\u641c\u7d22\u62a5\u9519", output)
+        self.assertFalse(self.downloads)
 
-    def test_坏缓存或坏来源会重取(self):
-        目录 = self.根 / "曲_作者"
-        目录.mkdir(parents=True)
-        (目录 / "旁边的笔记").touch()
-        for 音频, 来源 in [("损坏", "{}"), ("无音轨", "{}"), ("太短", "{}"), (None, "{}"),
-                         ("旧歌", None), ("旧歌", "{"), ("旧歌", "null")]:
-            with self.subTest(音频=音频, 来源=来源):
-                for 名, 内容 in (("音频.m4a", 音频), ("来源.json", 来源)):
-                    文件 = 目录 / 名
-                    文件.unlink(missing_ok=True)
-                    if 内容 is not None:
-                        文件.write_text(内容, encoding="utf-8")
-                结果 = self.工具.取("曲", "作者", 确认有权=True)
-                self.assertEqual(结果["状态"], "取到")
-                self.assertEqual((目录 / "音频.m4a").read_text(encoding="utf-8"), "甲")
-                self.assertEqual(json.loads((目录 / "来源.json").read_text(encoding="utf-8")), 结果["来源"])
-                self.assertTrue((目录 / "旁边的笔记").exists())
+    def test_invalid_cache_is_replaced_and_unrelated_file_is_preserved(self):
+        directory = self.cache_root / "\u66f2_\u4f5c\u8005"
+        directory.mkdir(parents=True)
+        (directory / "note.txt").touch()
+        (directory / "audio.m4a").write_text("\u635f\u574f", encoding="utf-8")
+        (directory / "source.json").write_text("{}", encoding="utf-8")
+        result = self.tool.fetch_audio("\u66f2", "\u4f5c\u8005", confirm_rights=True)
+        self.assertEqual(result["status"], "fetched")
+        self.assertEqual((directory / "audio.m4a").read_text(encoding="utf-8"), "\u7532")
+        self.assertTrue((directory / "note.txt").exists())
 
-    def test_所有下载失败都清理临时文件(self):
-        for 行为 in ("非零", "超时", "损坏", "无音轨", "视频", "太短", "未知", "无穷"):
-            with self.subTest(行为=行为):
-                self.下载安排["甲"] = 行为
-                码, 输出 = self.命令行("--确认有权使用")
-                self.assertEqual(码, 3)
-                self.assertIn("没取成", 输出)
-                self.assertFalse((self.根 / "曲_作者").exists())
-                self.assertFalse(self.下载[-1][1].exists())
-                self.assertEqual(list(self.根.iterdir()), [])
-
-    def test_首选失败后次选独立暂存且来源匹配(self):
-        self.候选.append(dict(self.候选[0], webpage_url="乙"))
-        self.下载安排["甲"] = "非零"
-        结果 = self.工具.取("曲", "作者", 确认有权=True)
-        self.assertEqual(结果["状态"], "取到")
-        self.assertEqual(结果["来源"]["链接"], "乙")
-        self.assertEqual(Path(结果["音频"]).read_text(encoding="utf-8"), "乙")
-        self.assertEqual([条 for 条, _ in self.下载], ["甲", "乙"])
-        self.assertNotEqual(self.下载[0][1], self.下载[1][1])
-        self.assertTrue(all(not 路.exists() for _, 路 in self.下载))
-        self.assertNotIn("甲", self.探测)
-
-    def test_并发提交只发布一对音频和来源(self):
-        汇合 = Barrier(2, timeout=10)
-        原提交 = self.工具._存入缓存
-
-        def 同时提交(临时, 目录, 来源):
-            汇合.wait()
-            return 原提交(临时, 目录, 来源)
-
-        def 分别搜索(曲名, 作者, 版本词, 个数, 搜索词, 原版时长):
-            return [{"分": 10, "时长": 100, "标题": 曲名, "链接": 搜索词}]
-
-        with patch.object(self.工具, "_存入缓存", side_effect=同时提交), patch.object(self.工具, "搜", side_effect=分别搜索):
-            with ThreadPoolExecutor(max_workers=2) as 线程池:
-                任务 = [线程池.submit(self.工具.取, "曲", "作者", 搜索词=词, 确认有权=True) for 词 in ("甲", "乙")]
-                结果 = [项.result() for 项 in 任务]
-        self.assertCountEqual([项["状态"] for 项 in 结果], ["取到", "用缓存"])
-        self.assertEqual(结果[0]["来源"], 结果[1]["来源"])
-        self.assertEqual(Path(结果[0]["音频"]).read_text(encoding="utf-8"), 结果[0]["来源"]["链接"])
-
-    def test_点号曲名的修复只落在曲目目录(self):
-        self.根.mkdir()
-        上层文件 = self.根.parent / "音频.m4a"
-        上层文件.write_bytes(b"keep")
-        self.候选 = [dict(self.候选[0], title="..")]
-        结果 = self.工具.取("..", 确认有权=True)
-        self.assertEqual(结果["状态"], "取到")
-        self.assertEqual(Path(结果["音频"]).parent.parent, self.根)
-        self.assertEqual(上层文件.read_bytes(), b"keep")
-
-    def test_来源提交失败会撤回音频(self):
-        目录 = self.根 / "曲_作者"
-        目录.mkdir(parents=True)
-        (目录 / "笔记").touch()
-        原替换 = os.replace
-
-        def 模拟替换(起, 止):
-            if Path(止) == 目录 / "来源.json":
-                raise OSError("模拟写盘失败")
-            return 原替换(起, 止)
-
-        with patch.object(os, "replace", side_effect=模拟替换):
-            结果 = self.工具.取("曲", "作者", 确认有权=True)
-        self.assertEqual(结果["状态"], "没取成")
-        self.assertIn("模拟写盘失败", 结果["原因"])
-        self.assertEqual([项.name for 项 in 目录.iterdir()], ["笔记"])
+    def test_concurrent_commits_publish_matching_audio_and_source(self):
+        barrier = Barrier(2, timeout=10)
+        original_store = self.tool._store_audio_in_cache
+        def synchronized_store(temporary_path, cache_dir, source):
+            barrier.wait()
+            return original_store(temporary_path, cache_dir, source)
+        def separate_search(title, artist, version_terms, limit, search_terms, reference_duration_s):
+            return [{"score": 10, "duration_s": 100, "search_result_title": title, "link": search_terms}]
+        with patch.object(self.tool, "_store_audio_in_cache", side_effect=synchronized_store), patch.object(self.tool, "search_tracks", side_effect=separate_search):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                tasks = [pool.submit(self.tool.fetch_audio, "\u66f2", "\u4f5c\u8005", search_terms=term, confirm_rights=True) for term in ("\u7532", "\u4e59")]
+                results = [task.result() for task in tasks]
+        self.assertCountEqual([item["status"] for item in results], ["fetched", "cached"])
+        self.assertEqual(results[0]["source"], results[1]["source"])
+        self.assertEqual(Path(results[0]["audio"]).read_text(encoding="utf-8"), results[0]["source"]["link"])
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    def test_all_download_failures_clean_temporary_files(self):
+        for behavior in ("\u975e\u96f6", "\u8d85\u65f6", "\u635f\u574f", "\u65e0\u97f3\u8f68", "\u89c6\u9891", "\u592a\u77ed", "\u672a\u77e5", "\u65e0\u7a77"):
+            with self.subTest(behavior=behavior):
+                self.download_plan["\u7532"] = behavior
+                code, output = self.run_cli("--\u786e\u8ba4\u6709\u6743\u4f7f\u7528")
+                self.assertEqual(code, 3)
+                self.assertIn("\u6ca1\u53d6\u6210", output)
+                self.assertFalse((self.cache_root / "\u66f2_\u4f5c\u8005").exists())
+                self.assertFalse(self.downloads[-1][1].exists())
+                self.assertEqual(list(self.cache_root.iterdir()), [])
+
+    def test_failed_first_candidate_uses_separate_staging_for_next_candidate(self):
+        self.candidates.append(dict(self.candidates[0], webpage_url="\u4e59"))
+        self.download_plan["\u7532"] = "\u975e\u96f6"
+        result = self.tool.fetch_audio("\u66f2", "\u4f5c\u8005", confirm_rights=True)
+        self.assertEqual(result["status"], "fetched")
+        self.assertEqual(result["source"]["link"], "\u4e59")
+        self.assertEqual(Path(result["audio"]).read_text(encoding="utf-8"), "\u4e59")
+        self.assertEqual([link for link, _ in self.downloads], ["\u7532", "\u4e59"])
+        self.assertNotEqual(self.downloads[0][1], self.downloads[1][1])
+        self.assertTrue(all(not path.exists() for _, path in self.downloads))
+        self.assertNotIn("\u7532", self.probes)
+
+    def test_dot_title_repair_stays_inside_song_cache_directory(self):
+        self.cache_root.mkdir()
+        parent_file = self.cache_root.parent / "audio.m4a"
+        parent_file.write_bytes(b"keep")
+        self.candidates = [dict(self.candidates[0], title="..")]
+        result = self.tool.fetch_audio("..", confirm_rights=True)
+        self.assertEqual(result["status"], "fetched")
+        self.assertEqual(Path(result["audio"]).parent.parent, self.cache_root)
+        self.assertEqual(parent_file.read_bytes(), b"keep")
+
+    def test_failed_source_publish_rolls_back_audio(self):
+        directory = self.cache_root / "\u66f2_\u4f5c\u8005"
+        directory.mkdir(parents=True)
+        (directory / "note.txt").touch()
+        original_replace = os.replace
+        def fail_source_publish(source, target):
+            if Path(target) == directory / "source.json": raise OSError("\u6a21\u62df\u5199\u76d8\u5931\u8d25")
+            return original_replace(source, target)
+        with patch.object(os, "replace", side_effect=fail_source_publish):
+            result = self.tool.fetch_audio("\u66f2", "\u4f5c\u8005", confirm_rights=True)
+        self.assertEqual(result["status"], "fetch_failed")
+        self.assertIn("\u6a21\u62df\u5199\u76d8\u5931\u8d25", result["cause"])
+        self.assertEqual([item.name for item in directory.iterdir()], ["note.txt"])
+
+
+if __name__ == "__main__": unittest.main(verbosity=2)

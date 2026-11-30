@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.12 (2026-11-30)
+
+The tools are now written in English, every message exists in three languages, and the licence is MIT.
+
+**English code**
+- File names, functions, variables, internal field names and enum values are English: `lay.py`, `check.py`, `analyze_video.py`, `reactions.py` and so on. The Chinese-named scripts are gone; use `python tools/bgm.py <command>`.
+- Output files have English names: `<out>.lay_report.json`, `<out>.self_check.json`, `<out>.music.wav`, `<audio>.analysis.json`, `<audio>.lyrics.json`, `_bgm_analysis_<name>/video_analysis.json`, `contact_sheet_N.jpg`. Files written by earlier versions under their Chinese names are still found and read.
+- Still accepted, so nothing an existing user has breaks: Chinese field names and values in cue sheets (mixed with English if you like), the Chinese option aliases (`--观众`), Chinese keys in the config file, and old caches.
+- With `lang: zh`, what the tools print and the JSON they write is byte-for-byte what v0.11 produced. This was checked by running both versions on six films and comparing every line and every file.
+
+**Messages**
+- Every sentence the tools show has an id and an English, a Chinese and a Japanese template in `tools/i18n_catalog.json` (about 500 messages). The earlier approach, translating finished Chinese sentences after the fact, covered about six in ten self-check sentences; that gap is closed.
+- `python tools/check_i18n.py` now checks that each id exists in all three languages with the same placeholders, that each call passes exactly those, and that no CJK text is left in the code apart from option aliases and data used to match what other sites publish.
+
+**Licence**
+- MIT (was a non-commercial research licence). The licence covers this repository, not the music you use.
+
+**Documents**
+- README: two new sections, "What is different about it" and "Where it is useful", in all three languages.
+- All documents updated for the new file and command names, and every line of the Chinese and Japanese versions checked against the English.
+
 ## v0.11 (2026-11-30)
 
 Three languages, English first; platform terms checked; safer defaults.
