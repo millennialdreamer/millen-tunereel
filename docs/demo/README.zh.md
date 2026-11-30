@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Sneaky Snitch | 契合向 | **定了这首** | 蹑手蹑脚，低、不急（86 BPM），乐句之间有空隙，画面的包袱落得进去。内核对得上：一个打着小算盘、马上要被逮住的家伙 |
 | Fluffing a Duck | 契合向 | 备选 | 弹跳、搞笑，但放在哪条搞笑片下面都行；百搭的音乐对这条片不叫搭配 |
-| Monkeys Spinning Monkeys | 流量向 | 没选 | 认得的人多（维基的作曲者条目把它列为 TikTok 上播放最多的曲子之一），问题也在这：放在可爱动物片上，反应是"又是这首" |
+| Monkeys Spinning Monkeys | 流量向 | 没选 | 认得的人多（维基的作曲者条目把它列为 TikTok 上播放最多的曲子之一），问题也在这：放在可爱动物片上，反应是「又是这首」 |
 
 另外两首，默认来源核对不出这群观众认不认得；点歌单里照实写了，没有猜。
 
@@ -65,15 +65,15 @@
 |---|---|
 | 两条提醒都还在 | 定下的这首低音重，手机上会偏小；做到 -14 LUFS 让它的重音被限幅削了 5 dB。这次保留了这首，并照实写出来 |
 | 静掉原声，音效也一起没了 | 片子的音乐和音效在同一条声音里；工具只能整条留或整条去掉，拆不开。配乐后的版本里 32.4 秒那一下没有声音 |
-| 三首候选，同一位作者 | 候选范围是按"能不能转载"限的，不是按"哪首最配"限的 |
-| 定下的这首在技能自己的"用滥了"名单上 | `zh/references/03_联想风险卡.md` 和 `zh/references/02_声音世界包.md` 的第 35 张卡都点名 Sneaky Snitch（和 Monkeys Spinning Monkeys）已经用烂，这是在中文平台上观察到的。这次只有三首可以转载的曲子可挑，还是用了它；平常不限曲库、又是给这群观众看的片子，就该避开 |
+| 三首候选，同一位作者 | 候选范围是按「能不能转载」限的，不是按「哪首最配」限的 |
+| 定下的这首在技能自己的「用滥了」名单上 | `zh/references/03_联想风险卡.md` 和 `zh/references/02_声音世界包.md` 的第 35 张卡都点名 Sneaky Snitch（和 Monkeys Spinning Monkeys）已经用烂，这是在中文平台上观察到的。这次只有三首可以转载的曲子可挑，还是用了它；平常不限曲库、又是给这群观众看的片子，就该避开 |
 | 搭配没有量 | 量不了。上面表里的理由是 AI 的读法，听的人可以不同意 |
 
 ## 自己跑一遍
 
 音乐和完整的片子不在这个仓库里。Sneaky Snitch 到 incompetech.com 取，片子到 Internet Archive 取（条目 `Caminandes2GranDillama`）。
 
-编排单里的路径是按"你在哪个文件夹里跑命令"来找的，所以在你自己的文件夹里做：
+编排单里的路径是按「你在哪个文件夹里跑命令」来找的，所以在你自己的文件夹里做：
 
 1. 建一个工作文件夹，把 [`cue_sheet.json`](cue_sheet.json) 拷进去。
 2. 把片子的 0:55–2:05 截出来，存成这个文件夹里的 `film.mp4`。
@@ -93,7 +93,7 @@ python <skill>/tools/bgm.py preview cue_sheet.json
 | 作品 | 署名 | 许可 |
 |---|---|---|
 | 片子：*Caminandes 2: Gran Dillama*（2013），截取 0:55–2:05，重新压缩 | (CC) Blender Foundation, caminandes.com。导演 Pablo Vazquez；音乐和声音 Jan Morgenstern | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 音乐："Sneaky Snitch" | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 音乐：「Sneaky Snitch」 | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `caminandes2_scored.mp4` | 上面那部片去掉原声，铺上经过剪接的上面那首曲子 | 两部分各自适用上面两个许可 |
 
 仓库的 MIT 许可只管代码和说明，不管这两个视频文件。

@@ -516,7 +516,7 @@
 },
 "pairing": {
 "en": "fit",
-"ja": "組み合わせ"
+"ja": "フィット"
 },
 "design_checks": {
 "en": "design",
@@ -620,7 +620,7 @@
 },
 "voiceover": {
 "en": "voiceover",
-"ja": "ナレーション（voiceover）"
+"ja": "ナレーション動画（voiceover）"
 },
 "no_dialogue": {
 "en": "no_dialogue",
@@ -737,7 +737,7 @@
 "analyze_track.help_no_vocal": {
 "zh": "跳过认歌声那一步",
 "en": "Skip vocal detection",
-"ja": "歌声検出をスキップ"
+"ja": "ボーカル検出をスキップ"
 },
 "analyze_track.help_recompute": {
 "zh": "不用已有的量测，重新量一遍",
@@ -827,12 +827,12 @@
 "analyze_track.vocals_warning": {
 "zh": "不可靠：实测漏判过《すずめ》（有人唱，量出来 0）。有没有人声以曲目资料为准，这个数只当旁证",
 "en": "Unreliable: a test missed vocals in \"Suzume\" and measured 0. Use track metadata to determine whether vocals are present; treat this score as supporting evidence only.",
-"ja": "信頼性は低い：《すずめ》では歌声があるのに0と判定した。ボーカルの有無は曲の情報を優先し、この数値は参考程度にする。"
+"ja": "信頼性は低い：『すずめ』ではボーカルがあるのに0と判定した。ボーカルの有無は曲の情報を優先し、この数値は参考程度にする。"
 },
 "analyze_video.audio_shortfall": {
 "zh": "声音轨比画面短 {seconds} 秒：片子文件多半有毛病（下载、导出时断了）。后面那段\"没人说话、没声音\"是假的，先换一个好的文件再量",
 "en": "The audio track is {seconds} seconds shorter than the picture. The film file is probably faulty (the download or export was cut off). The later section marked \"no speech, no sound\" is false. Replace the file with a good copy and analyze it again.",
-"ja": "音声トラックは映像より {seconds} 秒短い。映像ファイルに問題がある可能性が高い（ダウンロードまたは書き出しが途中で切れた）。後半の「話し声も音もない」という判定は誤り。正常なファイルに差し替えて再分析する。"
+"ja": "音声トラックは映像より {seconds} 秒短い。映像ファイルに問題がある可能性が高い（ダウンロードまたは書き出しが途中で切れた）。後半の「発話も音もない」という判定は誤り。正常なファイルに差し替えて再分析する。"
 },
 "analyze_video.audio_summary": {
 "zh": "原声：有声 {audible}｜有人说话 {speech}｜原声里有音乐 {music}｜响度 {loudness} dB",
@@ -1117,7 +1117,7 @@
 "check.message_030": {
 "zh": "。要让这几句听得清：在它们前面写台阶收下去，或停，或写进\"台词窗\"。自动认会认错（唱出来的、背景里的人声），听一下是不是真有人在说话",
 "en": ". To make these lines audible, add steps to lower the music before them, stop it, or add them to \"dialogue_windows\". Automatic detection can be wrong (singing or background voices); listen to check whether someone is speaking",
-"ja": "。聞き取れるように、その前にステップを書いて音楽を下げるか、止めるか、\"dialogue_windows\" に追加する。自動検出は歌声や背景の声を誤認することがあるため、実際に話しているか聞いて確かめる"
+"ja": "。聞き取れるように、その前にステップを書いて音楽を下げるか、止めるか、\"dialogue_windows\" に追加する。自動検出はボーカルや背景の声を誤認することがあるため、実際に話しているか聞いて確かめる"
 },
 "check.message_031": {
 "zh": "1 台词压得住音乐",
@@ -1537,7 +1537,7 @@
 "check.message_114": {
 "zh": "；最重要一刻之后 10 秒内就收了——高潮刚起就被拉低",
 "en": "; it drops within 10 seconds of the most important moment—the climax is lowered just as it begins",
-"ja": "；最も重要な瞬間から 10 秒以内に音量を下げている。盛り上がり始めたところで音が引っ込む"
+"ja": "；最も重要な瞬間から 10 秒以内に音量を下げている。クライマックスが始まったところで音が引っ込む"
 },
 "check.message_115": {
 "zh": "8 没有被压得忽高忽低",
@@ -1687,12 +1687,12 @@
 "check.message_150": {
 "zh": "搭配里的气质、音色、画风、联想；会不会出戏；音乐挂没挂在人身上——看理由书，要人听。停的地方观众有没有在等——看剧本",
 "en": "Character, timbre, visual style, and associations in the fit; whether the music feels out of place; whether it follows the person—see the rationale and listen. Whether viewers are waiting during a stop—check the script",
-"ja": "組み合わせの雰囲気、音色、画風、連想；音楽が浮いていないか；人物に寄り添っているかは、選曲理由書を見て聞いて判断する。音楽を止めた場所で視聴者が待っているかは脚本を確認する"
+"ja": "フィット（雰囲気、音色、画風、連想）；音楽が浮いていないか；人物に寄り添っているかは、選曲理由書を見て聞いて判断する。音楽を止めた場所で視聴者が待っているかは脚本を確認する"
 },
 "check.message_151": {
 "zh": "待人听：这是试听片。自查只量得出硬伤，量不出搭配、联想和有没有权用这首歌。有人从头听完并点头、确认过这首歌能不能用之前，不要发布",
 "en": "Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit, associations, or whether this song can legally be used. Do not publish until someone has listened from start to finish, approved it, and confirmed that the song may be used",
-"ja": "人による試聴待ち：これは試聴版だ。セルフチェックで測れるのは機械的な欠陥だけで、組み合わせや連想、この曲の使用権は判断できない。誰かが最初から最後まで聞いて了承し、使用可能な曲か確認するまでは公開しない"
+"ja": "人による試聴待ち：これは試聴版だ。セルフチェックで測れるのは機械的な欠陥だけで、フィットや連想、この曲の使用権は判断できない。誰かが最初から最後まで聞いて了承し、使用可能な曲か確認するまでは公開しない"
 },
 "check.message_153": {
 "zh": "对上  ",
@@ -1772,7 +1772,7 @@
 "check.message_168": {
 "zh": "提醒、搭配、设计几项只是参考，不为了它们去换歌。搭配（气质、音色、画风、联想）量不了，要人听。",
 "en": "Reminders, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.",
-"ja": "注意・組み合わせ・設計の項目は参考にすぎず、それだけを理由に曲を替えない。組み合わせ（雰囲気、音色、画風、連想）は測定できないので、人が聞く必要がある。"
+"ja": "注意・フィット・設計の項目は参考にすぎず、それだけを理由に曲を替えない。フィット（雰囲気、音色、画風、連想）は測定できないので、人が聞く必要がある。"
 },
 "check.message_169": {
 "zh": "发布状态：",
@@ -2122,7 +2122,7 @@
 "lay.ambient_setting_ignored": {
 "zh": "写了\"环境声当主角\"，但原声被去掉了或本来就没声：这一项没起作用，音乐照平常的无台词片做",
 "en": "\"ambient_audio_leads\" is set, but the original audio was removed or is silent. This setting has no effect; the music is handled as a usual no-dialogue film.",
-"ja": "\"ambient_audio_leads\" が指定されているが、元音声が削除されているか無音だ。この設定は機能せず、通常のセリフなし映像として音楽を処理する。"
+"ja": "\"ambient_audio_leads\" が指定されているが、元の音声が削除されているか無音だ。この設定は機能せず、通常のセリフなし映像として音楽を処理する。"
 },
 "lay.bass_below_phone_band": {
 "zh": "这首歌有 {loss} dB 的声音在 200 Hz 以下，手机外放放不出来：仪表上够响，手机上会偏小、偏空。",
@@ -2147,7 +2147,7 @@
 "lay.detected_dialogue": {
 "zh": "没给能用的字幕或台词窗，从原声里自己认出 {count} 处有人说话（占片长 {ratio}），按这些保护台词。自动认会漏轻声和被盖住的话，有字幕还是给字幕",
 "en": "No usable subtitles or dialogue windows were provided, so {count} speech intervals were detected in the original audio (covering {ratio} of the film). These intervals are used to protect dialogue. Automatic detection can miss quiet or masked speech; provide subtitles if available.",
-"ja": "使える字幕もセリフ区間も指定されていないため、元の音声から話し声を {count} 区間検出した（映像の {ratio}）。この区間ではセリフを保護する。自動検出では小さな声や音楽に埋もれた声を見落とすことがある。字幕があれば指定する。"
+"ja": "使える字幕もセリフ区間も指定されていないため、元の音声から発話を {count} 区間検出した（映像の {ratio}）。この区間ではセリフを保護する。自動検出では小さな声や音楽に埋もれた声を見落とすことがある。字幕があれば指定する。"
 },
 "lay.dialogue_summary": {
 "zh": "台词 {count} 处（{source}）｜最吃紧的一句比音乐高 {minimum} dB｜平均高 {mean} dB（{band}；全频平均高 {full_range}）｜这首歌在手机上少掉 {loss} dB",
@@ -2167,17 +2167,17 @@
 "lay.empty_subtitles": {
 "zh": "字幕文件里一句都没读出来（{path}），改成自己从原声里认说话",
 "en": "No lines could be read from the subtitle file ({path}); detecting speech from the original audio instead.",
-"ja": "字幕ファイルからセリフを読み取れなかった（{path}）。元の音声から話し声を検出する。"
+"ja": "字幕ファイルからセリフを読み取れなかった（{path}）。元の音声から発話を検出する。"
 },
 "lay.entire_mix_attenuated": {
 "zh": "混完太响，整条（连原声）一起压低了 {reduction} dB 防破音",
 "en": "The mix was too loud, so the whole track (including original audio) was lowered by {reduction} dB to prevent clipping.",
-"ja": "ミックスが大きすぎたため、クリッピングを防ぐ目的で元音声も含めて全体を {reduction} dB 下げた。"
+"ja": "ミックスが大きすぎたため、クリッピングを防ぐ目的で元の音声も含めて全体を {reduction} dB 下げた。"
 },
 "lay.existing_music": {
 "zh": "片子的原声里本来就有音乐（约占 {ratio} 的时间）。再铺一首，两首会打架。想清楚：静掉原声（\"原声\": \"去\"），还是这条片不该再铺",
 "en": "The film’s original audio already contains music (about {ratio} of the time). Adding another track may clash. Decide whether to mute the original audio (\"original_audio\": \"mute\") or skip scoring this film.",
-"ja": "映像の元音声にはすでに音楽が含まれている（時間の約 {ratio}）。さらに曲を重ねるとぶつかる可能性がある。元音声を消音する（\"original_audio\": \"mute\"）か、この映像には音楽を付けないかを決める。"
+"ja": "映像の元の音声にはすでに音楽が含まれている（時間の約 {ratio}）。さらに曲を重ねるとぶつかる可能性がある。元の音声を消音する（\"original_audio\": \"mute\"）か、この映像には音楽を付けないかを決める。"
 },
 "lay.film_summary": {
 "zh": "片型：{film_type}（{source}）｜音乐 {start}s 进、{end}s 出，占片长 {coverage}｜停 {count} 次",
@@ -2247,7 +2247,7 @@
 "lay.match_original_loudness": {
 "zh": "没台词，但片子自己的原声已经有 {original} LUFS（成片目标 {target}），音乐做成和原声一样响。原声里要是有要听清的声音（脚步、海浪、一声响），听一下有没有被盖；要让音乐当主角就压原声（\"原声增益dB\"）或写\"原声\": \"去\"",
 "en": "There is no dialogue, but the film’s original audio is already {original} LUFS (final target {target}). The music is set to the same loudness as the original audio. If the original audio contains sounds that should be heard (footsteps, waves, a single impact), check that they are not masked. To make music the focus, lower the original audio (\"original_audio_gain_db\") or set \"original_audio\": \"mute\".",
-"ja": "セリフはないが、映像の元音声はすでに {original} LUFS ある（完成音量の目標 {target}）。音楽は元音声と同じ音量にする。元音声に聞かせたい音（足音、波音、単発の音）がある場合、埋もれていないか確認する。音楽を主役にするには、元音声を下げる（\"original_audio_gain_db\"）か、\"original_audio\": \"mute\" にする。"
+"ja": "セリフはないが、映像の元の音声はすでに {original} LUFS ある（完成音量の目標 {target}）。音楽は元の音声と同じ音量にする。元の音声に聞かせたい音（足音、波音、単発の音）がある場合、埋もれていないか確認する。音楽を主役にするには、元の音声を下げる（\"original_audio_gain_db\"）か、\"original_audio\": \"mute\" にする。"
 },
 "lay.maximum_music_cut": {
 "zh": "，最多压 {cut} dB",
@@ -2262,7 +2262,7 @@
 "lay.music_clears_peaks": {
 "zh": "，原声自己顶到头的地方音乐整个让开",
 "en": ", with the music dropping out where the original audio reaches full scale",
-"ja": "、元音声がフルスケールに達する箇所では音楽を完全に引いた"
+"ja": "、元の音声がフルスケールに達する箇所では音楽を完全に引いた"
 },
 "lay.music_dynamic_range": {
 "zh": "音乐自己的强弱差了 {difference} dB：片子 {quiet_start}s 起那 8 秒比最响的（{loud_start}s 起）轻这么多。没台词的片音乐是唯一的声音，手机外放时轻的那段几乎听不见。办法：给轻的那一段写\"增益dB\"抬起来；或开\"先稳\"把强弱收窄；或换一个录音、换一段",
@@ -2272,12 +2272,12 @@
 "lay.music_masks_original": {
 "zh": "片子的原声里有它自己的声音（不是音乐也不是说话，{original} LUFS），现在音乐比它响 {margin} dB。这些声音要是戏的一部分（机关、脚步、海浪、一声响），会被盖住：抬原声（\"原声增益dB\"），或把\"成片响度LUFS\"调低",
 "en": "The film’s original audio contains its own sounds (not music or speech, {original} LUFS), and the music is now {margin} dB louder. If these sounds are part of the scene (a mechanism, footsteps, waves, an impact), they will be masked. Raise the original audio (\"original_audio_gain_db\") or lower \"output_loudness_lufs\".",
-"ja": "映像の元音声には独自の音が含まれている（音楽でも話し声でもない音、{original} LUFS）が、現在は音楽のほうが {margin} dB 大きい。これらが場面の一部（機械音、足音、波音、単発の音）なら埋もれてしまう。元音声を上げる（\"original_audio_gain_db\"）か、\"output_loudness_lufs\" を下げる。"
+"ja": "映像の元の音声には独自の音が含まれている（音楽でも発話でもない音、{original} LUFS）が、現在は音楽のほうが {margin} dB 大きい。これらが場面の一部（機械音、足音、波音、単発の音）なら埋もれてしまう。元の音声を上げる（\"original_audio_gain_db\"）か、\"output_loudness_lufs\" を下げる。"
 },
 "lay.music_peak_reduction": {
 "zh": "音乐叠上原声会破音：原声不动，只在冒顶的那几下把音乐压下去（合计 {duration} 秒",
 "en": "The music clips when mixed with the original audio. The original audio is unchanged; the music is lowered only at peaks (total: {duration} seconds",
-"ja": "元音声に音楽を重ねると音割れする。元音声は変えず、ピークの箇所だけ音楽を下げた（合計 {duration} 秒"
+"ja": "元の音声に音楽を重ねると音割れする。元の音声は変えず、ピークの箇所だけ音楽を下げた（合計 {duration} 秒"
 },
 "lay.music_peak_reduction_advice": {
 "zh": "）。压的时间长了会听出音乐一抖一抖，那就把音乐整体放低一点（\"音乐底dB\"）",
@@ -2327,7 +2327,7 @@
 "lay.quiet_ambient": {
 "zh": "原声很轻，要整条抬 {gain} dB 才到成片响度，底噪也会跟着抬起来：只抬了 18 dB。把\"成片响度LUFS\"写低一点（比如 -18）更干净",
 "en": "The original audio is very quiet. It would need to be raised by {gain} dB across the whole film to reach the final loudness, which would also raise the noise floor. It was raised by only 18 dB. Set \"output_loudness_lufs\" lower (for example, -18) for a cleaner result.",
-"ja": "元音声がとても小さい。完成音量にするには全体を {gain} dB 上げる必要があり、ノイズも大きくなる。そのため 18 dB だけ上げた。よりきれいに仕上げるには \"output_loudness_lufs\" を低くする（例：-18）。"
+"ja": "元の音声がとても小さい。完成音量にするには全体を {gain} dB 上げる必要があり、ノイズも大きくなる。そのため 18 dB だけ上げた。よりきれいに仕上げるには \"output_loudness_lufs\" を低くする（例：-18）。"
 },
 "lay.seam_aligned": {
 "zh": "第 {segment} 段是跳接：为了让律动接得上，歌起从 {before}s 自动挪到 {after}s（接缝两边的律动相似度 {original_score} → {aligned_score}）",
@@ -2367,7 +2367,7 @@
 "lay.silent_pause": {
 "zh": "片子 {start}–{end}s 停了 {duration} 秒，这几秒是彻底没声（片子自己也没有声音）。短的真空有力，长了像播放坏了：超过 3 秒就听一下，或让前一段的尾巴拖长一点、后一段提前慢慢进",
 "en": "The film is silent from {start} to {end}s for {duration} seconds; there is no sound at all, including in the original audio. A short silence can be effective, but a long one can sound like playback failed. Listen if it exceeds 3 seconds, or extend the previous segment and bring the next one in earlier with a fade.",
-"ja": "映像の {start}–{end}s は {duration} 秒間、元音声も含めて完全な無音だ。短い無音は効果的だが、長いと再生不良のように聞こえる。3 秒を超えたら試聴するか、前のセグメントを延ばし、次を早めにフェードインさせる。"
+"ja": "映像の {start}–{end}s は {duration} 秒間、元の音声も含めて完全な無音だ。短い無音は効果的だが、長いと再生不良のように聞こえる。3 秒を超えたら試聴するか、前のセグメントを延ばし、次を早めにフェードインさせる。"
 },
 "lay.song_runs_out": {
 "zh": "第 {segment} 段：歌在片子 {end}s 就放完了，编排单写的是用到 {planned_end}s，后面 {missing_s} 秒没有音乐",
@@ -2382,7 +2382,7 @@
 "lay.source_clipped": {
 "zh": "片子的原声自己就超了满刻度（解码出来最高 +{peak_db} dB）。播放器放它时这几下本来就是削平的，这里照削平后的算",
 "en": "The film’s original audio already exceeds full scale (decoded peak: +{peak_db} dB). These peaks are already clipped during playback, so calculations here use the clipped signal.",
-"ja": "映像の元音声はすでにフルスケールを超えている（デコード時のピーク +{peak_db} dB）。再生時にこのピークはすでにクリップされるため、ここではクリップ後の音で計算する。"
+"ja": "映像の元の音声はすでにフルスケールを超えている（デコード時のピーク +{peak_db} dB）。再生時にこのピークはすでにクリップされるため、ここではクリップ後の音で計算する。"
 },
 "lay.span": {
 "zh": "{start}–{end}",
@@ -2402,12 +2402,12 @@
 "lay.speech_below_margin": {
 "zh": "{start}–{end}s 有人说话，只比音乐高 {margin} dB（要 {required}）。这条片音乐是主角，工具不会为这一句把整段音乐压低：在这句前面写一个台阶收下去、说完再写一个负的\"降dB\"抬回来，或者在这句停",
 "en": "Speech at {start}–{end}s is only {margin} dB above the music (required: {required}). Music is the focus for this film, so the tool will not lower the whole music segment for this line. Add a step before the line to lower the music and a negative \"drop_db\" step after it to bring it back up, or stop the music during the line.",
-"ja": "{start}–{end}s の話し声は音楽より {margin} dB しか高くない（必要値：{required}）。この映像では音楽が主役なので、このセリフのためにツールがセグメント全体の音楽を下げることはない。セリフの前に音量を下げるステップを置き、後に負の \"drop_db\" で戻すか、その間は音楽を止める。"
+"ja": "{start}–{end}s の発話は音楽より {margin} dB しか高くない（必要値：{required}）。この映像では音楽が主役なので、このセリフのためにツールがセグメント全体の音楽を下げることはない。セリフの前に音量を下げるステップを置き、後に負の \"drop_db\" で戻すか、その間は音楽を止める。"
 },
 "lay.speech_detection_failed": {
 "zh": "没给字幕，自动认说话也没跑起来（{reason}）。片子要是有人说话，台词现在没有任何保护",
 "en": "No subtitles were provided, and automatic speech detection did not run ({reason}). If anyone speaks in the film, the dialogue currently has no protection.",
-"ja": "字幕が指定されておらず、自動発話検出も実行できなかった（{reason}）。映像に話し声がある場合、セリフは保護されていない。"
+"ja": "字幕が指定されておらず、自動発話検出も実行できなかった（{reason}）。映像に発話がある場合、セリフは保護されていない。"
 },
 "lay.speed_change": {
 "zh": "第 {segment} 段变速 {percent}%：",
@@ -2437,7 +2437,7 @@
 "lay.uncovered_speech": {
 "zh": "这几处原声里像有人说话，但字幕/台词窗没盖到，现在没保护：",
 "en": "These parts of the original audio sound like speech, but subtitles/dialogue windows do not cover them. They are unprotected: ",
-"ja": "元の音声に話し声らしい箇所があるが、字幕／セリフ区間でカバーされていないため保護されていない："
+"ja": "元の音声に発話らしい箇所があるが、字幕／セリフ区間でカバーされていないため保護されていない："
 },
 "lay.unknown_field": {
 "zh": "⚠ 编排单里有不认识的字段名「{field}」，程序没用上它（多半是拼错了；字段名见 zh/references/07_编排单格式.md）",
@@ -2447,7 +2447,7 @@
 "lay.unprotected_speech": {
 "zh": "编排单写了\"无台词\"，但原声里认出 {count} 处有人说话（",
 "en": "The cue sheet says \"no_dialogue\", but {count} speech intervals were detected in the original audio (",
-"ja": "キューシートは \"no_dialogue\" だが、元の音声から話し声を {count} 区間検出した（"
+"ja": "キューシートは \"no_dialogue\" だが、元の音声から発話を {count} 区間検出した（"
 },
 "lay.unprotected_speech_advice": {
 "zh": "），这几处没有自动保护。要保护：在这几句前写台阶收下去、说完抬回来，或在这几句停，或把它们写进\"台词窗\"",
@@ -2512,17 +2512,17 @@
 "lyrics.no_vocal_entry": {
 "zh": "没量到可用的人声位置，不能计算偏移",
 "en": "No usable vocal entry point was detected, so the offset cannot be calculated",
-"ja": "使える歌声の入り位置が検出できず、オフセットを計算できない"
+"ja": "使えるボーカルの入り位置が検出できず、オフセットを計算できない"
 },
 "lyrics.offset_small": {
 "zh": "人声进来的地方和歌词库只差 {offset} 秒，未建议偏移",
 "en": "The vocal entry differs from the lyrics database by only {offset} seconds; no offset is suggested",
-"ja": "歌声の入りと歌詞データベースとの差はわずか {offset} 秒。オフセットは提案しない"
+"ja": "ボーカルの入りと歌詞データベースとの差はわずか {offset} 秒。オフセットは提案しない"
 },
 "lyrics.offset_too_large": {
 "zh": "人声位置和歌词库差了 {offset} 秒，超出建议范围，未建议偏移；此检测可能不准",
 "en": "The vocal entry differs from the lyrics database by {offset} seconds, beyond the suggested range. No offset is suggested; this detection may be inaccurate",
-"ja": "歌声の入りと歌詞データベースとの差は {offset} 秒で、推奨範囲を超える。オフセットは提案しない。この検出は不正確な場合がある"
+"ja": "ボーカルの入りと歌詞データベースとの差は {offset} 秒で、推奨範囲を超える。オフセットは提案しない。この検出は不正確な場合がある"
 },
 "lyrics.reliable": {
 "zh": "可信",
@@ -2542,12 +2542,12 @@
 "lyrics.suggest_offset": {
 "zh": "建议整体偏移 {offset} 秒（负数是早）；依据是听到的人声首入位置，可能不准",
 "en": "Suggest shifting all timestamps by {offset} seconds (negative means earlier), based on the detected first vocal entry; this may be inaccurate",
-"ja": "全時刻を {offset} 秒ずらすことを推奨する（負の値は前へ）。検出した歌声の最初の入りに基づくため、不正確な場合がある"
+"ja": "全時刻を {offset} 秒ずらすことを推奨する（負の値は前へ）。検出したボーカルの最初の入りに基づくため、不正確な場合がある"
 },
 "lyrics.summary": {
 "zh": "《{track}》{artist}｜歌词库 {lyrics_duration} 秒，音频 {audio_duration} 秒，差 {difference}｜{reliability}｜{line_count} 句",
 "en": "\"{track}\" {artist} | lyrics database {lyrics_duration} seconds, audio {audio_duration} seconds, difference {difference} | {reliability} | {line_count} lines",
-"ja": "《{track}》{artist}｜歌詞データベース {lyrics_duration} 秒、音声 {audio_duration} 秒、差 {difference} 秒｜{reliability}｜{line_count} 行"
+"ja": "『{track}』{artist}｜歌詞データベース {lyrics_duration} 秒、音声 {audio_duration} 秒、差 {difference} 秒｜{reliability}｜{line_count} 行"
 },
 "lyrics.unreliable": {
 "zh": "不可信",
@@ -2557,12 +2557,12 @@
 "lyrics.vocal_entry_not_detected": {
 "zh": "没听出人声在哪进来（有伴奏的流行歌上常常听不出）",
 "en": "Could not detect where vocals enter (this often happens in pop songs with accompaniment)",
-"ja": "歌声が入る位置を検出できなかった（伴奏のあるポップスではよくある）"
+"ja": "ボーカルが入る位置を検出できなかった（伴奏のあるポップスではよくある）"
 },
 "lyrics.vocal_first_entry": {
 "zh": "听到人声首入 {first_entry} 秒，歌词第一句为 {first_lyric} 秒；此检测在有伴奏的流行歌上可能不准",
 "en": "Vocals first detected at {first_entry} seconds; the first lyric line starts at {first_lyric} seconds. This detection may be inaccurate in pop songs with accompaniment",
-"ja": "歌声の最初の入りを {first_entry} 秒、歌詞の最初の行を {first_lyric} 秒と検出。伴奏のあるポップスではこの検出が不正確な場合がある"
+"ja": "ボーカルの最初の入りを {first_entry} 秒、歌詞の最初の行を {first_lyric} 秒と検出。伴奏のあるポップスではこの検出が不正確な場合がある"
 },
 "lyrics.warning_line": {
 "zh": "！{warning}",

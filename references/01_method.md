@@ -140,7 +140,7 @@ These seven things answer three questions:
 | A break | Cut mid-phrase, misplaced climax, cut-off ending, or a stop with nobody waiting | Five |
 
 ## You must be able to write a "rationale" for every scoring job
-For the rationale format, use Step 7 in `SKILL.md` (fit → lift → associations → authorization → design → arrangement → levels → risks). The old version here began with "that moment" and is withdrawn.
+For the rationale format, use Step 7 in `SKILL.md` (fit → lift → associations → authorization → design → arrangement → volume → risks). The old version here began with "that moment" and is withdrawn.
 **If you cannot give evidence for a part, you are guessing at that part.**
 
 ---

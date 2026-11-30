@@ -56,7 +56,7 @@ npx skills add millennialdreamer/millen-tunereel
 
 **By hand**: clone the repository into the folder your agent loads skills from, as in the next section (`~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex).
 
-Either way the tools still need their Python packages and `ffmpeg`. The quickest route is to tell your agent: *"Set up millen-tunereel: follow its AGENTS.md, install the requirements and run the demo."*
+Whichever route you use, the tools still need their Python packages and `ffmpeg`. The quickest route is to tell your agent: *"Set up millen-tunereel: follow its AGENTS.md, install the requirements and run the demo."*
 
 ## Try it in two minutes
 
@@ -102,6 +102,7 @@ and, next to the preview, a self-check that separates what failed from what was 
 [Not done  ] design | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
 
 0 hard fault(s) failed.
+Reminders, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.
 Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit, associations, or whether this song can legally be used. Do not publish until someone has listened from start to finish, approved it, and confirmed that the song may be used
 ```
 
