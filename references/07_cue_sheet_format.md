@@ -1,0 +1,66 @@
+# Cue sheet format
+
+The program accepts both English and Chinese field names, so they can be mixed; `python tools/bgm.py lay cue_sheet.json` and `python tools/铺片.py 编排单.json` are the same program.
+
+lay（铺片）: use a cue sheet（编排单） to lay music under a film. It supports using music in segments, pauses between segments, skipping a part of a song, changing songs, and one fixed level per segment.
+
+Three film types use three volume rules（片型）: drama（戏）, voiceover（口播）, and no-dialogue（无台词）. If film type is not written, it is identified from the original audio.
+
+## Usage
+
+```text
+python tools/bgm.py lay <cue_sheet.json>      (normally use `preview`, which then runs self-check（自查）)
+```
+
+## Cue sheet (JSON)
+
+The fields used below are: `film`（片）, `song`（歌）, `segments`（段）, `film_start`（片起）, `film_end`（片止）, `song_start`（歌起）, `speed`（变速）, `fade_in_s`（淡入）, `fade_out_s`（淡出）, `gain_db`（增益dB）, `steps`（台阶）, `at_s`（片秒）, `ramp_s`（用时）, `drop_db`（降dB）, `why`（为什么）, `seam_s`（接缝秒）, `film_type`（片型）, `subtitles`（字幕）, `dialogue_windows`（台词窗）, `start`（起）, `end`（止）, `original_audio`（原声）, `original_audio_gain_db`（原声增益dB）, `ducking_mode`（让位方式）, `dialogue_above_music_min_db`（台词比音乐至少高dB）, `music_floor_db`（音乐底dB）, `output_loudness_lufs`（成片响度LUFS）, `vocal_space_cut_db`（让出人声dB）, `ambient_audio_leads`（环境声当主角）, `music_below_ambient_db`（音乐比环境声低dB）, `music_loudness_without_dialogue_db`（没台词时音乐响度dB）, `starting_ducking_db`（让位起步dB）, `film_start_fade_s`（片头淡入）, `film_end_fade_s`（片尾淡出）, `pre_pause_fade_s`（停前淡出）, `resume_fade_in_s`（回来淡入）, `stabilize_first`（先稳）, `key_moment`（最重要一刻）, `fullness_limit`（体量上限）, and `out`（出）.
+
+```jsonc
+{
+  "film": "film path (video or audio; a video with no audio track is also fine)",
+  "song": "song path (this song is used when a segment does not write another `song`)",
+  "segments": [ {"film_start": 0, "film_end": 38.75, "song_start": 1.0},          ← use the song from 1.0 s for film seconds 0–38.75
+                {"film_start": 45.0, "film_end": 115.6, "song_start": 162.0} ],    ← leaving space between segments means a “pause”
+     Each segment may also add:
+       "song"       use another song for this segment (for two or three songs taking turns in one film)
+       "speed"      1.03 = 3% faster, without changing pitch. Use only to line the beat up with the edit: up to 3% is safe, 3–5% gets a warning, and over 5% is easy to hear. Write "song_start" in seconds of the original song
+       "fade_in_s" "fade_out_s" (seconds)
+       "gain_db"    make this segment several dB louder or quieter than the others. Note: in a segment with dialogue, the tightest dialogue line sets the final level, so the gain may not be audible
+       "steps": [{"at_s": 47.3, "ramp_s": 2.5, "drop_db": 4, "why": "换场"}]
+                    deliberately move one level down gradually here. "at_s" is the moment the change is finished; the transition is made during the preceding "ramp_s" seconds.
+                    If "drop_db" is omitted, the next level is set by its own dialogue lines (it may not drop). A negative number means raise it (only when dialogue does not hold it down)
+     To skip part of a song: set the next segment's "film_start" to the previous segment's "film_end" (no gap), and set "song_start" to the jump destination → an automatic cross-seam is made ("seam_s" defaults to 0.3).
+     To change songs without a gap: likewise connect "film_start" to the previous segment's "film_end", and write another "song" in this segment → the two songs overlap during the change ("seam_s" defaults to 2; a slow song without beats can use 2–3; for two beat-driven songs that should hard-cut, write 0.1)
+  "film_type": "drama" | "voiceover" | "no_dialogue"     if omitted, identify it automatically (voiceover means speech covers at least 6 tenths of the film; if speech is not detected, count it as no-dialogue)
+  "subtitles": "srt path"   or  "dialogue_windows": [[start, end], …]
+        If neither is given: detect which seconds contain speech from the original audio (PANNs), and protect detected speech anyway; quiet speech and speech covered by music can be missed, and the report says it was "auto_detected"
+        Original sounds that must be kept (a door knock, a distant line) can also be written into "dialogue_windows"
+  "original_audio": "keep" (default) | "mute"         "mute" = silence the film's own sound (for film editing, or when the original audio already contains music); "original_audio_gain_db": raise or lower the original audio overall
+  "ducking_mode": "whole_segment"      default. One fixed level per segment, without following dialogue up and down (listening feedback: per-line ducking jumps up and down). "per_line" is the old method: lower each line, then raise it after the line ends
+  —— Volume, with defaults by film type (all can be changed in the cue sheet) ——
+    drama:     "dialogue_above_music_min_db": 15 (starting value: delivery requirement for one animated short-drama series; another film was tested at 10)  "music_floor_db": -14
+    voiceover: "dialogue_above_music_min_db": 10.5                                      "music_floor_db": -13
+               For voiceover films, these two numbers count only the part of the sound a phone can reproduce (above 200 Hz). The full-range measurements are 6 and 8: listening feedback found 16 dB too quiet; the revised version measured 8 full-range,
+               and it was not found too quiet on another listen. That song has 6 dB below 200 Hz, while the voiceover has only 1 dB, so the phone-audible parts are 10.5 and 13.
+               This keeps bass-heavy songs from measuring loud enough while being quiet on a phone.
+               "output_loudness_lufs": -14 (bring voiceover and music together to this loudness; use limiting to cut peaks; write null to skip adjustment)
+               "vocal_space_cut_db": 3 (cut a little around 2.5 kHz in the music—the most important speech band—so the music can be loud without blurring the voiceover; write 0 for no cut)
+    no_dialogue: "output_loudness_lufs": -14 (music is the lead; follow platform loudness; if original audio is kept and already loud, make music as loud as it and issue a warning)
+                 "ambient_audio_leads": true   no one is speaking, but the film's own sound is what matters (cooking sounds, skateboard wheels, game sound effects, street sound): put music underneath it
+                                                "music_below_ambient_db": 6 (starting value, no one has listened to it), then bring original audio and music together to "output_loudness_lufs". Write "keep" for original audio
+                                                0 = music and live sound are equally loud (even live sound: street sound, wheels); -8 = music is 8 dB above the average level of live sound
+                                                (sharp live sound: a knife, a cat, game sound effects. If sharp sounds are equally loud, the whole track can only reach -21 to -24 LUFS and music cannot be heard on a phone;
+                                                at 8 dB above, it can reach around -17, while peaks still come through). No one has listened to a complete mix with these two numbers
+                 Old form "music_loudness_without_dialogue_db": -20: if written, use the old rule
+  "starting_ducking_db": 8              used only with "per_line"
+  "film_start_fade_s": 1.5, "film_end_fade_s": 2.0, "pre_pause_fade_s": 0.25, "resume_fade_in_s": 0.03,
+  "stabilize_first": false              off by default. When on, flatten the song's own dynamics (raise by at most 9, lower by at most 6 dB); rises in the song will be pressed down
+  "key_moment": 45.0                    not used by lay; used by self-check (omit when there is no such moment)
+  "fullness_limit": 50                  not used by lay; used by self-check (the fullest level this series has accepted; see section seven of references/04_texture_dictionary.md)
+  "out": "output path (.mp4 includes picture; .wav/.m4a outputs audio only)"
+}
+```
+
+Output: the finished film or audio track, `<out>.音乐轨.wav` (the laid music as a separate track for self-check), and `<out>.铺片报告.json` (read its `warnings`（提醒）).
+

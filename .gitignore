@@ -1,0 +1,17 @@
+# Private: your taste profile, project configs, used-songs list, case notes
+local/
+# What the tools read back (platform comments, lyrics, audio) belongs to other people; never commit it.
+# By default it is written outside this folder anyway.
+读过的歌/
+reactions/
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.歌词.json
+*.量.json
+# Misc
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
