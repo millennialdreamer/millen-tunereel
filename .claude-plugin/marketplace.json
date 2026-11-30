@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "millen-tunereel",
+  "owner": {
+    "name": "millennialdreamer",
+    "url": "https://github.com/millennialdreamer"
+  },
+  "description": "Install millen-tunereel as a Claude plugin.",
+  "plugins": [
+    {
+      "name": "millen-tunereel",
+      "source": "./",
+      "description": "Score a video with existing music: the agent names one track, lays it under the cut, sets the levels and self-checks what a machine can measure.",
+      "license": "MIT",
+      "keywords": ["video", "music", "bgm", "soundtrack", "ffmpeg", "agent-skill"]
+    }
+  ]
+}

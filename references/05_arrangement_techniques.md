@@ -1,4 +1,4 @@
-# 05 Arrangement Technique Card (v0.1)
+# 05 Arrangement Technique Card
 
 Source labels: 〔single-film feedback〕 means feedback from a listen to just one film supports the practice. 〔shot analysis〕 comes from studying shots. 〔MediaStorm〕 describes MediaStorm's practice. 〔research〕 draws on research into industry practice. Feedback on one film does not establish that the practice has been verified on other film types (片型).
 
@@ -13,7 +13,7 @@ Source labels: 〔single-film feedback〕 means feedback from a listen to just o
 4. If there is too little or too much music before the start, cut a section or repeat a verse at a phrase boundary. Keep each phrase intact.
 5. Use only verse material before that point. Save the chorus for that one moment. Feedback from a listen to one film said, “唱的高潮部分…放早了” (the vocal climax came too early). Use this practice only as a starting reference.
 
-Single-film arrangement example: the climax 120 seconds into 《人生のメリーゴーランド》 lands at 5.0 seconds into the film, when the character starts searching. Start the track at 115 seconds. This timing is an example from one film.
+Single-film arrangement example: the climax 120 seconds into 《人生のメリーゴーランド》 (“Merry-Go-Round of Life”) lands at 5.0 seconds into the film, when the character starts searching. Start the track at 115 seconds. This timing is an example from one film.
 
 ## 2. Bring music in
 - **Music coming in means “something has changed.”** Put the entry on the film's own change: a cut to a new scene, the protagonist appearing, an action beginning, or after a sentence ends.
@@ -65,7 +65,7 @@ Two single-film examples:
 - End on a chord.
 - Stops in this type of film can be very short (half a second to one second). You can add a rising sound effect and an impact. Keep sound effects out of quiet films. Half a second to one second is a starting value (起步值) from a single workflow. The sample size has not been verified.
 
-## 9. Check these five things after you lay (lay the music under the film) (铺片)
+## 9. Check these five things after you lay (铺片)
 | Bad practice | How to tell |
 |---|---|
 | Padding | Turn off the music and watch once more; it feels no different |
@@ -78,8 +78,8 @@ Two single-film examples:
 > Single-film preview feedback (one film): “对上了，但声音忽高忽低，不应该高潮就拉低。” (It matches, but the volume goes unpredictably up and down; it should not be lowered just because it is the climax.)
 
 - One trial lowered the music by 9 dB under each dialogue line and brought it back up after the line. In one film, the band came in at 32 seconds. The music dropped as soon as an off-screen voice began speaking at 36 seconds, rose again after the line, and dropped again at 47 seconds. The example shows how lowering the music line by line causes pumping.
-- **Optional whole-section method.** Set one fixed music level for each section, based on the dialogue line that leaves the least room for music. Only the music's natural dynamics remain. The current project settings determine whether `stabilize_first` is enabled.
-- **One very quiet dialogue line can pull down the whole section.** The lay process identifies the line and reports how much it lowers the music level. You can leave the music out around that line or put a step (a level step) (台阶) before it.
+- **Whole-section method (the default).** Set one fixed music level for each section, based on the dialogue line that leaves the least room for music. Only the music's natural dynamics remain. `stabilize_first` is off by default.
+- **One very quiet dialogue line can pull down the whole section.** The lay process identifies the line and reports how much it lowers the music level. You can leave the music out around that line or put a step (台阶) before it.
 - **If you lower the music level, plan one reduction.** At a scene change or the start of the ending, you can ease the volume down one step over 2–3 seconds. Enter it under `steps` in the cue sheet (编排单). The 2–3 seconds is a starting value from one film. A trial on one film kept the level from dropping for 10 seconds after the most important moment. That window was specific to the trial. Check planned changes against the narrative intent.
 - **Cost (single-film measurement)**: this workflow once required dialogue to be 15 dB above the music; this is a parameter for a specific delivery workflow, not a general hard rule. If you do not lower the music with dialogue, the whole-section volume must be set to the most demanding dialogue line; the climax is about 4 dB quieter than when lowering line by line (single-film measurement, one film).
 - Self-check (自查) item 8 measures this: whether laying music under the film lowered the music, whether the cue sheet says so, and whether it is too close to the climax.
@@ -111,7 +111,7 @@ Overall fit does not mean every section of a song fits. Skip unsuitable sections
   - If original audio already has music: mute original audio before laying music under the film, or do not lay music. Two songs on top of each other will definitely fight.
   - If there are only one or two scattered lines: write steps before those lines to lower the music, then raise it after they finish; or stop for those lines.
 
-## Voiceover (talk from start to end) (口播) films
+## Voiceover (口播) films
 - Put music underneath, but **do not make it so quiet that it cannot be heard**: a voiceover-film preview once reported that the music was too quiet. While speaking, the voiceover average is about 8 dB above the music (full-band); this workflow measures about 13 dB for the part audible on a phone. Both are single-film starting values, with a sample of one film.
 - **Fast is fine, but not fiery or agitated**: a voiceover-film preview said, “快可以，但有点太燃太躁” (fast is fine, but it is a little too fiery and agitated). Agitation is in the texture (hi-hats, distorted rasp), not tempo: to fix agitation, change to one with a clean texture, not a slower song. `python tools/bgm.py analyze-track` can show “texture”; the scale is in section 10 of `references/04_texture_dictionary.md`.
 - **Do not generate**: music for voiceover films is also selected from existing music. Score sections in original soundtracks can be candidates; they are often used under dialogue.

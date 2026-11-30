@@ -4,7 +4,7 @@ scipy>=1.11
 librosa>=0.10
 scikit-learn>=1.3
 Pillow>=10
-soundfile>=0.12
+soundfile>=0.12        # used by librosa to read audio; the tools do not import it themselves
 
 # Optional: only if you turn the `youtube` source on (`fetch`, and YouTube comments in `reactions`).
 # yt-dlp must then be runnable from the command line.

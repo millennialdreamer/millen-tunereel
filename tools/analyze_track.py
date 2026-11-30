@@ -9,6 +9,7 @@ import sys, os, json, argparse, csv
 import i18n
 from i18n import t, tprint as print
 import numpy as np, scipy, scipy.signal, scipy.ndimage, scipy.linalg, scipy.sparse.csgraph
+import common
 import librosa
 from sklearn.cluster import KMeans
 from common import load, save, out_path, find_existing
@@ -68,10 +69,15 @@ def analyze_sections(audio):
 
 
 def analyze_vocals(audio):
+    labels_path = os.path.join(PANNS, "class_labels_indices.csv"); weights_path = os.path.join(PANNS, "Cnn14_DecisionLevelMax.pth")
     try:
-        from panns_inference import SoundEventDetection
-        names = [r["display_name"] for r in csv.DictReader(open(f"{PANNS}/class_labels_indices.csv", encoding="utf-8"))]
-        sed = SoundEventDetection(checkpoint_path=f"{PANNS}/Cnn14_DecisionLevelMax.pth", device="cpu")
+        # Check the two files first and load through the shared loader: importing panns_inference directly lets that
+        # library fetch missing files with wget, and these tools must never download a model on their own.
+        if not (os.path.isfile(labels_path) and os.path.isfile(weights_path)): raise FileNotFoundError(PANNS)
+        with open(labels_path, encoding="utf-8") as stream: names = [r["display_name"] for r in csv.DictReader(stream)]
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):       # keep the library's own start-up lines out of the output
+            sed = common._load_original_audio_detector(names, weights_path)
     except Exception as ex:
         return None, t("analyze_track.vocals_unmeasured", error=type(ex).__name__)
     y32 = librosa.resample(audio, orig_sr=SR, target_sr=32000); seg = 32000 * 10; out = []

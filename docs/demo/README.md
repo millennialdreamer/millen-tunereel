@@ -34,16 +34,15 @@ For the other two tracks the default sources could not confirm how well an audie
 
 ```text
 Output: scored.mp4
-Music enters at 0s and exits at 70.0s, covering 98% of the video | 1 stops | skips 0 sections of the song | ducking mode: whole_segment
-⚠ Lay warning: The film’s original audio already exceeds full scale (decoded peak: +0.9 dB). These peaks are already clipped during playback, so calculations here use the clipped signal.
+Music enters at 0s and exits at 70.0s, covering 98% of the video | stops: 1 | skipped song sections: 0 | ducking mode: whole_segment
 ⚠ Lay warning: This song has 10 dB of energy below 200 Hz, which phone speakers cannot reproduce. It may meter loud but sound quiet and thin on a phone. Music is the only sound in a no-dialogue film. Try a song with more midrange or use another passage.
 ⚠ Lay warning: To reach the final loudness, the loudest peaks were limited by 5.0 dB. Too much limiting can make the sound dull. Lower "output_loudness_lufs" or use a section with less variation.
 Film type: no_dialogue
 [Pass    ] hard fault | 1 Dialogue stays above the music: No dialogue (the original audio was entirely muted); skip this check
-[Pass    ] hard fault | 8 Music is not ducked up and down: The lay process lowered the music 0 times
-[Pass    ] hard fault | 9 Music is loud enough: Final film: -14.3 LUFS (target -14; within 1.5 counts), peak -1.6 dBTP (must be no more than -0.5), limiter reduced at most 5.0 dB
+[Pass    ] hard fault | 8 Music is not ducked up and down: Times the lay process lowered the music: 0
+[Pass    ] hard fault | 9 Music is loud enough: Final film: -14.3 LUFS (target -14; within 1.5 counts as reached), peak -1.6 dBTP (must be no more than -0.5), limiter reduced at most 5.0 dB
 [No issue  ] reminder | 3 Ending falls at a phrase end or quiet point: Song used through 136.13s, the fade-out misses a phrase ending; the nearest is at 136.62s in the song (offset 0.5s); the 1.5 seconds before the fade-out are 28.5 dB lower than the whole-song average
-[No issue  ] reminder | 4 Music does not run from start to finish: Music covers 98% of the film, enters at 0s, and stops 1 times. Filling a no_dialogue film is normal
+[No issue  ] reminder | 4 Music does not run from start to finish: Music covers 98% of the film and enters at 0s; stops: 1. Filling a no_dialogue film is normal
 [No issue  ] reminder | 5 Every cut falls on a song boundary: 3 cuts all fall on boundaries or phrase gaps found by analyze-track
 [Not compared  ] fit | 7 Fullest point stays within the fullness limit: Fullness of the used song section: 7–16; the fullest is the song over the 8 seconds starting at 29.4s. The cue sheet has no "fullness_limit", so it cannot be compared (set the limit for each series; see section 7 of references/04_texture_dictionary.md)
 [Not compared  ] fit | 11 Not too intense or agitated: Laid music: roughness 0.076, brightness centroid 625 Hz, percussion share 7%. This film type has no benchmark yet; only the numbers are reported (see section 10 of references/04_texture_dictionary.md)
@@ -52,7 +51,7 @@ Film type: no_dialogue
 [Not done  ] design | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
 
 0 hard fault(s) failed.
-Warnings, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.
+Reminders, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.
 Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit, associations, or whether this song can legally be used. Do not publish until someone has listened from start to finish, approved it, and confirmed that the song may be used
 ```
 
@@ -65,17 +64,27 @@ Measured afterwards on the laid music track: silent from 30.9 to 32.3 s; loudest
 | The two warnings stand | The chosen track is bass-heavy and will sound smaller on a phone, and reaching -14 LUFS cost 5 dB of limiting on its accents. The run kept the track and says so |
 | Muting the soundtrack removed the sound effects too | The film's music and effects are one track; the tools can keep it or mute it, not separate it. The hit at 32.4 s is silent in the scored version |
 | Three candidates, one composer | The pool was limited by what may be redistributed, not by what would suit the film best |
+| The chosen track is on the skill's own overused list | `references/03_association_risks.md` and card 35 of `references/02_sound_worlds.md` name "Sneaky Snitch" (and "Monkeys Spinning Monkeys") as worn out, an observation from Chinese-language platforms. With only three redistributable tracks to choose from, the run used it anyway; with an open choice, for that audience, it would be avoided |
 | Fit was not measured | It cannot be. The reasons in the table above are the agent's reading, and a listener may disagree |
 
 ## Run it yourself
 
-The music and the full film are not in this repository. Get the three tracks from incompetech.com and the film from the Internet Archive (item `Caminandes2GranDillama`), cut 0:55–2:05 of the film as `film.mp4`, put the track at `tracks/sneaky_snitch.mp3`, then:
+The music and the full film are not in this repository. Get "Sneaky Snitch" from incompetech.com and the film from the Internet Archive (item `Caminandes2GranDillama`).
+
+Paths in a cue sheet are read relative to the folder you run the command from, so work in a folder of your own:
+
+1. Make a working folder and copy [`cue_sheet.json`](cue_sheet.json) into it.
+2. Cut 0:55–2:05 of the film and save it there as `film.mp4`.
+3. Save the track there as `tracks/sneaky_snitch.mp3`.
+4. From that folder, run the three commands below, replacing `<skill>` with the path of this repository.
 
 ```bash
-python tools/bgm.py analyze-video film.mp4
-python tools/bgm.py analyze-track tracks/sneaky_snitch.mp3
-python tools/bgm.py preview cue_sheet.json
+python <skill>/tools/bgm.py analyze-video film.mp4
+python <skill>/tools/bgm.py analyze-track tracks/sneaky_snitch.mp3
+python <skill>/tools/bgm.py preview cue_sheet.json
 ```
+
+The result is `scored.mp4` in the working folder.
 
 ## Credits
 

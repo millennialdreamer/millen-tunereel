@@ -15,8 +15,8 @@ Useful to include: what you ran, on which system, what happened, and what you ex
 ## What the tools do on your machine
 
 - They run `ffmpeg` and `ffprobe`, and `yt-dlp` only if you turn the `youtube` source on.
-- They write next to the output file you name, and into the cache folders shown by `python tools/bgm.py config`.
-- They contact the network only for the sources listed in `sources` (Wikipedia by default) and for LRCLIB when you ask for lyrics.
+- They write next to the output file you name, next to the film or audio file you analyse (`_bgm_analysis_<name>/`, `<audio>.analysis.json`), into the folder you give `demo` (or a new temporary one), and into the cache folders shown by `python tools/bgm.py config`.
+- They contact the network only for the sources listed in `sources` (Wikipedia by default) and for LRCLIB when you ask for lyrics. They never download a model: the optional speech-detection model is used only if you have put its two files in place yourself.
 
 ## Supported versions
 

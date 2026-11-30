@@ -17,7 +17,9 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-latest, python: "3.10"}
+          - {os: ubuntu-latest, python: "3.11"}
           - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.13"}
           - {os: windows-latest, python: "3.12"}
           - {os: macos-latest, python: "3.12"}
     steps:
@@ -43,5 +45,11 @@ jobs:
         run: |
           python tools/check_i18n.py
           python tools/check_docs.py
-      - name: Offline demo in English
-        run: python tools/bgm.py demo demo-out
+      - name: Offline demo in English, Chinese and Japanese
+        run: |
+          python tools/bgm.py demo demo-out
+          python tools/bgm.py --lang zh demo demo-out
+          python tools/bgm.py --lang ja demo demo-out
+      - name: The checks leave the working tree clean
+        shell: bash
+        run: test -z "$(git status --porcelain)" || (git status --porcelain && exit 1)

@@ -6,7 +6,7 @@ It may use current English keys or the legacy keys below. BGM_LANG and the
 optional lang file entry are read by i18n itself.
 """
 
-import os
+import os, sys
 
 from i18n import display, load, t, tprint as print
 
@@ -46,6 +46,7 @@ _ENV_VARS = {
     "contact": "BGM_CONTACT",
 }
 ALL_SOURCES = ["wikipedia", "netease", "bilibili", "youtube", "melon", "niconico", "knowyourmeme"]
+_warned_sources = []
 CONFIG_PATH = os.path.expanduser(os.environ.get("BGM_DIRECTOR_CONFIG", "~/.config/bgm-director/config.json"))
 
 
@@ -78,6 +79,9 @@ def get_config(key):
         sources = [str(item).strip().lower() for item in
                    (value if isinstance(value, (list, tuple)) else str(value).replace(_SOURCE_SEPARATOR, ",").split(","))
                    if str(item).strip()]
+        unknown = [name for name in sources if name not in ALL_SOURCES]
+        if unknown and not _warned_sources:              # a misspelt source would otherwise be ignored silently
+            _warned_sources.append(1); print(t("config.unknown_source", names=", ".join(unknown), known=", ".join(ALL_SOURCES)), file=sys.stderr)
         return sources
     if key == "contact":
         return str(value).strip()

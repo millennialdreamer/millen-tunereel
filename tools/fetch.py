@@ -284,10 +284,6 @@ def _main():
     args = parser.parse_args()
     result = fetch_audio(args.title, args.artist, args.version_terms, args.search_only, args.limit, args.search_terms, reference_duration_s=args.reference_duration_s, confirm_rights=args.confirm_rights)
     status_label = i18n.display(result["status"])
-    # The current display() implementation looks up Chinese-to-English values in the
-    # wrong direction, so use its reverse catalog map when a Chinese status stays unchanged.
-    if i18n.lang() == "zh" and status_label == result["status"]:
-        status_label = i18n.catalog()["values_back"].get(result["status"], status_label)
     print(t("fetch.cli_status"), status_label, result.get("cause", ""))
     print(t("fetch.cli_reference_duration"), f"{result['reference_duration_s']} {t('fetch.seconds')}" if result["reference_duration_s"] is not None else t("fetch.not_compared"))
     if result.get("would_select"): print(t("fetch.cli_would_select"), result["would_select"]["search_result_title"], result["would_select"]["link"])

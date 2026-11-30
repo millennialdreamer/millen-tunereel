@@ -1,12 +1,19 @@
-<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="bgm-director: 既存の音楽で動画に選曲・音楽付け（配乐）"></p>
+<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel: 既存の音楽で動画に選曲・音楽付け（配乐）"></p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh.md">中文</a> · <b>日本語</b></p>
 
-# bgm-director
+<p align="center">
+<a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="ja/SKILL.ja.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
+<a href="docs/demo/README.ja.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
+</p>
+
+# millen-tunereel
 
 AIコーディングエージェント（Claude Codeなど）向けに、**既存の**音楽を動画に選曲・音楽付けするスキルです。エージェントは映像のカットを読み、どんな音楽が合うかを決め、1曲を指定し、敷き込み（铺片）と音量調整を行い、再生できる試聴版（试听片）と、機械で測れる項目のセルフチェック（自查）を返します。
 
-音楽は生成しません。候補一覧から選ばせることもしません。判断ルール（`ja/SKILL.ja.md`）、参考資料、小さな計測ツールで構成されています。
+音楽は生成しません。候補一覧から選ばせることもしません。判断ルール（`SKILL.md`、日本語訳は `ja/SKILL.ja.md`）、参考資料、小さな計測ツールで構成されています。
 
 > **最初にお読みください。** 出力は試聴版であり、公開前に人が聴きます。録音を使う権利の確認は利用者の責任です。ツールは、利用者が有効にしない限り音楽をダウンロードしません。
 
@@ -14,7 +21,7 @@ AIコーディングエージェント（Claude Codeなど）向けに、**既�
 
 - **生成せず、選びます。** エージェントは実在する既存の曲を1曲指定し、理由を説明します。特定の曲ライブラリに限定せず、候補一覧から選ばせることもしません。
 - **ビート合わせ（对拍）より、映像との相性を先に見ます。** 自動の選曲・音楽付けは、多くの場合テンポとエネルギーから始まります。ここでは順序を固定しています。この音楽がこの映像に合うか、映像を食う（抢戏）ことがないか、その後で初めて、設計する価値のある箇所（停止、一部を飛ばす、高潮を一度合わせる）があるかを見ます。カット点（切点）に合わせられることを理由に曲を選びません。
-- **2つの方向を先に決めます。** *フィット優先（契合向）*は映像に合う曲を探します。*認知度優先（流量向）*はこの映像の観客にすでに聞き覚えがある（认得）曲を探し、名前を挙げた候補を1曲ずつ、その観客がその言語で実際に何と言っているかで確認します。チャートの収集や流行の一覧作りはしません。
+- **2つの方向を先に決めます。** *フィット優先*（契合向）は映像に合う曲を探します。*認知度優先*（流量向）はこの映像の観客にすでに聞き覚えがある（认得）曲を探し、名前を挙げた候補を1曲ずつ、その観客がその言語で実際に何と言っているかで確認します。チャートの収集や流行の一覧作りはしません。
 - **3つの映像タイプ（片型）に、それぞれの音量ルールがあります。** セリフ（台词）のあるドラマ（戏）、最初から最後まで語るナレーション（口播）、セリフなし（无台词）の映像ではミックスを変えます。数値と、その根拠となるサンプル数を記しています。
 - **キューシート（编排单）を読んで確認できます。** 計画は小さなJSONファイルです。曲のどの部分を映像のどこに敷くか、どこで止めるか、どこで音量を1段下げるかを書きます。手で直して敷き込み直せるので、結果を再現できます。
 - **セルフチェックは限界を明示します。** 失敗した項目、測定していない項目、機械では測れない項目を報告します。エージェントは音を聴けません。出力ファイルにもその旨を記し、すべての結果に人の承認が必要だと記録します。
@@ -30,15 +37,34 @@ AIコーディングエージェント（Claude Codeなど）向けに、**既�
 
 ## 実際の映像で聞く
 
-オープンなアニメーション作品『Caminandes 2』の 70 秒に、再配布できる三曲の中からスキルが一曲を選んで付けた：[結果](docs/demo/caminandes2_scored.mp4)、[比較用の、作品本来の音楽](docs/demo/caminandes2_original.mp4)、そして[今回の実行の記録](docs/demo/README.ja.md)。どの曲を名指しし、なぜ選んだか、音楽を止めた一か所、セルフチェックが出力した内容、このデモが示していないことを書いている。
+オープンなアニメーション作品『Caminandes 2』の 70 秒に、再配布できる 3 曲の中からスキルが 1 曲を選んで付けました。[結果](docs/demo/caminandes2_scored.mp4)、[比較用の、作品本来の音楽](docs/demo/caminandes2_original.mp4)、そして[今回の実行の記録](docs/demo/README.ja.md)です。どの曲を名指しし、なぜ選んだか、音楽を止めた 1 か所、セルフチェックが出力した内容、このデモが示していないことを書いています。
+
+## インストール
+
+**Claude Code**（プラグインとして）：
+
+```text
+/plugin marketplace add millennialdreamer/millen-tunereel
+/plugin install millen-tunereel@millen-tunereel
+```
+
+**Skills CLI が対応するエージェント**（Claude Code、Codex、Cursor、Gemini CLI など）：
+
+```bash
+npx skills add millennialdreamer/millen-tunereel
+```
+
+**手動**：エージェントがスキルを読み込むフォルダにリポジトリをクローンします。手順は次の節のとおりです（Claude Code は `~/.claude/skills/`、Codex は `~/.agents/skills/`）。
+
+どの方法でも、ツールには Python パッケージと `ffmpeg` が必要です。いちばん簡単なのは、エージェントにこう伝えることです：*「millen-tunereel をセットアップして。AGENTS.md に従い、依存パッケージを入れて demo を実行して。」*
 
 ## 2分で試す
 
 ネットワーク不要、モデル不要、実際の音楽も使いません。これはインストールの確認だけを行います。
 
 ```bash
-git clone https://github.com/millennialdreamer/bgm-director ~/.claude/skills/bgm-director      # またはエージェントがスキルを読み込む場所
-cd ~/.claude/skills/bgm-director
+git clone https://github.com/millennialdreamer/millen-tunereel ~/.claude/skills/millen-tunereel      # またはエージェントがスキルを読み込む場所
+cd ~/.claude/skills/millen-tunereel
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python tools/bgm.py demo
@@ -46,7 +72,7 @@ python tools/bgm.py demo
 
 Windows PowerShell では3行目を `py -m venv .venv; .venv\Scripts\Activate.ps1` に置き換えます。`ffmpeg` と `ffprobe` は `PATH` 上に必要です。
 
-`demo` は12秒のテスト映像とテスト音を作成し、キューシートを書き、映像に音を敷き込み、セルフチェックを行います。その後、エージェントに実際の動画を選曲・音楽付けさせると、`ja/SKILL.ja.md` に従って進めます。
+`demo` は12秒のテスト映像とテスト音を作成し、キューシートを書き、映像に音を敷き込み、セルフチェックを行います。日本語の表示にするには `--lang ja` を付けます（または `BGM_LANG=ja`）。その後、エージェントに実際の動画を選曲・音楽付けさせると、`SKILL.md`（日本語訳は `ja/SKILL.ja.md`） に従って進めます。
 
 ## 出力するもの
 
@@ -58,6 +84,7 @@ Windows PowerShell では3行目を `py -m venv .venv; .venv\Scripts\Activate.ps
   "song": "track.m4a",
   "film_type": "drama",
   "subtitles": "cut.srt",
+  "dialogue_above_music_min_db": 10,
   "segments": [
     {"film_start": 0, "film_end": 38.75, "song_start": 1.0},
     {"film_start": 45.0, "film_end": 115.6, "song_start": 162.0}
@@ -69,22 +96,20 @@ Windows PowerShell では3行目を `py -m venv .venv; .venv\Scripts\Activate.ps
 そして試聴版の隣に、失敗した項目と未測定の項目を分けるセルフチェックを出力します。
 
 ```text
-[Pass    ] hard_faults | 1 Dialogue stays above the music: 7 lines; the tightest line is 12.3 dB above the music (needs 10)
-[Pass    ] hard_faults | 8 Music is not ducked up and down: The lay process lowered the music 0 times
+[合格    ] 機械的な欠陥｜1 セリフが音楽より聞こえる：3 行。最も余裕のない行は音楽より 10.2 dB 大きい（必要値 10）
+[合格    ] 機械的な欠陥｜8 音楽が上下に揺れるようにダッキングされていない：敷き込み処理が音楽を 0 回下げた
 ...
-[Not done  ] design_checks | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
+[未実施  ] 設計｜10 カット点が拍に合う：キューシートに "film_analysis" がない（ビート合わせをしていない）
 
-0 hard fault(s) failed.
-Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit,
-associations, or whether this song can legally be used. Do not publish until someone has listened from start to
-finish, approved it, and confirmed that the song may be used
+機械的な欠陥で不合格は 0 項目。
+公開状態：人による試聴待ち：これは試聴版だ。セルフチェックで測れるのは機械的な欠陥だけで、組み合わせや連想、この曲の使用権は判断できない。誰かが最初から最後まで聞いて了承し、使用可能な曲か確認するまでは公開しない
 ```
 
 終了コード0は、機械的な欠陥のチェックで不合格となった項目が0件だったことだけを示します。公開可能という意味ではありません。セルフチェックには常に `"approval_required": true, "human_approved": false` が記録されます。
 
 ## 動作のしくみ
 
-<p align="center"><img src="docs/seven-steps.ja.png" width="100%" alt="七つの手順（七步）：映像を読む、候補を挙げる、音声を取得する、分析して選ぶ、必要なら設計する、キューシートを書く、敷き込みとセルフチェックをする。公開前に人が聴く。"></p>
+<p align="center"><img src="docs/seven-steps.ja.png" width="100%" alt="七つの手順（七步）：映像を読む、候補を挙げる、音声を用意する、曲を測り決める、設計（任意）、キューシートを書く、敷いてセルフチェック。公開するかどうかを決めるのは人です。"></p>
 
 - **2つの方向。** *フィット優先*：この映像に合う曲。*認知度優先*：この映像の観客にすでに聞き覚えのある曲を選び、その観客の反応を確認します。
 - **3つの映像タイプ**があり、それぞれ音量のルールがあります。ドラマ（セリフのある芝居）、ナレーション（語り通し）、セリフなしです。
@@ -97,6 +122,7 @@ finish, approved it, and confirmed that the song may be used
 - 英語が主なインターフェースで、正式な文書の基準です。プログラムのファイル名、関数名、フィールド名、値、出力ファイル名はすべて英語です。人に表示するすべての案内、注意、エラーには番号があり、`tools/i18n_catalog.json` に英語、中国語、日本語の文がそろっています。画面表示の言語で文全体を出力し、未翻訳の文を中国語のまま出力することはありません。
 - 実際の動画に選曲・音楽付けをしたのは Mac 1台だけです。オフラインテストと `demo` は CI の Linux、Windows、macOS でも通っていますが、それらの環境で実際の動画を扱ったことはありません。長い動画（30分以上）は全体をメモリに読み込みます。
 - 「この観客層が聞き覚えのある曲」の検索は、主に中国語話者向けに試しています。英語、日本語、韓国語、スペイン語では、データが返ることを確認しただけです。
+- プラグインのマニフェストは `claude plugin validate` の検証を通っていますが、プラグインと Skills CLI のどちらのインストール方法も、クリーンな環境で実際に試した人はまだいません。実際に使ってきたのはクローンによる方法です。
 - 認知度優先を多くの人が使うと、動画に同じ有名曲が集まる可能性があります。使用済み曲リスト（用过清单）が重複を防ぐのは、自分のプロジェクト内だけです。
 
 ## 利用者自身が対応する2つのこと
@@ -112,11 +138,12 @@ finish, approved it, and confirmed that the song may be used
 
 | パス | 内容 |
 |---|---|
-| `ja/SKILL.ja.md` | エージェントが従うルール：優先順位、2つの方向、3つの映像タイプ、1本ごとの7つの手順 |
-| `ja/references/` | 方法論、約30枚のサウンドワールド（声音世界）カード、連想リスク（联想风险）、質感（质感）辞典、音楽配置の手法、観客が聞き覚えのある曲の探し方、キューシート形式 |
+| `SKILL.md`（日本語訳 `ja/SKILL.ja.md`） | エージェントが従うルール：優先順位、2つの方向、3つの映像タイプ、1本ごとの7つの手順 |
+| `ja/references/` | 方法論、38 枚のサウンドワールド（声音世界）カード、連想リスク（联想风险）、質感（质感）辞典、音楽配置の手法、観客が聞き覚えのある曲の探し方、キューシート形式 |
 | `tools/` | `bgm.py` とそれが呼び出すツール：映像分析、1曲の反応調査、曲の分析、音楽の敷き込み、セルフチェック。[`ja/tools/README.md`](ja/tools/README.md)を参照 |
 | `ja/templates/` | 空のテンプレート：好みプロファイル、プロジェクト設定、使用済み曲リスト、選曲メモ（点歌单） |
 | `docs/demo/` | オープンな映像での実際の実行：音楽を付けた結果、比較用の元の映像、キューシート、セルフチェックの出力 |
+| `AGENTS.md`、`.claude-plugin/` | エージェント向けのインストールと保守の説明、Claude Code がリポジトリをプラグインとして入れるためのマニフェスト |
 | `zh/`、`ja/` | 同じ文書の中国語版、日本語版 |
 | `ja/UPDATING.md`、`ja/CONTRIBUTING.ja.md` | 参考資料を最新に保つ方法と、貢献方法 |
 

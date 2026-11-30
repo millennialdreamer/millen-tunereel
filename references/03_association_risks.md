@@ -1,4 +1,4 @@
-# 03 Association Risk Card (association risk／联想风险) (v0.1, compiled 2026-11-30)
+# 03 Association Risk Card (联想风险)
 
 > The two lists serve different purposes: **this card covers only association risk judgments about things that have become memes (梗) and may break the target audience's immersion**; tracks that are “overused” in each sound world (声音世界) are listed under “Worn-out pairings” (套路) on each card in `references/02_sound_worlds.md`. A worn-out pairing does not mean a track is forbidden. When borrowing an association, a recognised (认得) song can be used if the public reaction it brings matches the film's goal and there is a corresponding place for it in the film. The current status of each track is maintained only on its corresponding sound-world card in `references/02_sound_worlds.md`. Track names retained on this card are examples for risk judgments and a historical index; their status is not maintained here separately.
 
@@ -24,11 +24,11 @@ Source and scope: starting research on 2026-11-28/29: NetEase Cloud Music top co
 ## 3. Signs that something may easily become a meme (initial risk prompts)
 If two or more apply, you can initially treat the association as “unstable,” then check it within the scope in Section 1. This is not a reason to reject the song outright:
 - It has a **catchy, absurd lyric hook** that is funny out of context (“雪花飘飘北风萧萧” — “Snowflakes drift, the north wind howls”).
-- It has been **used in a comedy scene** (Yuan Hua and 《一剪梅》 in 《夏洛特烦恼》).
+- It has been **used in a comedy scene** (Yuan Hua and 《一剪梅》 in the film “Goodbye Mr. Loser” (夏洛特烦恼)).
 - A **remix, sped-up version, or DJ version is popular**.
 - An **old song suddenly became popular again**. The resurgence may be tied to a meme.
-- The melody is **extremely recognisable and extremely simple**, making it suitable for looping (《Monkeys Spinning Monkeys》).
-- It was originally used in an **extremely serious** context, creating a strong contrast that suits parody (《O Fortuna》, 《查拉图斯特拉如是说》, 《Chariots of Fire》).
+- The melody is **extremely recognisable and extremely simple**, making it suitable for looping (“Monkeys Spinning Monkeys”).
+- It was originally used in an **extremely serious** context, creating a strong contrast that suits parody (“O Fortuna”, “Also sprach Zarathustra”, “Chariots of Fire”).
 - It is free, copyright-free, and everyone has used it (those tracks by Kevin MacLeod).
 
 ## 4. Different versions of the same song carry different associations
@@ -36,7 +36,7 @@ If two or more apply, you can initially treat the association as “unstable,”
 |---|---|
 | Original version | The association with its origin is usually strongest. |
 | Piano version, instrumental version | The association with its origin is usually one level weaker, and the remaining room is one level lower. |
-| Live version | It may add a sense of “concert, finale” (this was the starting observation for 《Time》 on Chinese short-video platforms). |
+| Live version | It may add a sense of “concert, finale” (this was the starting observation for “Time” on Chinese short-video platforms). |
 | Cover version | The audience may think of the person who covered it. |
 | Remix, sped-up version, DJ version | It may be a different thing and is often treated as meme material. |
 
@@ -45,21 +45,21 @@ Choosing a version means choosing associations as well as texture (质感). Thes
 ## 5. The same song means different things on different platforms (starting-research examples)
 All examples below come from starting observations of eight songs among Chinese-platform / Chinese-language internet audiences on 2026-11-28/29. Do not generalise them to other target audiences or platforms:
 - 《人生的旋转木马》 (“Merry-Go-Round of Life”): its origin is love and war. On Douyin, a Chinese short-video platform, it is a piano showpiece that makes the player look skilled; comments praise the fingers and ask for sheet music.
-- 《Time》: its origin is dreams and time. On Douyin, a Chinese short-video platform, it is associated with concert finales and “whether the spinning top has stopped.” Likes are low; it is not popular background music.
-- 《すずめ》: on Douyin, a Chinese short-video platform, it is mainly used for an unaccompanied singing challenge. 《東京上空》 (“Tokyo Above”) from the same film is the meme (“the most oppressive music in a cinema”).
-- 《風のとおり道》: it was the cleanest of these eight samples. Comments were all about childhood, wanting to cry, and freedom. Not one comment made a meme reference.
-- 《Monkeys Spinning Monkeys》: people who use it almost never write the song title. The top NetEase Cloud Music comment says, “I wonder how many uploaders this author has kept fed.”
+- “Time”: its origin is dreams and time. On Douyin, a Chinese short-video platform, it is associated with concert finales and “whether the spinning top has stopped.” Likes are low; it is not popular background music.
+- 《すずめ》 (“Suzume”): on Douyin, a Chinese short-video platform, it is mainly used for an unaccompanied singing challenge. 《東京上空》 (“Tokyo Above”) from the same film is the meme (“the most oppressive music in a cinema”).
+- 《風のとおり道》 (“The Path of the Wind”): it was the cleanest of these eight samples. Comments were all about childhood, wanting to cry, and freedom. Not one comment made a meme reference.
+- “Monkeys Spinning Monkeys”: people who use it almost never write the song title. The top NetEase Cloud Music comment says, “I wonder how many uploaders this author has kept fed.”
 
 ## 6. No-go zone list (meme risks observed; check against the target audience for serious films)
 The track names below are starting prompts based on Chinese-platform / Chinese-language internet audiences on 2026-11-28/29. They come from existing knowledge and have not been checked item by item. They are not a global ban list. If the public reaction brought by the meme matches the film's goal and there is a corresponding place for it in the film, you can use it. Change the song if it conflicts with the level of seriousness or reaction goal the film needs. Track status follows the corresponding sound-world card in `references/02_sound_worlds.md`:
 - 《一剪梅》 and its remixes
-- Kevin MacLeod's 《Monkeys Spinning Monkeys》 and 《Sneaky Snitch》
-- 《O Fortuna》, the opening of 《查拉图斯特拉如是说》, 《Ride of the Valkyries》
-- Vangelis's 《Chariots of Fire》
-- The theme from 《The Good, the Bad and the Ugly》, 《Yakety Sax》, 《The Entertainer》
-- Toby Fox's 《Megalovania》
-- Short-video fail-compilation tracks like 《Oh No》
-- 《東京上空》 (《铃芽之旅》)
+- Kevin MacLeod's “Monkeys Spinning Monkeys” and “Sneaky Snitch”
+- “O Fortuna”, the opening of “Also sprach Zarathustra”, “Ride of the Valkyries”
+- Vangelis's “Chariots of Fire”
+- The theme from “The Good, the Bad and the Ugly”, “Yakety Sax”, “The Entertainer”
+- Toby Fox's “Megalovania”
+- Short-video fail-compilation tracks like “Oh No”
+- 《東京上空》 (from “Suzume”)
 - Various “Chinese-style DJ remixes”
 
 ## 7. Worn-out pairing list (not memes, but used too often; some target audiences no longer react to them)

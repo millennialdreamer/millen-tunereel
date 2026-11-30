@@ -1,12 +1,19 @@
-<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="bgm-director：用现成音乐给视频配乐"></p>
+<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel：用现成音乐给视频配乐"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>中文</b> · <a href="README.ja.md">日本語</a></p>
 
-# bgm-director
+<p align="center">
+<a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="zh/SKILL.zh.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
+<a href="docs/demo/README.zh.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
+</p>
+
+# millen-tunereel
 
 给 AI 编程助手（Claude Code 等）用的技能，用**现成的**音乐给视频配乐。助手读片、判断适合什么音乐、定一首歌、铺进片子、调好音量，再交回一条能播放的试听片，以及机器能量出的自查结果。
 
-它**不**生成音乐，也不交一份歌单让你挑。它由判断规矩（`zh/SKILL.zh.md`）、参考笔记和量测小工具组成。
+它**不**生成音乐，也不交一份歌单让你挑。它由判断规矩（`SKILL.md`，中文对照见 `zh/SKILL.zh.md`）、参考笔记和量测小工具组成。
 
 > **先读这里。** 交付的是试听片：发布前要有人听。某段录音能不能用，要由你自己确定；除非你打开下载开关，否则工具不会下载音乐。
 
@@ -32,13 +39,32 @@
 
 开放版权动画《Caminandes 2》里的七十秒，技能从三首可以转载的曲子里选了一首配上：[配乐后的结果](docs/demo/caminandes2_scored.mp4)、[片子自己的配乐，用来对照](docs/demo/caminandes2_original.mp4)，以及[这一次是怎么跑的](docs/demo/README.zh.md)：点了哪首、为什么，唯一停了音乐的那一处，自查打印了什么，这个演示没展示什么。
 
+## 安装
+
+**Claude Code**，当插件装：
+
+```text
+/plugin marketplace add millennialdreamer/millen-tunereel
+/plugin install millen-tunereel@millen-tunereel
+```
+
+**Skills CLI 支持的任何助手**（Claude Code、Codex、Cursor、Gemini CLI 等）：
+
+```bash
+npx skills add millennialdreamer/millen-tunereel
+```
+
+**手动**：把仓库克隆到你的助手读取技能的文件夹，做法见下一节（Claude Code 是 `~/.claude/skills/`，Codex 是 `~/.agents/skills/`）。
+
+不管哪种装法，工具都还需要 Python 依赖和 `ffmpeg`。最省事的办法是直接跟助手说：*“把 millen-tunereel 装好：照它的 AGENTS.md 做，装依赖，跑一遍 demo。”*
+
 ## 两分钟试跑
 
 不联网、不要模型、不要真音乐：这只证明装好了。
 
 ```bash
-git clone https://github.com/millennialdreamer/bgm-director ~/.claude/skills/bgm-director      # 或放在你的助手读取技能的地方
-cd ~/.claude/skills/bgm-director
+git clone https://github.com/millennialdreamer/millen-tunereel ~/.claude/skills/millen-tunereel      # 或放在你的助手读取技能的地方
+cd ~/.claude/skills/millen-tunereel
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python tools/bgm.py demo
@@ -46,7 +72,7 @@ python tools/bgm.py demo
 
 Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.ps1`。`ffmpeg` 和 `ffprobe` 必须在 `PATH` 上。
 
-`demo` 会生成一条 12 秒测试片和一段测试音，写编排单，把测试音铺进片子并自查。然后让助手给真正的视频配乐：它会照 `zh/SKILL.zh.md` 做。
+`demo` 会生成一条 12 秒测试片和一段测试音，写编排单，把测试音铺进片子并自查。要中文界面就加 `--lang zh`（或设 `BGM_LANG=zh`）。然后让助手给真正的视频配乐：它会照 `SKILL.md` 做（中文对照见 `zh/SKILL.zh.md`）。
 
 ## 会交出什么
 
@@ -58,6 +84,7 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
   "song": "track.m4a",
   "film_type": "drama",
   "subtitles": "cut.srt",
+  "dialogue_above_music_min_db": 10,
   "segments": [
     {"film_start": 0, "film_end": 38.75, "song_start": 1.0},
     {"film_start": 45.0, "film_end": 115.6, "song_start": 162.0}
@@ -69,15 +96,13 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
 试听片旁还有一张自查单，分清哪项没过、哪项没量：
 
 ```text
-[Pass    ] hard_faults | 1 Dialogue stays above the music: 7 lines; the tightest line is 12.3 dB above the music (needs 10)
-[Pass    ] hard_faults | 8 Music is not ducked up and down: The lay process lowered the music 0 times
+[过    ] 硬伤｜1 台词压得住音乐：3 句，最吃紧的一句高 10.2 dB（要 10）
+[过    ] 硬伤｜8 没有被压得忽高忽低：铺片自己把音乐压下去 0 次
 ...
-[Not done  ] design_checks | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
+[没做  ] 设计｜10 切点落在拍子上：编排单没写"片子量测"（没做对拍）
 
-0 hard fault(s) failed.
-Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit,
-associations, or whether this song can legally be used. Do not publish until someone has listened from start to
-finish, approved it, and confirmed that the song may be used
+硬伤没过 0 项。
+发布状态：待人听：这是试听片。自查只量得出硬伤，量不出搭配、联想和有没有权用这首歌。有人从头听完并点头、确认过这首歌能不能用之前，不要发布
 ```
 
 退出码 0 只说明硬伤没过的是 0 项，不等于“可以发布”：自查单里永远有 `"approval_required": true, "human_approved": false`。
@@ -97,6 +122,7 @@ finish, approved it, and confirmed that the song may be used
 - 英文是主界面，英文文档是准本。程序现在全是英文写的：文件名、函数名、字段名、取值、输出文件名。每一句提示、提醒、报错都有编号，在 `tools/i18n_catalog.json` 里有英、中、日三种说法；按界面语言整句输出，不再把没翻译的句子原样输出中文。
 - 真实的片子只在一台 Mac 上配过。离线测试和 `demo` 试跑在自动测试里的 Linux、Windows、macOS 上也跑通了；那几个系统上还没配过真片子。长片（半小时以上）会整条读进内存。
 - “这群观众认得哪些歌”主要在中文观众上试过；英文、日文、韩文、西班牙文只确认能读回数据。
+- 插件清单过了 `claude plugin validate` 的校验，但插件和 Skills CLI 这两种装法都还没有人在一台干净的机器上真装过。真用过的是克隆这一种。
 - 如果很多人都用流量向，配出来的视频可能集中在同一批名曲上。用过清单只能防止你自己的项目里重复用歌。
 
 ## 两件事要你自己管
@@ -112,11 +138,12 @@ finish, approved it, and confirmed that the song may be used
 
 | 路径 | 内容 |
 |---|---|
-| `zh/SKILL.zh.md` | 助手遵循的规矩：主次、两个方向、三种片型、每条片七步 |
-| `zh/references/` | 方法论、约三十张声音世界卡、联想风险、质感词典、编排手法、按观众找认得的歌、编排单格式 |
+| `SKILL.md`（中文对照 `zh/SKILL.zh.md`） | 助手遵循的规矩：主次、两个方向、三种片型、每条片七步 |
+| `zh/references/` | 方法论、38 张声音世界卡、联想风险、质感词典、编排手法、按观众找认得的歌、编排单格式 |
 | `tools/` | `bgm.py` 和它调用的工具：量片子、查一首歌的反应、量歌、铺片、自查。见 [`zh/tools/README.md`](zh/tools/README.md) |
 | `zh/templates/` | 空模板：口味档案、项目配置、用过清单、点歌单 |
 | `docs/demo/` | 在一条开放版权片子上真跑的一次：配乐后的结果、用来对照的原片、编排单、自查说了什么 |
+| `AGENTS.md`、`.claude-plugin/` | 给 AI 助手看的安装和维护说明；让 Claude Code 把仓库当插件装的清单 |
 | `zh/`、`ja/` | 同一套文档的中文、日文版 |
 | `zh/更新办法.md`、`zh/CONTRIBUTING.zh.md` | 怎么更新笔记、怎么贡献 |
 

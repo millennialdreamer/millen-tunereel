@@ -608,7 +608,7 @@
 },
 "whole_segment": {
 "en": "whole_segment",
-"ja": "区間ごと（whole_segment）"
+"ja": "セグメントごと（whole_segment）"
 },
 "per_line": {
 "en": "per_line",
@@ -725,9 +725,9 @@
 },
 "messages": {
 "analyze_track.fullness_note": {
-"zh": "每一帧里离最强不到 30 dB 的频带占多少（%）。尺子见 04_质感词典.md 第七节；量不出性格",
-"en": "Percentage of frequency bands within 30 dB of the strongest band in each frame. See section 7 of 04_Texture_Glossary.md; this does not measure musical character.",
-"ja": "各フレームで最強の帯域から30 dB以内にある周波数帯の割合（%）。04_Texture_Glossary.md 第7節を参照。曲の性格を測るものではない。"
+"zh": "每一帧里离最强不到 30 dB 的频带占多少（%）。尺子见 zh/references/04_质感词典.md 第七节；量不出性格",
+"en": "Percentage of frequency bands within 30 dB of the strongest band in each frame. See section 7 of references/04_texture_dictionary.md; this does not measure musical character.",
+"ja": "各フレームで最強の帯域から30 dB以内にある周波数帯の割合（%）。ja/references/04_texture_dictionary.md 第7節を参照。曲の性格を測るものではない。"
 },
 "analyze_track.headroom_note": {
 "zh": "起步值：没算歌词语言和名气，有同语言歌词再加 1，是名曲再加 1",
@@ -760,7 +760,7 @@
 "ja": "フレーズ間の隙間: {count} か所"
 },
 "analyze_track.repeat_result_discarded": {
-"zh": "这个路径上的音频换过了：旧的\"找重复\"结果量的不是这首，已丢掉，要用就重新跑 找重复.py",
+"zh": "这个路径上的音频换过了：旧的\"找重复\"结果量的不是这首，已丢掉，要用就重新跑 python tools/bgm.py find-repeats <音频> <秒>",
 "en": "The audio at this path has changed. The old \"find-repeats\" result was measured from a different track and has been discarded. Run python tools/bgm.py find-repeats <audio> <second> again to use it.",
 "ja": "このパスの音声は入れ替わっている。古い \"find-repeats\" の結果は別の曲を測ったものなので破棄した。使う場合は python tools/bgm.py find-repeats <audio> <second> を再実行する。"
 },
@@ -777,7 +777,7 @@
 "analyze_track.section_item": {
 "zh": "{label}[{start}-{end}s {loudness}dB 体量{fullness}]",
 "en": "{label}[{start}-{end}s {loudness}dB fullness{fullness}]",
-"ja": "{label}[{start}-{end}s {loudness}dB 充実度{fullness}]"
+"ja": "{label}[{start}-{end}s {loudness}dB 音の厚み{fullness}]"
 },
 "analyze_track.sections": {
 "zh": "段落：{sections}",
@@ -792,17 +792,17 @@
 "analyze_track.summary": {
 "zh": "{duration}s｜{tempo} BPM｜旋律进来 {melody}s｜最响处 {loudest}s｜起伏 {variation} dB｜人声占比 {vocals}｜占余量约 {headroom}",
 "en": "{duration}s | {tempo} BPM | melody enters at {melody}s | loudest point {loudest}s | dynamic range {variation} dB | vocal share {vocals} | estimated headroom use {headroom}",
-"ja": "{duration}s｜{tempo} BPM｜メロディ開始 {melody}s｜最大音量位置 {loudest}s｜音量差 {variation} dB｜人声比 {vocals}｜推定ヘッドルーム使用量 {headroom}"
+"ja": "{duration}s｜{tempo} BPM｜メロディ開始 {melody}s｜最大音量位置 {loudest}s｜音量差 {variation} dB｜ボーカル比率 {vocals}｜推定ヘッドルーム使用量 {headroom}"
 },
 "analyze_track.texture": {
 "zh": "质地：毛糙 {roughness}｜亮度重心 {centroid} Hz｜高频 {high}｜敲击 {percussive}｜120 Hz 以下 {low}｜手机上少掉 {phone} dB",
 "en": "Texture: roughness {roughness} | spectral centroid {centroid} Hz | high frequencies {high} | percussive {percussive} | below 120 Hz {low} | lost on phones {phone} dB",
-"ja": "音の質感: 粗さ {roughness}｜スペクトル重心 {centroid} Hz｜高域 {high}｜打楽器 {percussive}｜120 Hz 未満 {low}｜スマートフォンで失われる量 {phone} dB"
+"ja": "音の質感: 粗さ {roughness}｜明るさの重心 {centroid} Hz｜高域 {high}｜打楽器 {percussive}｜120 Hz 未満 {low}｜スマートフォンで失われる量 {phone} dB"
 },
 "analyze_track.texture_note": {
-"zh": "躁不躁看这里（不看快慢）：毛糙、亮度重心、高频占比、敲击占比。尺子见 04_质感词典.md 第十节：口播片上毛糙 0.29、重心 2170 Hz 的那首被嫌\"太燃太躁\"",
-"en": "Texture indicators (independent of tempo): roughness, spectral centroid, high-frequency share, and percussive share. See section 10 of 04_Texture_Glossary.md. A track with roughness 0.29 and centroid 2170 Hz was called \"too intense and edgy\" under voiceover.",
-"ja": "テンポとは別の質感指標：粗さ、スペクトル重心、高域比率、打楽器比率。04_Texture_Glossary.md 第10節を参照。ナレーション用の映像では、粗さ0.29・重心2170 Hzの曲が「激しすぎて荒い」と評された。"
+"zh": "躁不躁看这里（不看快慢）：毛糙、亮度重心、高频占比、敲击占比。尺子见 zh/references/04_质感词典.md 第十节：毛糙 0.2 以上、重心 2000 Hz 以上，就接近口播片上被嫌\"太燃太躁\"的那一首（只有这一个样本）",
+"en": "Texture indicators (independent of tempo): roughness, spectral centroid, high-frequency share, and percussive share. See section 10 of references/04_texture_dictionary.md: roughness of 0.2 or more with a centroid of 2000 Hz or more is close to the one track that was called \"too fiery and agitated\" under voiceover (a single sample).",
+"ja": "テンポとは別の質感指標：粗さ、明るさの重心、高域比率、打楽器の割合。ja/references/04_texture_dictionary.md 第10節を参照：粗さ 0.2 以上かつ重心 2000 Hz 以上は、ナレーション映像で「激しすぎる」と評された一曲に近い（サンプルは一つだけ）。"
 },
 "analyze_track.too_short": {
 "zh": "这段音频只有 {duration} 秒，太短，量不了（最少需要 8 秒）",
@@ -817,17 +817,17 @@
 "analyze_track.vocals_skipped": {
 "zh": "没量（指定不认）",
 "en": "Not measured (detection disabled)",
-"ja": "未計測（検出を無効化）"
+"ja": "未測定（検出を無効化）"
 },
 "analyze_track.vocals_unmeasured": {
 "zh": "没量（{error}）",
 "en": "Not measured ({error})",
-"ja": "未計測（{error}）"
+"ja": "未測定（{error}）"
 },
 "analyze_track.vocals_warning": {
 "zh": "不可靠：实测漏判过《すずめ》（有人唱，量出来 0）。有没有人声以曲目资料为准，这个数只当旁证",
 "en": "Unreliable: a test missed vocals in \"Suzume\" and measured 0. Use track metadata to determine whether vocals are present; treat this score as supporting evidence only.",
-"ja": "信頼性は低い：《すずめ》では歌声があるのに0と判定した。人声の有無は曲の情報を優先し、この数値は参考程度にする。"
+"ja": "信頼性は低い：《すずめ》では歌声があるのに0と判定した。ボーカルの有無は曲の情報を優先し、この数値は参考程度にする。"
 },
 "analyze_video.audio_shortfall": {
 "zh": "声音轨比画面短 {seconds} 秒：片子文件多半有毛病（下载、导出时断了）。后面那段\"没人说话、没声音\"是假的，先换一个好的文件再量",
@@ -842,7 +842,7 @@
 "analyze_video.auto_speech_note": {
 "zh": "没给字幕；下面的说话窗是从原声里自动认的（会漏轻声和被音乐盖住的话），语速没量",
 "en": "No subtitles were provided; the speech windows below were detected automatically from the original audio (quiet speech and speech masked by music may be missed). Speaking rate was not measured.",
-"ja": "字幕は指定されていない。以下の発話区間は元の音声から自動検出した（小さな声や音楽に隠れた発話は検出できない場合がある）。話速は未計測。"
+"ja": "字幕は指定されていない。以下の発話区間は元の音声から自動検出した（小さな声や音楽に隠れた発話は検出できない場合がある）。話速は未測定。"
 },
 "analyze_video.beat_note": {
 "zh": "齐的程度比乱放的偏高值还高出一截才算。BPM 可能是真实速度的一半、两倍或一倍半。起步值：只拿一条预告片和几条不卡拍的片核对过",
@@ -942,7 +942,7 @@
 "analyze_video.speech_not_measured": {
 "zh": "没量（没给字幕，自动认也没跑起来：{reason}）",
 "en": "Not measured (no subtitles provided and automatic speech detection did not run: {reason})",
-"ja": "未計測（字幕がなく、自動話者検出も実行されなかった: {reason}）"
+"ja": "未測定（字幕がなく、自動発話検出も実行されなかった: {reason}）"
 },
 "analyze_video.summary": {
 "zh": "时长 {duration}s｜片型（估）{film_type}｜硬切 {hard_cuts} 处、渐变 {dissolves} 处，镜头平均 {mean_shot}s，中位 {median_shot}s｜运动 {motion}｜亮度 {brightness}",
@@ -1060,7 +1060,7 @@
 "ja": "（"
 },
 "check.message_013": {
-"zh": "编排单在铺片之后改过了：现在的成片不是照这张单铺的。先重新铺片（python 铺片.py 编排单.json），再自查。",
+"zh": "编排单在铺片之后改过了：现在的成片不是照这张单铺的。先重新铺片（python tools/bgm.py lay 编排单.json），再自查。",
 "en": "The cue sheet changed after the music was laid: the current film was not made from this sheet. Lay the music again (python tools/bgm.py lay cue_sheet.json), then run the self-check.",
 "ja": "音楽の敷き込み後にキューシートが変更された。現在の完成映像はこのシートに基づいていない。もう一度敷き込み（python tools/bgm.py lay cue_sheet.json）、セルフチェックを実行する。"
 },
@@ -1087,7 +1087,7 @@
 "check.message_024": {
 "zh": "。这条片话很少、音乐是主角，工具不会为这几句把整段音乐压低：在这几句前写台阶收下去、说完抬回来，或在这几句停",
 "en": ". This film has little speech and the music leads, so the tool will not lower the whole music segment for these lines: add steps to lower it before each line and raise it afterward, or stop it during those lines",
-"ja": "。この映像は発話が少なく、音楽が主役なので、ツールは数行のために区間全体の音楽を下げない。各行の前にステップを書いて下げ、発話後に戻すか、その間は音楽を止める"
+"ja": "。この映像は発話が少なく、音楽が主役なので、ツールは数行のためにセグメント全体の音楽を下げない。各行の前にステップを書いて下げ、発話後に戻すか、その間は音楽を止める"
 },
 "check.message_025": {
 "zh": "1 台词压得住音乐",
@@ -1136,8 +1136,8 @@
 },
 "check.message_034": {
 "zh": "自己听过原声，没认出有人说话",
-"en": "someone listened to the original audio and detected no speech",
-"ja": "元の音声を聞き、発話を検出しなかった"
+"en": "the tool analysed the original audio and detected no speech",
+"ja": "ツールが元の音声を解析し、発話を検出しなかった"
 },
 "check.message_035": {
 "zh": "编排单写的；认说话的模型没跑起来，没法核对",
@@ -1185,7 +1185,7 @@
 "ja": "2 最も重要な瞬間が曲の区切りに合う"
 },
 "check.message_044": {
-"zh": "没量：找不到这首歌的 .量.json（没跑 量歌.py，或歌换了位置）",
+"zh": "没量：找不到这首歌的 .analysis.json（没跑 python tools/bgm.py analyze-track，或歌换了位置）",
 "en": "Not measured: this song's .analysis.json was not found (python tools/bgm.py analyze-track was not run, or the song moved)",
 "ja": "未測定：この曲の .analysis.json が見つからない（python tools/bgm.py analyze-track を実行していないか、曲の場所が変わった）"
 },
@@ -1260,7 +1260,7 @@
 "ja": "3 終わりがフレーズ末か静かな箇所に当たる"
 },
 "check.message_059": {
-"zh": "没量：找不到这首歌的 .量.json",
+"zh": "没量：找不到这首歌的 .analysis.json",
 "en": "Not measured: this song's .analysis.json was not found",
 "ja": "未測定：この曲の .analysis.json が見つからない"
 },
@@ -1271,7 +1271,7 @@
 },
 "check.message_061": {
 "zh": "音乐占片长 {part_1}，{part_2}s 进，停 {part_3} 次。{part_4}片铺满是正常的",
-"en": "Music covers {part_1} of the film, enters at {part_2}s, and stops {part_3} times. Filling a {part_4} film is normal",
+"en": "Music covers {part_1} of the film and enters at {part_2}s; stops: {part_3}. Filling a {part_4} film is normal",
 "ja": "音楽は映像の {part_1} を占め、{part_2}s で入り、{part_3} 回止まる。{part_4} の映像を音楽で埋めるのは普通だ"
 },
 "check.message_062": {
@@ -1281,7 +1281,7 @@
 },
 "check.message_063": {
 "zh": "音乐占片长 {part_1}，{part_2}s 进，停 {part_3} 次",
-"en": "Music covers {part_1} of the film, enters at {part_2}s, and stops {part_3} times",
+"en": "Music covers {part_1} of the film and enters at {part_2}s; stops: {part_3}",
 "ja": "音楽は映像の {part_1} を占め、{part_2}s で入り、{part_3} 回止まる"
 },
 "check.message_064": {
@@ -1292,12 +1292,12 @@
 "check.message_065": {
 "zh": "第{part_1}段起点",
 "en": "Start of segment {part_1}",
-"ja": "第{part_1}区間の始点"
+"ja": "第{part_1}セグメントの始点"
 },
 "check.message_066": {
 "zh": "第{part_1}段的终点",
 "en": "End of segment {part_1}",
-"ja": "第{part_1}区間の終点"
+"ja": "第{part_1}セグメントの終点"
 },
 "check.message_067": {
 "zh": "片子 {part_1}s 跳接的前一头",
@@ -1310,7 +1310,7 @@
 "ja": "5 すべてのカットが曲の区切りに当たる"
 },
 "check.message_069": {
-"zh": "没量：找不到歌的 .量.json",
+"zh": "没量：找不到歌的 .analysis.json",
 "en": "Not measured: the song's .analysis.json was not found",
 "ja": "未測定：曲の .analysis.json が見つからない"
 },
@@ -1387,7 +1387,7 @@
 "check.message_084": {
 "zh": "。没变响不一定是错：靠换乐器、换段落\"打开\"的，响度不一定涨",
 "en": ". No increase in loudness is not necessarily wrong: a change of instrument or section can \"open up\" without getting louder",
-"ja": "。音量が上がらなくても間違いとは限らない。楽器や区間が変わって「開く」場合、音量は必ずしも上がらない"
+"ja": "。音量が上がらなくても間違いとは限らない。楽器やセクションが変わって「開く」場合、音量は必ずしも上がらない"
 },
 "check.message_085": {
 "zh": "7 最满的地方没超过体量上限",
@@ -1397,7 +1397,7 @@
 "check.message_086": {
 "zh": "没量：用到的歌段太短",
 "en": "Not measured: the used song section is too short",
-"ja": "未測定：使用した曲の区間が短すぎる"
+"ja": "未測定：使用した曲のセクションが短すぎる"
 },
 "check.message_087": {
 "zh": "歌",
@@ -1415,9 +1415,9 @@
 "ja": "7 最も音の厚い箇所が音の厚みの上限を超えない"
 },
 "check.message_090": {
-"zh": "用到的歌段体量 {part_1}–{part_2}，最满的是{part_3}。编排单没写\"体量上限\"，没法比（上限要每个系列自己定，见 04_质感词典.md 第七节）",
+"zh": "用到的歌段体量 {part_1}–{part_2}，最满的是{part_3}。编排单没写\"体量上限\"，没法比（上限要每个系列自己定，见 zh/references/04_质感词典.md 第七节）",
 "en": "Fullness of the used song section: {part_1}–{part_2}; the fullest is {part_3}. The cue sheet has no \"fullness_limit\", so it cannot be compared (set the limit for each series; see section 7 of references/04_texture_dictionary.md)",
-"ja": "使用した曲の区間の音の厚みは {part_1}–{part_2}。最も厚いのは{part_3}。キューシートに \"fullness_limit\" がないため比較できない（上限はシリーズごとに決める。ja/references/04_texture_dictionary.md の第 7 節を参照）"
+"ja": "使用した曲のセクションの音の厚みは {part_1}–{part_2}。最も厚いのは{part_3}。キューシートに \"fullness_limit\" がないため比較できない（上限はシリーズごとに決める。ja/references/04_texture_dictionary.md の第 7 節を参照）"
 },
 "check.message_091": {
 "zh": "7 最满的地方没超过体量上限",
@@ -1427,7 +1427,7 @@
 "check.message_092": {
 "zh": "用到的歌段体量 {part_1}–{part_2}，最满的是{part_3}（上限 {part_4}）",
 "en": "Fullness of the used song section: {part_1}–{part_2}; the fullest is {part_3} (limit {part_4})",
-"ja": "使用した曲の区間の音の厚みは {part_1}–{part_2}。最も厚いのは{part_3}（上限 {part_4}）"
+"ja": "使用した曲のセクションの音の厚みは {part_1}–{part_2}。最も厚いのは{part_3}（上限 {part_4}）"
 },
 "check.message_093": {
 "zh": "——比这个系列认可过的都满，可能偏宏大；上限只有两个样本做依据",
@@ -1437,7 +1437,7 @@
 "check.message_094": {
 "zh": "铺上去的音乐：毛糙 {part_1}、亮度重心 {part_2} Hz、敲击占 {part_3}",
 "en": "Laid music: roughness {part_1}, brightness centroid {part_2} Hz, percussion share {part_3}",
-"ja": "敷き込んだ音楽：ざらつき {part_1}、明るさの重心 {part_2} Hz、打楽器の割合 {part_3}"
+"ja": "敷き込んだ音楽：粗さ {part_1}、明るさの重心 {part_2} Hz、打楽器の割合 {part_3}"
 },
 "check.message_095": {
 "zh": "——这首和它是一路的。躁在质地不在快慢：换一首质地干净的，不要换成慢的",
@@ -1470,7 +1470,7 @@
 "ja": "11 盛り上がりすぎず騒がしすぎない"
 },
 "check.message_101": {
-"zh": "。这种片型还没有尺子，只报数（见 04_质感词典.md 第十节）",
+"zh": "。这种片型还没有尺子，只报数（见 zh/references/04_质感词典.md 第十节）",
 "en": ". This film type has no benchmark yet; only the numbers are reported (see section 10 of references/04_texture_dictionary.md)",
 "ja": "。この映像タイプにはまだ基準がないので、数値だけを報告する（ja/references/04_texture_dictionary.md の第 10 節を参照）"
 },
@@ -1496,7 +1496,7 @@
 },
 "check.message_106": {
 "zh": "铺片自己把音乐压下去 {part_1} 次",
-"en": "The lay process lowered the music {part_1} times",
+"en": "Times the lay process lowered the music: {part_1}",
 "ja": "敷き込み処理が音楽を {part_1} 回下げた"
 },
 "check.message_107": {
@@ -1587,7 +1587,7 @@
 "check.message_125": {
 "zh": "——音乐太小声。多半是某一句很轻的口播把整段卡低了，看铺片的提醒",
 "en": "—music is too quiet. A very soft voiceover line may be holding down the entire segment; see the lay warning",
-"ja": "——音楽が小さすぎる。非常に小さいナレーションの一行が区間全体の音楽を下げている可能性がある。敷き込みの注意を確認する"
+"ja": "——音楽が小さすぎる。非常に小さいナレーションの一行がセグメント全体の音楽を下げている可能性がある。敷き込みの注意を確認する"
 },
 "check.message_126": {
 "zh": "——成片响度没做到目标",
@@ -1631,7 +1631,7 @@
 },
 "check.message_138": {
 "zh": "成片 {part_1} LUFS（目标 {part_2}，差 1.5 以内算到）、最高峰 {part_3} dBTP（要不超过 -0.5）",
-"en": "Final film: {part_1} LUFS (target {part_2}; within 1.5 counts), peak {part_3} dBTP (must be no more than -0.5)",
+"en": "Final film: {part_1} LUFS (target {part_2}; within 1.5 counts as reached), peak {part_3} dBTP (must be no more than -0.5)",
 "ja": "完成映像は {part_1} LUFS（目標 {part_2}、差が 1.5 以内なら達成）、最大ピーク {part_3} dBTP（-0.5 以下が必要）"
 },
 "check.message_139": {
@@ -1672,7 +1672,7 @@
 "check.message_146": {
 "zh": "没量：各段硬切不到 4 个，或歌没有明确的拍子（这种片不用对拍）",
 "en": "Not measured: fewer than 4 hard cuts per segment, or the song has no clear beat (beat-matching is unnecessary for this film)",
-"ja": "未測定：各区間のハードカットが 4 か所未満か、曲に明確な拍がない（この映像にはビート合わせは不要）"
+"ja": "未測定：各セグメントのハードカットが 4 か所未満か、曲に明確な拍がない（この映像にはビート合わせは不要）"
 },
 "check.message_147": {
 "zh": "10 切点落在拍子上",
@@ -1771,7 +1771,7 @@
 },
 "check.message_168": {
 "zh": "提醒、搭配、设计几项只是参考，不为了它们去换歌。搭配（气质、音色、画风、联想）量不了，要人听。",
-"en": "Warnings, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.",
+"en": "Reminders, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.",
 "ja": "注意・組み合わせ・設計の項目は参考にすぎず、それだけを理由に曲を替えない。組み合わせ（雰囲気、音色、画風、連想）は測定できないので、人が聞く必要がある。"
 },
 "check.message_169": {
@@ -1900,9 +1900,9 @@
 "ja": "選択予定："
 },
 "fetch.disabled_note": {
-"zh": "YouTube 这个来源默认关着：它的条款不许程序自动搜索和下载（见 README「各平台条款」）。正路是用你自己有权使用的音频文件——把文件路径写进编排单的\"歌\"。要用这个工具去搜，在配置文件的 \"sources\" 里加上 \"youtube\"；用不用由你自己判断、自己负责。",
-"en": "The YouTube source is off by default: its terms do not allow automated searching or downloading (see \"Platform terms\" in the README). The proper route is an audio file you have the right to use: put its path in the cue sheet's \"song\". To let this tool search YouTube anyway, add \"youtube\" to \"sources\" in the config file; whether to do so is your own judgement and responsibility.",
-"ja": "YouTube ソースは既定で無効：YouTube の規約はプログラムによる自動検索とダウンロードを認めていない（README の「各プラットフォームの規約」を参照）。正しい方法は、自分に使用権のある音声ファイルを使うこと。そのパスをキューシートの \"song\" に書く。それでもこのツールで検索する場合は、設定ファイルの \"sources\" に \"youtube\" を追加する。使うかどうかは自分で判断し、自分で責任を負うこと。"
+"zh": "YouTube 这个来源默认关着：它的条款不许程序自动搜索和下载（见 zh/tools/README.md「各平台条款」）。正路是用你自己有权使用的音频文件——把文件路径写进编排单的\"歌\"。要用这个工具去搜，在配置文件的 \"sources\" 里加上 \"youtube\"；用不用由你自己判断、自己负责。",
+"en": "The YouTube source is off by default: its terms do not allow automated searching or downloading (see \"Platform terms\" in tools/README.md). The proper route is an audio file you have the right to use: put its path in the cue sheet's \"song\". To let this tool search YouTube anyway, add \"youtube\" to \"sources\" in the config file; whether to do so is your own judgement and responsibility.",
+"ja": "YouTube ソースは既定で無効：YouTube の規約はプログラムによる自動検索とダウンロードを認めていない（ja/tools/README.md の「各プラットフォームの利用条件」を参照）。正しい方法は、自分に使用権のある音声ファイルを使うこと。そのパスをキューシートの \"song\" に書く。それでもこのツールで検索する場合は、設定ファイルの \"sources\" に \"youtube\" を追加する。使うかどうかは自分で判断し、自分で責任を負うこと。"
 },
 "fetch.dot": {
 "zh": "点",
@@ -2142,7 +2142,7 @@
 "lay.choose_midrange": {
 "zh": "没台词的片音乐是唯一的声音，最好换一首中频有东西的，或换一段。",
 "en": "Music is the only sound in a no-dialogue film. Try a song with more midrange or use another passage.",
-"ja": "セリフのない映像では音楽が唯一の音だ。中域のある曲か別の区間に替えるとよい。"
+"ja": "セリフのない映像では音楽が唯一の音だ。中域のある曲か別のセクションに替えるとよい。"
 },
 "lay.detected_dialogue": {
 "zh": "没给能用的字幕或台词窗，从原声里自己认出 {count} 处有人说话（占片长 {ratio}），按这些保护台词。自动认会漏轻声和被盖住的话，有字幕还是给字幕",
@@ -2181,18 +2181,18 @@
 },
 "lay.film_summary": {
 "zh": "片型：{film_type}（{source}）｜音乐 {start}s 进、{end}s 出，占片长 {coverage}｜停 {count} 次",
-"en": "Film type: {film_type} ({source}) | music in at {start}s, out at {end}s, covers {coverage} of the film | {count} stops",
+"en": "Film type: {film_type} ({source}) | music in at {start}s, out at {end}s, covers {coverage} of the film | stops: {count}",
 "ja": "映像タイプ：{film_type}（{source}）｜音楽は {start}s に入り、{end}s に終わる。映像の {coverage} をカバー｜停止 {count} 回"
 },
 "lay.gain_constrained": {
 "zh": "整段让位时，\"增益dB\"只在这一段没被台词卡住时才听得出来；被台词卡住的段，音量由最吃紧的那句定",
 "en": "With whole_segment ducking, \"gain_db\" is audible only in parts of the segment that are not constrained by dialogue. In parts constrained by dialogue, the loudest required line sets the level.",
-"ja": "whole_segment のダッキングでは、\"gain_db\" はセリフに制限されていない区間でのみ聞こえる。セリフに制限される区間の音量は、最も厳しいセリフに合わせて決まる。"
+"ja": "whole_segment のダッキングでは、\"gain_db\" はセリフに制限されていないセグメントでのみ聞こえる。セリフに制限されるセグメントの音量は、最も厳しいセリフに合わせて決まる。"
 },
 "lay.heavy_limiting": {
 "zh": "为了做到成片响度，最响的几下被限幅削了 {reduction} dB，削得多了会发闷。可以把\"成片响度LUFS\"调低一点，或换一段起伏小些的",
 "en": "To reach the final loudness, the loudest peaks were limited by {reduction} dB. Too much limiting can make the sound dull. Lower \"output_loudness_lufs\" or use a section with less variation.",
-"ja": "完成音量に合わせるため、最も大きいピークを {reduction} dB リミッターで抑えた。抑えすぎると音がこもる。\"output_loudness_lufs\" を下げるか、音量変化の少ない区間を使う。"
+"ja": "完成音量に合わせるため、最も大きいピークを {reduction} dB リミッターで抑えた。抑えすぎると音がこもる。\"output_loudness_lufs\" を下げるか、音量変化の少ないセクションを使う。"
 },
 "lay.invalid_dialogue_times": {
 "zh": "台词的起止时间不对（要 0 ≤ 起 < 止，且在片长以内）：",
@@ -2237,7 +2237,7 @@
 "lay.line_limits_segment": {
 "zh": "{line_start}–{line_end}s 那一句卡住了音量：为了让它比音乐高够 dB，{start}–{end}s 这一段音乐整个低了 {reduction} dB。要是觉得这段音乐太轻，可以在这句前后停，或在它前面设一个台阶",
 "en": "The line at {line_start}–{line_end}s constrained the level: to give it enough headroom above the music, the music was lowered by {reduction} dB across {start}–{end}s. If it sounds too quiet, stop the music around this line or add a step before it.",
-"ja": "{line_start}–{line_end}s のセリフに合わせて音量を決めた。音楽より十分高くするため、{start}–{end}s の区間全体で音楽を {reduction} dB 下げた。音楽が小さすぎる場合は、このセリフの前後で音楽を止めるか、手前にステップを追加する。"
+"ja": "{line_start}–{line_end}s のセリフに合わせて音量を決めた。音楽より十分高くするため、{start}–{end}s のセグメント全体で音楽を {reduction} dB 下げた。音楽が小さすぎる場合は、このセリフの前後で音楽を止めるか、手前にステップを追加する。"
 },
 "lay.loudness_summary": {
 "zh": "成片响度 {loudness} LUFS，最高峰 {peak} dBTP",
@@ -2402,12 +2402,12 @@
 "lay.speech_below_margin": {
 "zh": "{start}–{end}s 有人说话，只比音乐高 {margin} dB（要 {required}）。这条片音乐是主角，工具不会为这一句把整段音乐压低：在这句前面写一个台阶收下去、说完再写一个负的\"降dB\"抬回来，或者在这句停",
 "en": "Speech at {start}–{end}s is only {margin} dB above the music (required: {required}). Music is the focus for this film, so the tool will not lower the whole music segment for this line. Add a step before the line to lower the music and a negative \"drop_db\" step after it to bring it back up, or stop the music during the line.",
-"ja": "{start}–{end}s の話し声は音楽より {margin} dB しか高くない（必要値：{required}）。この映像では音楽が主役なので、このセリフのためにツールが区間全体の音楽を下げることはない。セリフの前に音量を下げるステップを置き、後に負の \"drop_db\" で戻すか、その間は音楽を止める。"
+"ja": "{start}–{end}s の話し声は音楽より {margin} dB しか高くない（必要値：{required}）。この映像では音楽が主役なので、このセリフのためにツールがセグメント全体の音楽を下げることはない。セリフの前に音量を下げるステップを置き、後に負の \"drop_db\" で戻すか、その間は音楽を止める。"
 },
 "lay.speech_detection_failed": {
 "zh": "没给字幕，自动认说话也没跑起来（{reason}）。片子要是有人说话，台词现在没有任何保护",
 "en": "No subtitles were provided, and automatic speech detection did not run ({reason}). If anyone speaks in the film, the dialogue currently has no protection.",
-"ja": "字幕が指定されておらず、自動話者検出も実行できなかった（{reason}）。映像に話し声がある場合、セリフは保護されていない。"
+"ja": "字幕が指定されておらず、自動発話検出も実行できなかった（{reason}）。映像に話し声がある場合、セリフは保護されていない。"
 },
 "lay.speed_change": {
 "zh": "第 {segment} 段变速 {percent}%：",
@@ -2440,7 +2440,7 @@
 "ja": "元の音声に話し声らしい箇所があるが、字幕／セリフ区間でカバーされていないため保護されていない："
 },
 "lay.unknown_field": {
-"zh": "⚠ 编排单里有不认识的字段名「{field}」，程序没用上它（多半是拼错了；字段名见 references/07_cue_sheet_format.md）",
+"zh": "⚠ 编排单里有不认识的字段名「{field}」，程序没用上它（多半是拼错了；字段名见 zh/references/07_编排单格式.md）",
 "en": "⚠ The cue sheet has a field name the tools do not know: \"{field}\". It was ignored (most likely a typo; field names are listed in references/07_cue_sheet_format.md)",
 "ja": "⚠ キューシートにツールが認識しないフィールド名「{field}」がある。無視された（おそらく綴りの誤り。フィールド名は ja/references/07_cue_sheet_format.md を参照）"
 },
@@ -2581,8 +2581,8 @@
 },
 "preview.summary": {
 "zh": "音乐 {music_in}s 进、{music_out}s 出，占片长 {coverage}｜停 {pause_count} 次｜跳过歌里 {jump_count} 段｜让位方式：{ducking_mode}",
-"en": "Music enters at {music_in}s and exits at {music_out}s, covering {coverage} of the video | {pause_count} stops | skips {jump_count} sections of the song | ducking mode: {ducking_mode}",
-"ja": "音楽は {music_in} 秒で入り、{music_out} 秒で抜ける。映像の {coverage} を占める｜停止 {pause_count} 回｜曲内の {jump_count} 区間を飛ばす｜ダッキング方式：{ducking_mode}"
+"en": "Music enters at {music_in}s and exits at {music_out}s, covering {coverage} of the video | stops: {pause_count} | skipped song sections: {jump_count} | ducking mode: {ducking_mode}",
+"ja": "音楽は {music_in} 秒で入り、{music_out} 秒で抜ける。映像の {coverage} を占める｜停止 {pause_count} 回｜曲内の {jump_count} セクションを飛ばす｜ダッキング方式：{ducking_mode}"
 },
 "reactions.aka_help": {
 "zh": "这群观众怎么叫这首歌（外号、译名）；搜的时候用它",
@@ -2955,7 +2955,7 @@
 "ja": "  過去 12 か月のページビュー："
 },
 "reactions.pageviews_no_reference": {
-"zh": "这种语言没有量过参照：浏览量只能拿同一种语言里你确定大家都认得的两三首歌现量一下来比（python 取反应.py 那首歌 --观众 同一种）。",
+"zh": "这种语言没有量过参照：浏览量只能拿同一种语言里你确定大家都认得的两三首歌现量一下来比（python tools/bgm.py reactions \"那首歌\" --观众 同一种）。",
 "en": "No reference has been measured for this language. Compare pageviews only with two or three songs in the same language that you know people recognise (python tools/bgm.py reactions \"that song\" --audience same-language).",
 "ja": "この言語の比較基準はまだ測定されていない。ページビューは、同じ言語で誰もが知っていると確信できる2、3曲を実測して比べる（python tools/bgm.py reactions \"曲名\" --audience 同じ言語）。"
 },
@@ -2995,7 +2995,7 @@
 "ja": "、保存済み"
 },
 "reactions.script_name": {
-"zh": "取反应.py",
+"zh": "reactions.py",
 "en": "reactions.py",
 "ja": "reactions.py"
 },
@@ -3005,9 +3005,9 @@
 "ja": "  〔{heading}〕{text}"
 },
 "reactions.source_disabled_note": {
-"zh": "这个来源默认关着（原因见 README「各平台条款」）。要用，在配置文件的 \"sources\" 里加上 \"{source}\"；用不用由你自己判断、自己负责。",
-"en": "This source is off by default (see \"Platform terms\" in the README for why). To use it, add \"{source}\" to \"sources\" in the config file; whether to use it is your own judgement and responsibility.",
-"ja": "このソースは既定で無効（理由は README の「各プラットフォームの規約」を参照）。使う場合は設定ファイルの \"sources\" に \"{source}\" を追加する。使うかどうかは自分で判断し、自分で責任を負うこと。"
+"zh": "这个来源默认关着（原因见 zh/tools/README.md「各平台条款」）。要用，在配置文件的 \"sources\" 里加上 \"{source}\"；用不用由你自己判断、自己负责。",
+"en": "This source is off by default (see \"Platform terms\" in tools/README.md for why). To use it, add \"{source}\" to \"sources\" in the config file; whether to use it is your own judgement and responsibility.",
+"ja": "このソースは既定で無効（理由は ja/tools/README.md の「各プラットフォームの利用条件」を参照）。使う場合は設定ファイルの \"sources\" に \"{source}\" を追加する。使うかどうかは自分で判断し、自分で責任を負うこと。"
 },
 "reactions.source_heading": {
 "zh": "{source}：",
@@ -3243,6 +3243,11 @@
 "zh": "{time}s（{change}）",
 "en": "{time}s ({change})",
 "ja": "{time}s（{change}）"
+},
+"config.unknown_source": {
+"en": "Unknown source name(s) in \"sources\": {names}. They are ignored. Known names: {known}.",
+"zh": "「来源」里有不认识的名字：{names}，没用上。认识的有：{known}。",
+"ja": "\"sources\" に不明な名前があります: {names}。無視されます。使える名前: {known}。"
 }
 }
 }

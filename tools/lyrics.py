@@ -25,7 +25,7 @@ def search_lyrics(title, artist):
         "https://lrclib.net/api/search?"
         + query,
         headers={
-            "User-Agent": "bgm-director/0.11 (https://github.com/millennialdreamer/bgm-director"
+            "User-Agent": "millen-tunereel/0.12 (https://github.com/millennialdreamer/millen-tunereel"
             + ("; " + contact if contact else "")
             + ") python-urllib"
         },

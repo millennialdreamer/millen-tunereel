@@ -1,4 +1,4 @@
-# 02 Sound World Cards (声音世界包) (v0.1, 2026-11-29)
+# 02 Sound World Cards (声音世界包)
 
 **These are examples of how to think, not a menu.** If the film needs a world that is not here, propose one.
 **How to use an entry: decide whether to borrow its associations.**
@@ -37,8 +37,8 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Weak. Most people do not recognise the music; only its texture registers.
 - Can add: Quiet, everyday life, solitude, a little warmth.
 - Headroom: Low to medium.
-- Entry points: haruka nakamura, 高木正勝, 小瀬村晶; fingerstyle guitarists 岸部眞明 and 押尾コータロー; 青葉市子 (vocals, very soft).
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): DJ Okawari, “Flower Dance,” “Luv Letter”; 磯村由紀子, “風の住む街”; 岸部眞明, “奇跡の山,” widely used among Chinese-speaking audiences.
+- Entry points: haruka nakamura, Masakatsu Takagi (高木正勝), Akira Kosemura (小瀬村晶); fingerstyle guitarists Masaaki Kishibe (岸部眞明) and Kotaro Oshio (押尾コータロー); Ichiko Aoba (青葉市子; vocals, very soft).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): DJ Okawari, “Flower Dance,” “Luv Letter”; Yukiko Isomura (磯村由紀子), “風の住む街”; Masaaki Kishibe, “奇跡の山,” widely used among Chinese-speaking audiences.
 
 ### 4. Neoclassical piano
 - Texture: Piano with a little string or electronic sound; repeated patterns slowly build, restrained.
@@ -46,7 +46,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Can add: Reflection, restrained sadness, things slowly rising to the surface.
 - Headroom: Low to medium. Repeated patterns work well under speech.
 - Entry points: Ólafur Arnalds, Nils Frahm, Hania Rani, Joep Beving, Max Richter, Dustin O'Halloran, A Winged Victory for the Sullen.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Einaudi, “Experience,” “Nuvole Bianche”; Yiruma, “River Flows in You,” “Kiss the Rain”; Max Richter, “On the Nature of Daylight” (used too often in films); 石进’s “夜的钢琴曲五” and Pianoboy’s “The Truth That You Leave” (both widely used on Chinese-language short-video platforms).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Einaudi, “Experience,” “Nuvole Bianche”; Yiruma, “River Flows in You,” “Kiss the Rain”; Max Richter, “On the Nature of Daylight” (used too often in films); Shi Jin (石进)’s “夜的钢琴曲五” and Pianoboy’s “The Truth That You Leave” (both widely used on Chinese-language short-video platforms).
 
 ### 5. Classical miniatures
 - Texture: One piano or a few instruments, clear lines, an inbuilt sense of age.
@@ -89,7 +89,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Medium. “Youth,” “road,” “tears.”
 - Can add: A long build and a big release. The music supplies one of the two lines itself, so its peak is easy to align with the film’s.
 - Headroom: Low in the opening, high at the climax.
-- Entry points: Explosions in the Sky, Mogwai, MONO, toe, This Will Destroy You, Caspian; from Chinese music circles, 惘闻, 文雀, 甜梅号.
+- Entry points: Explosions in the Sky, Mogwai, MONO, toe, This Will Destroy You, Caspian; from Chinese music circles, Wang Wen (惘闻), 文雀, 甜梅号.
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Explosions in the Sky, “Your Hand in Mine”; Sigur Rós, “Hoppípolla” (overused in documentaries and ads).
 
 ### 10. Lo-fi and jazz hip-hop
@@ -117,8 +117,8 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Stable. Those who recognise it think of the original film; those who do not just think “film-like.”
 - Can add: A character’s inner life, relationships, the passage of years. This music is written to “add feelings left unsaid.”
 - Headroom: Medium.
-- Entry points: Thomas Newman, Alexandre Desplat, Dario Marianelli, and Ennio Morricone’s small-ensemble works; Gustavo Santaolalla; Ryuichi Sakamoto’s film scores; 梅林茂, 岩代太郎, Rachel Portman, Carter Burwell.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Ryuichi Sakamoto, “Merry Christmas Mr. Lawrence”; Morricone, “Cinema Paradiso” theme; 梅林茂, “Yumeji's Theme” (“In the Mood for Love”); the “Schindler’s List” theme.
+- Entry points: Thomas Newman, Alexandre Desplat, Dario Marianelli, and Ennio Morricone’s small-ensemble works; Gustavo Santaolalla; Ryuichi Sakamoto’s film scores; Shigeru Umebayashi (梅林茂), Taro Iwashiro (岩代太郎), Rachel Portman, Carter Burwell.
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Ryuichi Sakamoto, “Merry Christmas Mr. Lawrence”; Morricone, “Cinema Paradiso” theme; Shigeru Umebayashi, “Yumeji's Theme” (“In the Mood for Love”); the “Schindler’s List” theme.
 
 ### 13. Cold electronic score
 - Texture: Low-frequency pulses, metallic synthesizers, very little melody, like a machine breathing.
@@ -162,23 +162,23 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Strong. “Showa city nights,” “bubble era.”
 - Can add: Period, city life, light nostalgia.
 - Headroom: High for tracks with lyrics; medium for instrumental versions or instrumental fusion.
-- Entry points: 山下達郎, 大貫妙子, 吉田美奈子, 角松敏生, 杏里; for instrumentals, Casiopea, T-SQUARE, 高中正義.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): 竹内まりや, “Plastic Love”; 松原みき, “真夜中のドア.”
+- Entry points: Tatsuro Yamashita (山下達郎), Taeko Onuki (大貫妙子), Minako Yoshida (吉田美奈子), Toshiki Kadomatsu (角松敏生), Anri (杏里); for instrumentals, Casiopea, T-SQUARE, Masayoshi Takanaka (高中正義).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Mariya Takeuchi (竹内まりや), “Plastic Love”; Miki Matsubara (松原みき), “真夜中のドア.”
 
 ### 18. Jazz and bossa nova
 - Texture: The ease of a piano trio; the gentle sway of bossa nova.
 - Associations: Stable. “Café,” “late night,” “the adult world.”
 - Can add: Poise, unspoken romantic tension, private time in the city.
 - Headroom: Low to medium.
-- Entry points: Bill Evans, Chet Baker, 福居良, Vince Guaraldi, Ahmad Jamal, Keith Jarrett’s solo work; Jobim, João Gilberto, Stan Getz.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “Fly Me to the Moon,” “Take Five,” “The Girl from Ipanema”; 福居良’s “Scenery” became popular online in recent years.
+- Entry points: Bill Evans, Chet Baker, Ryo Fukui (福居良), Vince Guaraldi, Ahmad Jamal, Keith Jarrett’s solo work; Jobim, João Gilberto, Stan Getz.
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “Fly Me to the Moon,” “Take Five,” “The Girl from Ipanema”; Ryo Fukui’s “Scenery” became popular online in recent years.
 
 ### 19. Indie folk and self-accompanied singing
 - Texture: One guitar and one voice, close and real.
 - Associations: Medium. “Road,” “alone,” “adolescence.”
 - Can add: Private thoughts. Vocals are part of the content, so use them only when the film itself is not speaking; the lyrics must not conflict with the film, but do not choose a song based on the literal lyrics.
 - Headroom: High.
-- Entry points: English-language Bon Iver, Sufjan Stevens, Iron & Wine, José González, Novo Amor, Nick Drake; Chinese 陈粒, 程璧, 陈鸿宇, 万能青年旅店; Japanese 青葉市子, ハンバート ハンバート.
+- Entry points: English-language Bon Iver, Sufjan Stevens, Iron & Wine, José González, Novo Amor, Nick Drake; Chinese Chen Li (陈粒), Cheng Bi (程璧), Chen Hongyu (陈鸿宇), Omnipotent Youth Society (万能青年旅店); Japanese Ichiko Aoba (青葉市子), Humbert Humbert (ハンバート ハンバート).
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “起风了,” “平凡之路,” “南山南,” and “成都,” a batch overused on Chinese-language short-video platforms.
 
 ---
@@ -190,7 +190,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Very strong. Each song carries an era and a TV drama.
 - Can add: An era, one’s hometown, the generation of one’s parents.
 - Headroom: High; most have lyrics.
-- Entry points: Instrumental versions and TV score music written by 顾嘉辉 and 黄霑; 陈勋奇’s “Ashes of Time” score; instrumental versions of early work by 罗大佑 and 李宗盛.
+- Entry points: Instrumental versions and TV score music written by Joseph Koo (顾嘉辉) and James Wong (黄霑); Frankie Chan (陈勋奇)’s “Ashes of Time” score; instrumental versions of early work by Lo Ta-yu (罗大佑) and Jonathan Lee (李宗盛).
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “一剪梅” (the “雪花飘飘” (“snowflakes drifting”) meme; remixes are meme material), “上海滩,” “一生所爱,” “千千阙歌.” Old songs are most likely to become memes when they suddenly go viral again.
 
 ### 21. Chinese-style music and traditional Chinese music
@@ -198,15 +198,15 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Stable. “China,” “ancient times,” “mountains and rivers.”
 - Can add: An East Asian sense of world, space, a chivalrous spirit or Zen mood.
 - Headroom: Low for solo pieces; high for large ensembles.
-- Entry points: Guqin solos (old recordings by 管平湖 and 吴景略, and 成公亮); 自得琴社; instrumental works by 陈致逸 for HOYO-MiX; film scores by 谭盾 and 赵季平; later instrumental albums by 窦唯; 林海.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): 林海, “琵琶语”; “大鱼” (covers and anime edits on Chinese-language short-video platforms); various “Chinese-style DJ remixes”; online gufeng (ancient-style) songs such as “赤伶” and “探窗.”
+- Entry points: Guqin solos (old recordings by Guan Pinghu (管平湖) and Wu Jinglüe (吴景略), and Cheng Gongliang (成公亮)); Zi De Guqin Studio (自得琴社); instrumental works by Yu-Peng Chen (陈致逸) for HOYO-MiX; film scores by Tan Dun (谭盾) and Zhao Jiping (赵季平); later instrumental albums by Dou Wei (窦唯); Lin Hai (林海).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Lin Hai, “琵琶语”; “大鱼” (covers and anime edits on Chinese-language short-video platforms); various “Chinese-style DJ remixes”; online gufeng (ancient-style) songs such as “赤伶” and “探窗.”
 
 ### 22. Chinese-language film scores
 - Texture: Restrained, often using few instruments and leaving plenty of space.
 - Associations: Stable, but few people recognise the music.
 - Can add: Small towns, changing times, the fate of ordinary people.
 - Headroom: Low to medium.
-- Entry points: 林强 (films by Jia Zhangke and Hou Hsiao-hsien); 半野喜弘 (Jia Zhangke films); 陈明章; music 梅林茂 wrote for Wong Kar-wai; music 赵季平 wrote for Zhang Yimou and Chen Kaige; Joe Hisaishi’s “The Sun Also Rises.”
+- Entry points: Lim Giong (林强; films by Jia Zhangke and Hou Hsiao-hsien); Yoshihiro Hanno (半野喜弘; Jia Zhangke films); Chen Ming-chang (陈明章); music Shigeru Umebayashi (梅林茂) wrote for Wong Kar-wai; music Zhao Jiping (赵季平) wrote for Zhang Yimou and Chen Kaige; Joe Hisaishi’s “The Sun Also Rises.”
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Light, jaunty piano in the style of “Kikujiro” has been copied by Chinese-language ads across the board; Latin oldies from Wong Kar-wai films have become a “Wong Kar-wai style” imitation cliché.
 
 ### 23. Japanese traditional music and children’s songs
@@ -214,7 +214,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Stable. “Edo,” “Japanese style,” “home.”
 - Can add: A sense of period and place at once. **The native world for an Edo-period series.**
 - Headroom: Low to medium for solo pieces; medium for ensembles.
-- Entry points: Koto works by 宮城道雄 beyond “春の海”; 沢井忠夫; shakuhachi by 山本邦山; 東儀秀樹; instrumental versions of children’s songs and school songs (“故郷,” “朧月夜,” “赤とんぼ,” “夕焼小焼”); film scores by 武満徹.
+- Entry points: Koto works by Michio Miyagi (宮城道雄) beyond “春の海”; Tadao Sawai (沢井忠夫); shakuhachi by Hozan Yamamoto (山本邦山); Hideki Togi (東儀秀樹); instrumental versions of children’s songs and school songs (“故郷,” “朧月夜,” “赤とんぼ,” “夕焼小焼”); film scores by Toru Takemitsu (武満徹).
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “さくらさくら,” “春の海”; Yoshida Brothers’ shamisen rock (immediately sounds like a “Japanese promotional video”).
 
 ### 24. New-age music
@@ -222,8 +222,8 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Stable, but dated. “1990s TV documentaries,” “Silk Road.”
 - Can add: Vastness, distance, a sense of history. Used well, it feels nostalgic; used badly, it feels tacky.
 - Headroom: Medium.
-- Entry points: 喜多郎, 姫神, S.E.N.S. (神思者), 宗次郎; obscure tracks by Enya and Secret Garden; 何训田 (“Sister Drum”).
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): 宗次郎, “故郷の原風景”; the entire Bandari catalogue; Secret Garden, “Song from a Secret Garden”; Kenny G.
+- Entry points: Kitaro (喜多郎), Himekami (姫神), S.E.N.S. (神思者), Sojiro (宗次郎); obscure tracks by Enya and Secret Garden; He Xuntian (何训田; “Sister Drum”).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Sojiro, “故郷の原風景”; the entire Bandari catalogue; Secret Garden, “Song from a Secret Garden”; Kenny G.
 
 ---
 
@@ -234,7 +234,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Strong for people who have played the game, none for those who have not. Associations are stable.
 - Can add: Exploration, a small town, a journey, quiet before a battle. **This is one of the biggest mines of obscure good music: a game may have dozens or hundreds of tracks, but only a few are famous.**
 - Headroom: Low to medium.
-- Entry points: 植松伸夫, 光田康典, 下村陽子, 近藤浩治, 崎元仁, 岡部啓一 (“NieR”), Lena Raine (“Celeste”), Austin Wintory (“Journey”), C418 (“Minecraft”), Disasterpeace, Christopher Larkin (“Hollow Knight”), Toby Fox.
+- Entry points: Nobuo Uematsu (植松伸夫), Yasunori Mitsuda (光田康典), Yoko Shimomura (下村陽子), Koji Kondo (近藤浩治), Hitoshi Sakimoto (崎元仁), Keiichi Okabe (岡部啓一; “NieR”), Lena Raine (“Celeste”), Austin Wintory (“Journey”), C418 (“Minecraft”), Disasterpeace, Christopher Larkin (“Hollow Knight”), Toby Fox.
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “Sweden” and “Wet Hands” from “Minecraft”; “Weight of the World” from “NieR”; “To Zanarkand”; Toby Fox’s “Megalovania” is a meme.
 
 ### 26. Animation soundtracks
@@ -242,8 +242,8 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Strong for people who have watched the work.
 - Can add: Youth, battle, everyday life, parting; different composers specialise in each.
 - Headroom: Depends on the track. Slice-of-life scores are low; battle tracks are high.
-- Entry points: 菅野よう子, 梶浦由記, 川井憲次, 牛尾憲輔, Evan Call, 神前暁, 横山克, and quiet tracks by 澤野弘之.
-- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): 和田薫, “時代を越える想い” (“Inuyasha,” overused on Chinese-language short-video platforms); a few battle songs by 澤野弘之; “Unravel.”
+- Entry points: Yoko Kanno (菅野よう子), Yuki Kajiura (梶浦由記), Kenji Kawai (川井憲次), Kensuke Ushio (牛尾憲輔), Evan Call, Satoru Kosaki (神前暁), Masaru Yokoyama (横山克), and quiet tracks by Hiroyuki Sawano (澤野弘之).
+- Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Kaoru Wada (和田薫), “時代を越える想い” (“Inuyasha,” overused on Chinese-language short-video platforms); a few battle songs by Hiroyuki Sawano; “Unravel.”
 
 ---
 
@@ -294,7 +294,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Very strong. “Last century,” “pre-war,” “old Shanghai.”
 - Can add: A sense of era, and a feeling of being separated from the present by glass. It creates contrast with modern images.
 - Headroom: Medium to high.
-- Entry points: Glenn Miller, Billie Holiday, The Ink Spots; old Shanghai singers 周璇, 白光, 李香蘭.
+- Entry points: Glenn Miller, Billie Holiday, The Ink Spots; old Shanghai singers Zhou Xuan (周璇), Bai Guang (白光), Li Xianglan (李香蘭).
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): “夜来香,” “夜上海.”
 
 ### 33. Major classical works
@@ -330,7 +330,7 @@ Headroom means how much this music “speaks” on its own: **low** = can sit un
 - Associations: Medium. “Sacred,” “ancient,” “mother.”
 - Can add: A human presence. Use it when you want vocal warmth but cannot have lyrics compete with speech.
 - Headroom: Medium.
-- Entry points: Lisa Gerrard; Karl Jenkins’s “Adiemus”; Eric Whitacre; Sigur Rós singing in their invented language; 朱哲琴, “阿姐鼓”; Bulgarian women’s choir; Meredith Monk.
+- Entry points: Lisa Gerrard; Karl Jenkins’s “Adiemus”; Eric Whitacre; Sigur Rós singing in their invented language; Zhu Zheqin (朱哲琴), “阿姐鼓”; Bulgarian women’s choir; Meredith Monk.
 - Worn-out pairings (examples from Chinese-speaking audiences / Chinese-language short-video platforms; other target audiences need separate checking): Lisa Gerrard, “Now We Are Free” (“Gladiator”); Enya-style harmonies have become a “fairyland” template.
 
 ### 37. Music boxes and toy instruments

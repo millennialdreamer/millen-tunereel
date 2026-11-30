@@ -149,6 +149,7 @@ def create_contact_sheets(path, shots, output_dir, shots_per_sheet=24, columns=6
 
 
 def analyze_video(path, subtitle_path=None, output_dir=None, make_contact_sheets=True):
+    if not os.path.isfile(path): raise FileNotFoundError(2, "No such file", path)      # before creating the output folder
     output_dir = output_dir or os.path.join(os.path.dirname(os.path.abspath(path)), "_bgm_analysis_" + os.path.splitext(os.path.basename(path))[0])
     os.makedirs(output_dir, exist_ok=True)
     duration_s = get_duration(path)

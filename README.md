@@ -1,8 +1,15 @@
-<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="bgm-director: score a video with music that already exists"></p>
+<p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel: score a video with music that already exists"></p>
 
 <p align="center"><b>English</b> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a></p>
 
-# bgm-director
+<p align="center">
+<a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="SKILL.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
+<a href="docs/demo/README.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
+</p>
+
+# millen-tunereel
 
 A skill for AI coding agents (Claude Code and similar) that scores a video with **existing** music. The agent reads the cut, decides what kind of music belongs under it, names one track, lays it in, sets the levels and hands back a preview you can play, with a self-check of what a machine can measure.
 
@@ -32,13 +39,32 @@ It does **not** generate music, and it does not hand you a list to choose from. 
 
 Seventy seconds of the open film *Caminandes 2*, scored by the skill from three tracks that may be redistributed: [the result](docs/demo/caminandes2_scored.mp4), [the film's own soundtrack for comparison](docs/demo/caminandes2_original.mp4), and [how the run went](docs/demo/README.md): which track it named and why, the one place it stopped the music, what the self-check printed, and what the demo does not show.
 
+## Install
+
+**Claude Code**, as a plugin:
+
+```text
+/plugin marketplace add millennialdreamer/millen-tunereel
+/plugin install millen-tunereel@millen-tunereel
+```
+
+**Any agent the Skills CLI supports** (Claude Code, Codex, Cursor, Gemini CLI and others):
+
+```bash
+npx skills add millennialdreamer/millen-tunereel
+```
+
+**By hand**: clone the repository into the folder your agent loads skills from, as in the next section (`~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex).
+
+Either way the tools still need their Python packages and `ffmpeg`. The quickest route is to tell your agent: *"Set up millen-tunereel: follow its AGENTS.md, install the requirements and run the demo."*
+
 ## Try it in two minutes
 
 No network, no model, no real music: this only proves the install works.
 
 ```bash
-git clone https://github.com/millennialdreamer/bgm-director ~/.claude/skills/bgm-director      # or wherever your agent loads skills from
-cd ~/.claude/skills/bgm-director
+git clone https://github.com/millennialdreamer/millen-tunereel ~/.claude/skills/millen-tunereel      # or wherever your agent loads skills from
+cd ~/.claude/skills/millen-tunereel
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python tools/bgm.py demo
@@ -46,7 +72,7 @@ python tools/bgm.py demo
 
 On Windows PowerShell, replace the third line with `py -m venv .venv; .venv\Scripts\Activate.ps1`. `ffmpeg` and `ffprobe` must be on `PATH`.
 
-`demo` makes a 12-second test film and a test tone, writes a cue sheet, lays the tone under the film and self-checks it. Then ask your agent to score a real video: it will follow `SKILL.md`.
+`demo` makes a 12-second test film and a test tone, writes a cue sheet, lays the tone under the film and self-checks it. Add `--lang zh` or `--lang ja` (or set `BGM_LANG`) for a Chinese or Japanese interface. Then ask your agent to score a real video: it will follow `SKILL.md`.
 
 ## What it produces
 
@@ -58,6 +84,7 @@ A cue sheet the agent writes (which part of the song goes under which part of th
   "song": "track.m4a",
   "film_type": "drama",
   "subtitles": "cut.srt",
+  "dialogue_above_music_min_db": 10,
   "segments": [
     {"film_start": 0, "film_end": 38.75, "song_start": 1.0},
     {"film_start": 45.0, "film_end": 115.6, "song_start": 162.0}
@@ -69,15 +96,13 @@ A cue sheet the agent writes (which part of the song goes under which part of th
 and, next to the preview, a self-check that separates what failed from what was merely not measured:
 
 ```text
-[Pass    ] hard_faults | 1 Dialogue stays above the music: 7 lines; the tightest line is 12.3 dB above the music (needs 10)
-[Pass    ] hard_faults | 8 Music is not ducked up and down: The lay process lowered the music 0 times
+[Pass    ] hard fault | 1 Dialogue stays above the music: 3 lines; the tightest line is 10.2 dB above the music (needs 10)
+[Pass    ] hard fault | 8 Music is not ducked up and down: Times the lay process lowered the music: 0
 ...
-[Not done  ] design_checks | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
+[Not done  ] design | 10 Cut points land on beats: The cue sheet has no "film_analysis" (beat-matching was not done)
 
 0 hard fault(s) failed.
-Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit,
-associations, or whether this song can legally be used. Do not publish until someone has listened from start to
-finish, approved it, and confirmed that the song may be used
+Release status: Awaiting a human listen: this is a preview. The self-check can measure hard faults, but not fit, associations, or whether this song can legally be used. Do not publish until someone has listened from start to finish, approved it, and confirmed that the song may be used
 ```
 
 Exit code 0 means no hard fault failed. It does not mean "publishable": the self-check file always says `"approval_required": true, "human_approved": false`.
@@ -97,6 +122,7 @@ Exit code 0 means no hard fault failed. It does not mean "publishable": the self
 - English is the main interface, and the English documentation is authoritative. The program is written entirely in English: file names, function names, field names, values, and output file names. Every prompt, warning, and error has an ID and English, Chinese, and Japanese wording in `tools/i18n_catalog.json`; it outputs each whole message in the interface language instead of leaving untranslated sentences in Chinese.
 - Real films have been scored on one Mac only. The offline test suites and the `demo` run also pass in CI on Linux, Windows and macOS; no real film has been scored there. Long videos (half an hour and more) are read into memory whole.
 - "Which songs does this audience recognise" has been exercised mostly for Chinese-speaking audiences. For English, Japanese, Korean and Spanish it has only been shown to return data.
+- The plugin manifests pass `claude plugin validate`, but neither the plugin route nor the Skills CLI route has been tried on a clean machine. The clone route is the one that has been used.
 - If many people use the recognition-first direction, their videos may converge on the same well-known tracks. The used-songs list only prevents repeats within your own projects.
 
 ## Two things you must handle yourself
@@ -113,10 +139,11 @@ By default the tools read only Wikipedia (official API) and, for timed lyrics, L
 | Path | What |
 |---|---|
 | `SKILL.md` | The rules the agent follows: priorities, two directions, three film types, seven steps per film |
-| `references/` | Method notes, about 30 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
+| `references/` | Method notes, 38 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
 | `tools/` | `bgm.py` and the tools behind it: analyse the cut, look up reactions to a song, analyse a track, lay music under the film, self-check. See [`tools/README.md`](tools/README.md) |
 | `templates/` | Empty templates: taste profile, project config, used-songs list, track brief |
 | `docs/demo/` | A real run on an open film: the scored result, the original for comparison, the cue sheet, and what the self-check said |
+| `AGENTS.md`, `.claude-plugin/` | Install and maintenance notes for agents; the manifests that let Claude Code install the repo as a plugin |
 | `zh/`, `ja/` | The same documents in Chinese and Japanese |
 | `UPDATING.md`, `CONTRIBUTING.md` | How to keep the notes current, and how to contribute |
 

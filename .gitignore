@@ -8,9 +8,20 @@ reactions/
 *.mp3
 *.wav
 *.mp4
-!docs/demo/*.mp4
+*.mov
+*.mkv
+*.webm
+*.flac
+*.ogg
+*.opus
+*.srt
+# The two demo clips are the only media in the repository.
+!docs/demo/caminandes2_original.mp4
+!docs/demo/caminandes2_scored.mp4
 *.歌词.json
 *.量.json
+*.铺片报告.json
+*.自查单.json
 *.analysis.json
 *.lyrics.json
 *.lay_report.json
@@ -18,6 +29,8 @@ reactions/
 *.music.wav
 *.limiter.npy
 _bgm_analysis_*/
+_配乐量测_*/
+demo-out/
 # Misc
 __pycache__/
 *.pyc

@@ -13,7 +13,7 @@
 3. （可选）认说话的模型，见下面"认说话的模型"。不装也能跑。
 4. 看一眼配置：`python tools/bgm.py config`。
 
-别的系统、别的版本没试过；在一台干净机器上从零装也没试过。作者机器上的版本写在 `requirements.txt` 末尾。
+离线测试和 `demo` 在自动测试的 Linux、Windows、macOS 上都跑通了；真片子只在一台 Mac 上配过；插件和 Skills CLI 两种装法还没在干净机器上真装过。作者机器上的版本写在 `requirements.txt` 末尾。
 
 ## 配置（每台机器不一样的东西）
 配置文件 `~/.config/bgm-director/config.json`，没有也能跑。读取顺序：环境变量 > 配置文件 > 默认值。
@@ -25,9 +25,10 @@
 | `model_dir`（中文旧名`"模型目录"`） | `BGM_PANNS_DIR` | `~/panns_data` | 认说话的模型文件 |
 | `allow_download`（中文旧名`"允许下载"`） | `BGM_ALLOW_DOWNLOAD` | `false` | 许不许真的把歌下载下来（见"版权"） |
 | `reaction_ttl_days`（中文旧名`"反应过期天"`） | `BGM_REACTION_TTL_DAYS` | `180` | 读过的歌多少天后重读 |
-| `sources`（中文旧名`"来源"`） | `BGM_SOURCES` | `["wikipedia"]` | 要开哪个平台就把名字写进去：`netease` `bilibili` `youtube` `melon` `niconico` `knowyourmeme`。没有"全开"写法。关着的来源回"没开"（英文界面 `source_off`） |
+| `sources`（中文旧名`"来源"`） | `BGM_SOURCES` | `["wikipedia"]` | 要开哪个平台就把名字写进去：`netease` `bilibili` `youtube` `melon` `niconico` `knowyourmeme`。没有"全开"写法。关着的来源回"没开"（JSON 里的值是 `source_off`） |
 | `contact`（中文旧名`"联系方式"`） | `BGM_CONTACT` | 空 | 发给维基和 LRCLIB 的 User-Agent 会带项目网址；填了就再带上用的人的邮箱或网址，建议填 |
 | `lang` | `BGM_LANG` | `en` | 界面语言：`en`／`zh`／`ja` |
+| （配置文件本身） | `BGM_DIRECTOR_CONFIG` | `~/.config/bgm-director/config.json` | 换一个位置放配置文件 |
 
 打开条款不许或没说清的来源，是用的人自己的决定和责任。"没读"不等于"没人认得"；理由书要照实写"这个来源没读"。
 
@@ -39,14 +40,14 @@
 | 命令 | 模块文件 | 干什么 | 出什么 |
 |---|---|---|---|
 | `python tools/bgm.py <命令>` | `bgm.py` | 统一入口，跑英文命令；例如 `python tools/bgm.py lay cue_sheet.json` | 按所选命令输出 |
-| `python tools/bgm.py demo [文件夹]` | `bgm.py` | 离线试跑：用 ffmpeg 生成 12 秒测试片和测试音，写英文字段编排单，量、铺、自查；只证明装好了 | 文件留在指定文件夹；不指定就新建临时文件夹 |
+| `python tools/bgm.py demo [文件夹]` | `demo.py` | 离线试跑：用 ffmpeg 生成 12 秒测试片和测试音，写英文字段编排单，量、铺、自查；只证明装好了 | 文件留在指定文件夹；不指定就新建临时文件夹 |
 | — | `i18n.py` | 界面语言层；字段名、取值和提示语照 `tools/i18n_catalog.json` 对照 | 英文、中文或日文界面 |
 | `python tools/check_i18n.py` | `check_i18n.py` | 查每个编号三种语言齐不齐、占位对不对、代码里有没有残留的中日文 | 缺项报告 |
 | `python tools/run_tests.py` | `run_tests.py` | 在任何系统上跑全部 `tools/test_*.py`；有一套没过就以非零退出 | 测试结果 |
 | `python tools/check_docs.py` | `check_docs.py` | 检查三种语言的文件每一节的表格行数是不是一样 | 检查结果 |
 | `python tools/bgm.py analyze-video <视频> [--字幕 srt]` | `analyze_video.py` | 镜头长短、硬切、渐变转场、画面在哪换气、是不是照拍子剪的；听原声：哪几秒有人说话、原声里有没有音乐；估片型；镜头拼图 | `video_analysis.json`、`contact_sheet_N.jpg` |
 | `python tools/bgm.py reactions "曲名" "歌手" [--观众 中文\|英文\|日文\|韩文\|… 或 zh\|en\|ja\|ko\|…] [--地区 美国] [--叫法 "这群观众怎么叫它"] [--重读] [--出 结果.json]` | `reactions.py` | 一首候选歌在某群观众那里的反应。默认只读维基；打开对应来源后，中文可读网易云热评和 B 站，别的可读 YouTube 热评，韩文加 Melon 留言，日文加ニコニコ大百科，英文加 Know Your Meme。维基含浏览量、各国认证和榜单。每个来源各记"读到／没有／没取成／没开"；读过的记进反应缓存，不重复读 | 打印；记进反应缓存 |
-| `python tools/bgm.py fetch "曲名" "作者" [--版本 钢琴] [--原版时长 秒] [--搜索词 "…"] [--只搜] [--确认有权使用]` | `fetch.py` | 按歌名从 YouTube 找音频并打分（认原版）。退出码：0 取到／用缓存／只搜，2 取不到（点错了），3 没取成（网或下载的问题，重试），4 没下载，或来源没开 | 音频缓存 `<曲名_作者>/audio.m4a`、`source.json` |
+| `python tools/bgm.py fetch "曲名" "作者" [--版本 钢琴] [--原版时长 秒] [--搜索词 "…"] [--只搜] [--确认有权使用]` | `fetch.py` | 按歌名从 YouTube 找音频并打分（认原版）。退出码：0 取到／用缓存／只搜，2 取不到（点错了），3 没取成（网或下载的问题，重试），4 没下载，或来源没开。JSON 里的值是 `source_off`／`no_match`／`fetch_failed`／`not_downloaded`；中文界面显示成 没开／取不到／没取成／没下载 | 音频缓存 `<曲名_作者>/audio.m4a`、`source.json` |
 | `python tools/bgm.py analyze-track <音频> [--不认人声] [--重算]` | `analyze_track.py` | 速度、有没有明确拍子、旋律进来的秒数、段落、每段响度和体量、变强的交界、乐句间隙、强弱差、人声频段占多少、质地（毛糙、亮度重心、敲击占比）、手机上少掉多少 dB。至少 8 秒；15 秒以内只出一段 | `<audio>.analysis.json` |
 | `python tools/bgm.py lyrics <音频> "曲名" "歌手" [--找 几个字] [--照建议挪]` | `lyrics.py` | 有人声的歌：每一句歌词在第几秒（歌词库 lrclib.net）。只用来看内容、找副歌、找没人唱的窗。会比歌词库的长度和手里音频的长度，差 2 秒以上就标不可信。"校准建议"只是建议，默认不挪时间 | `<audio>.lyrics.json` |
 | `python tools/bgm.py find-repeats <音频> <秒>` | `find_repeats.py` | 拿一句旋律当模板，找同一句每次出现的地方 | 打印，并记进 `.analysis.json` |
@@ -56,10 +57,11 @@
 | `python tools/bgm.py preview <编排单.json>` | `preview.py` | 一条命令：铺片，接着自查 | 同上 |
 | `python tools/bgm.py config` | `config.py` | 打印当前生效的配置：缓存目录、开着哪些来源、许不许下载、界面语言 | — |
 
-编排单的格式和每个字段的意思，写在 `lay.py` 开头。
+编排单的格式和每个字段的意思，写在 `zh/references/07_编排单格式.md`。每个命令还有表里没列的参数，`python tools/bgm.py <命令> -h` 能看到全部。
 
 ## 一条片怎么串
 ```bash
+cd <技能目录>
 python tools/bgm.py analyze-video 片.mp4 [--字幕 片.srt]
 python tools/bgm.py reactions "曲名" "歌手" --观众 <语言代码>  # 这条片给谁看；例如 --观众 en
 python tools/bgm.py fetch "曲名" "作者" --原版时长 153         # 手里已有的音频不用取
@@ -81,7 +83,7 @@ python tools/bgm.py demo [文件夹]
 只有装了可选的 PANNs 包、放好下面两份模型文件，没给字幕时铺片才会从原声里认"哪几秒有人说话"并保护；量歌用它估人声。要：
 - `pip install panns-inference`（会连带装 torch）；
 - 在模型目录（默认 `~/panns_data`）放两份文件：`class_labels_indices.csv`（约 14 KB）和 `Cnn14_DecisionLevelMax.pth`（约 312 MB）。这两份是 PANNs 项目（Kong 等，audioset_tagging_cnn）公开发布的，去它的发布页取；本技能不带、也不自动下载。
-没装或缺文件时：工具会写明缺哪个文件、该放哪；铺片不再自动保护台词——**有人说话的片必须自己给字幕或"台词窗"**，报告里会提醒。
+工具先查这两份模型文件在不在，自己绝不下载模型。没装或缺文件时：用到它的那一步报"没量"，并写明缺哪个文件、该放哪；铺片不再自动保护台词——**有人说话的片必须自己给字幕或"台词窗"**，报告里会提醒。
 
 ## 自测
 ```bash
@@ -122,9 +124,9 @@ python tools/check_docs.py
 
 ## 语言
 
-程序现在全是英文写的：文件名、函数名、字段名、取值、输出文件名。中文脚本名没有了，统一入口是 `python tools/bgm.py <命令>`，也可加 `--lang ja`。`common.py` 是共用模块，没有对应命令。
+程序现在全是英文写的：文件名、函数名、字段名、取值、输出文件名。中文脚本名没有了，统一入口是 `python tools/bgm.py <命令>`。`common.py` 是共用模块，没有对应命令。
 
-界面语言由环境变量 `BGM_LANG` 或配置里的 `lang` 定，取 `en`（默认）／`zh`／`ja`。`--观众` 是这条片给谁看，不是界面语言；不写时才默认等于界面语言。例如 `--观众 en` 表示给英语观众看。
+界面语言由环境变量 `BGM_LANG` 或配置里的 `lang` 定，取 `en`（默认）／`zh`／`ja`。命令行也可以加 `--lang zh`，放在命令前后都行。`--观众` 是这条片给谁看，不是界面语言；不写时才默认等于界面语言。例如 `--观众 en` 表示给英语观众看。
 
 编排单里的中文字段名和中文取值照认，可以和英文混写；命令行的中文参数别名（`--观众` 等）、配置文件里的中文旧键照认；以前写下的缓存和量测文件（中文文件名、中文字段）照旧能读。界面语言设成 `zh` 时，程序写出的 JSON 用中文字段名和中文取值，和以前的版本一字不差。
 
@@ -148,7 +150,8 @@ python tools/check_docs.py
 - 量片子："照拍子剪的"只拿一条预告片核对过；认说话在一条 7 句台词的片上认出 5 处。
 - 对拍：拿预告片配它自己的原声，报 79% 对上（瞎找一般 39%）。
 - 取反应：中文那条路读过两百多首；英、日、韩、西语各整跑过一两首。
-- **没试过**：干净机器从零安装；Windows、Linux；长片（视频和音频是整条读进内存的，几十分钟的片会很吃内存）；变速后的听感；别的语言的口播。
+- 离线测试和 `demo` 在自动测试的 Linux、Windows、macOS 上都跑通了；真片子只在一台 Mac 上配过；插件和 Skills CLI 两种装法还没在干净机器上真装过。
+- **没试过**：长片（视频和音频是整条读进内存的，几十分钟的片会很吃内存）；变速后的听感；别的语言的口播。
 
 ## 已知的短处
 - **听不到。** 所有判断来自对曲子的了解加量出来的数。

@@ -25,7 +25,7 @@ One report about one film is welcome. Do not attach copyrighted audio or video; 
 
 - `python tools/run_tests.py` must pass. The suites are offline; add a test with a faked response rather than a live call.
 - The program is written in English. Every message for people has an ID and English, Chinese, and Japanese versions in `tools/i18n_catalog.json`. Add or change all three versions together; `python tools/check_i18n.py` must pass: it checks that every ID has all three languages, that placeholders match, and that no Chinese or Japanese text remains in the code.
-- With `BGM_LANG=zh` the output must stay exactly as it was. Existing users depend on it.
+- With `BGM_LANG=zh`, the JSON the tools write must keep its Chinese field names and values exactly as they were: existing cue sheets, caches and scripts depend on them. Printed sentences may be corrected.
 - No new network source without its terms: add a row to "Platform terms" in `tools/README.md` (all three languages) with links to the pages you read and the date. Sources whose terms forbid automated reading, or are unclear, stay off by default.
 - No code that gets around a block, a rate limit or a login.
 

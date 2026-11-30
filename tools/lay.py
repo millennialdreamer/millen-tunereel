@@ -4,7 +4,8 @@ Three film types have their own level rules: drama with dialogue, continuous voi
 and films with no dialogue. Omit "film_type" to detect it from the original audio.
 
 Usage:
-  python lay.py <cue_sheet.json>      (normally use preview.py, which runs the self-check next)
+  python tools/bgm.py lay <cue_sheet.json>      (normally use `python tools/bgm.py preview`, which runs the self-check next)
+  Every field is documented in references/07_cue_sheet_format.md; this is a short reminder.
 
 Cue sheet (JSON):
 {
@@ -240,9 +241,10 @@ def lay_music(cue_sheet_path):
     if (
         len(original_audio) and float(np.abs(original_audio).max()) > 1.0
     ):  # A heavily compressed source may decode above full scale. Players already clip these peaks, so use the clipped signal without turning down the entire film.
-        warnings.append(
-            t("lay.source_clipped", peak_db=f"{20 * np.log10(float(np.abs(original_audio).max())):.1f}")
-        )
+        if sheet.get("original_audio") != "mute":  # Nothing to warn about when the original audio is not in the mix.
+            warnings.append(
+                t("lay.source_clipped", peak_db=f"{20 * np.log10(float(np.abs(original_audio).max())):.1f}")
+            )
         original_audio = np.clip(original_audio, -1.0, 1.0)
     n = len(original_audio)
     time_axis = np.arange(n) / SR

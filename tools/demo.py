@@ -18,6 +18,9 @@ TEXT = {
                 "zh": "命令行里找不到 {0}。先装 ffmpeg（它带 ffmpeg 和 ffprobe）再试。",
                 "ja": "{0} が PATH にありません。ffmpeg（ffmpeg と ffprobe を含む）をインストールしてからやり直してください。"},
     "making": {"en": "Making a test film and a test tone in {0}", "zh": "在 {0} 里做一条测试片和一段测试音", "ja": "{0} にテスト映像とテスト音を作成します"},
+    "usage": {"en": "usage: python bgm.py demo [folder]\n\nMakes a 12-second test film and a test tone, lays the tone under the film and self-checks it.\nNo network, no model, no real music. Files go to [folder], or to a new temporary folder.",
+              "zh": "用法：python bgm.py demo [文件夹]\n\n生成一条 12 秒测试片和一段测试音，把测试音铺进片子并自查。\n不联网、不要模型、不要真音乐。文件放进 [文件夹]，不写就新建一个临时文件夹。",
+              "ja": "使い方: python bgm.py demo [フォルダ]\n\n12 秒のテスト映像とテスト音を作り、映像に音を敷いてセルフチェックします。\nネットワーク、モデル、実際の音楽は不要です。ファイルは [フォルダ] に、指定がなければ新しい一時フォルダに置きます。"},
     "failed": {"en": "Step failed: {0}", "zh": "这一步没成：{0}", "ja": "この手順が失敗しました: {0}"},
     "done": {"en": "\nDone. Open these to look and listen:\n  preview     {0}\n  cue sheet   {1}\n  self-check  {2}\nThis was a test tone, not music. For a real film, ask your agent to score it.",
              "zh": "\n做完了。打开看、打开听：\n  试听片   {0}\n  编排单   {1}\n  自查单   {2}\n这只是一段测试音，不是音乐。真片子让你的 AI 助手去配。",
@@ -26,7 +29,7 @@ TEXT = {
 
 
 def say(key, *args, file=sys.stdout):
-    print(TEXT[key][i18n.lang()].format(*args), file=file)
+    print(TEXT[key][i18n.lang()].format(*args), file=file, flush=True)
 
 
 def run(command):
@@ -38,10 +41,14 @@ def run(command):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("-h", "--help"):
+        say("usage"); return 0
+    if len(argv) > 1 or (argv and argv[0].startswith("-")):      # "-h" must never become a folder name
+        say("usage", file=sys.stderr); return 2
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):
             say("missing", tool, file=sys.stderr); return 2
-    folder = os.path.abspath(argv[0]) if argv else tempfile.mkdtemp(prefix="bgm-director-demo-")
+    folder = os.path.abspath(argv[0]) if argv else tempfile.mkdtemp(prefix="millen-tunereel-demo-")
     os.makedirs(folder, exist_ok=True)
     film, song, cue, output = (os.path.join(folder, name) for name in ("film.mp4", "tone.wav", "cue_sheet.json", "preview.mp4"))
     say("making", folder)
@@ -55,8 +62,7 @@ def main(argv=None):
         result = subprocess.run([sys.executable, "-B", bgm] + step, env=env)
         if result.returncode != 0:
             say("failed", "bgm.py " + step[0], file=sys.stderr); return result.returncode
-    check = next((path for path in (output + suffix for suffix in (".self_check.json",)) if os.path.exists(path)), output + ".self_check.json")
-    say("done", output, cue, check)
+    say("done", output, cue, output + ".self_check.json")
     return 0
 
 

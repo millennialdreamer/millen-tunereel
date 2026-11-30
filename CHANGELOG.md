@@ -2,10 +2,27 @@
 
 ## Unreleased
 
+**Name and installation**
+- **Renamed to `millen-tunereel`** (was `bgm-director`). The command (`python tools/bgm.py`), the `BGM_*` environment variables and the config and cache folders (`~/.config/bgm-director/`, `~/.cache/bgm-director/`) keep their names, so existing setups keep working.
+- **Three ways to install**: as a Claude Code plugin (`.claude-plugin/plugin.json` and `marketplace.json`), through the Skills CLI (`npx skills add`), or by cloning. `AGENTS.md` tells an agent how to set the skill up. The plugin manifests pass `claude plugin validate`; the first two routes have not yet been tried on a clean machine.
+
+**Demo**
 - **Demo on a real film** (`docs/demo/`): seventy seconds of the open film *Caminandes 2: Gran Dillama* (CC BY 3.0) scored with "Sneaky Snitch" by Kevin MacLeod (CC BY 4.0), next to the film's own soundtrack, with the cue sheet, the self-check output in three languages and a list of what the demo does not show.
-- English and Japanese output no longer shows internal tokens where a label reads better: check categories (`hard fault`, `reminder`, `fit`, `design`), statuses, source and language names. Values you write in a cue sheet keep their token (in Japanese: label plus token).
-- English output no longer contains full-width punctuation (list separators, brackets); `check_i18n.py` now rejects it in code and in English messages.
-- A missing Python package is reported in one line with the command to run, instead of a traceback.
+- **Demo page** (`docs/index.html`): the two clips playable side by side, in three languages.
+
+**Tools**
+- A wrong path, a broken cue sheet or a missing required field now gives one line saying what is wrong, not a traceback (`BGM_DEBUG=1` shows the traceback). A missing Python package is reported the same way.
+- `demo -h` and `config -h` print help (`demo -h` used to create a folder called `-h`). Help and usage lines name the command (`bgm.py analyze-video`), not the module file.
+- `--lang` works before or after the command; an unknown language or an unknown name in `sources` is reported instead of ignored.
+- `analyze-track` checks for the two speech-model files before loading the library, so that library can no longer fetch them by itself, and its start-up lines no longer appear in the output.
+- `lay` no longer warns that the film's original audio clips when that audio is muted. `analyze-video` no longer leaves an empty folder behind when the film does not exist.
+- English and Japanese output shows labels instead of internal tokens for check categories (`hard fault`, `reminder`, `fit`, `design`), statuses, sources and languages. Values you write in a cue sheet keep their token (in Japanese: label plus token). English output has no full-width punctuation; `check_i18n.py` rejects it.
+- Chinese messages no longer name the removed scripts (`铺片.py`, `量歌.py`, `找重复.py`, `取反应.py`) or the old `.量.json` file name. The Chinese JSON field names and values are unchanged.
+- New offline suite `tools/test_bgm.py` for the entry point. CI also runs Python 3.11 and 3.13 on Linux, runs the demo in Chinese and Japanese, and fails if a check leaves files behind.
+
+**Documents**
+- A full read-through of all three languages against the code: six cue sheet fields that the code reads were missing from `references/07_cue_sheet_format.md` (`film_analysis`, `beat_match_early_s`, `beat_match_late_s`, `beat_match_jump_cuts`, `song_change_seam_s`, `voiceover_above_music_max_db`); two tables in `references/06` did not render; statements about what was tested, about defaults and about the printed status labels now agree across files; the README sample output is from a real run.
+- README: badges, an Install section, and a line in "Honest status" about the untested install routes.
 
 ## v0.12 (2026-11-30)
 
@@ -15,7 +32,7 @@ The tools are now written in English, every message exists in three languages, a
 - File names, functions, variables, internal field names and enum values are English: `lay.py`, `check.py`, `analyze_video.py`, `reactions.py` and so on. The Chinese-named scripts are gone; use `python tools/bgm.py <command>`.
 - Output files have English names: `<out>.lay_report.json`, `<out>.self_check.json`, `<out>.music.wav`, `<audio>.analysis.json`, `<audio>.lyrics.json`, `_bgm_analysis_<name>/video_analysis.json`, `contact_sheet_N.jpg`. Files written by earlier versions under their Chinese names are still found and read.
 - Still accepted, so nothing an existing user has breaks: Chinese field names and values in cue sheets (mixed with English if you like), the Chinese option aliases (`--观众`), Chinese keys in the config file, and old caches.
-- With `lang: zh`, what the tools print and the JSON they write is byte-for-byte what v0.11 produced. This was checked by running both versions on six films and comparing every line and every file.
+- With `lang: zh`, the JSON the tools write is byte-for-byte what v0.11 produced, and so was the printed text when this was checked (both versions run on six films, every line and every file compared). Since then a few Chinese sentences that still named the removed scripts have been corrected; see "Unreleased".
 
 **Messages**
 - Every sentence the tools show has an id and an English, a Chinese and a Japanese template in `tools/i18n_catalog.json` (about 500 messages). The earlier approach, translating finished Chinese sentences after the fact, covered about six in ten self-check sentences; that gap is closed.
@@ -76,7 +93,7 @@ Tidied for publication: layering, contradictions removed, gates added, tool bugs
 - **Layers.** The main file keeps only what is the same for everyone; one user's taste and one project's numbers moved to a private folder. Three empty templates.
 - **Gates.** Audio fetching searched only, without downloading, unless enabled; every self-check carries "release status: awaiting a human listen".
 - **Contradictions removed** between the main file and the references (ten of them: when to go online, what decides a pick, default full-length scoring, meme songs, which version to fetch, how film types are defined, where the level numbers come from).
-- **Tools.** Config file instead of hard-coded paths; per-source status and expiry for cached reactions; API errors no longer recorded as "no such song"; lyrics timing is no longer shifted automatically; cut-up reports on unprotected speech; non-zero exit code on hard faults; five offline test suites.
+- **Tools.** Config file instead of hard-coded paths; per-source status and expiry for cached reactions; API errors no longer recorded as "no such song"; lyrics timing is no longer shifted automatically; `lay` reports unprotected speech; non-zero exit code on hard faults; five offline test suites.
 
 ## Earlier
 

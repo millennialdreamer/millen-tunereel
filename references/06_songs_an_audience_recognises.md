@@ -34,10 +34,10 @@ When scoring a batch of films, there are only so many songs that people recognis
 ## Where to read (no login needed; what has been read is recorded and is not read again)
 
 | Audience | Where to read | What it tells you | Default |
-|---|---|---|
+|---|---|---|---|
 | Chinese | Chinese Wikipedia (read only when NetEase is off; mainland audiences rarely use it, so treat it as weak evidence); top comments for the song on NetEase Cloud Music (sorted by likes), total comment count; search Bilibili for “song title BGM” | What listeners say it brings to mind; what others use it with | Wikipedia on; NetEase and Bilibili off |
 | English | English Wikipedia (the opening and the “In popular culture / Legacy” sections); Know Your Meme; YouTube top comments | How it is used; whether it is a meme | Wikipedia on; other sources off |
-| Japanese | Japanese Wikipedia (including “タイアップ”); Nico Nico Pedia; YouTube top comments | Which work the song belongs to; how it is used online in Japan | Wikipedia on; other sources off |
+| Japanese | Japanese Wikipedia (including “タイアップ”); Niconico Pedia; YouTube top comments | Which work the song belongs to; how it is used online in Japan | Wikipedia on; other sources off |
 | Korean | Korean Wikipedia article text; comments under the song on Melon (sorted by likes); YouTube top comments | The Korean equivalent of NetEase Cloud Music top comments. Few people use Korean Wikipedia; read only its article text, not its page views | Wikipedia on; Melon and YouTube off |
 | Other languages | Wikipedia in that language; YouTube top comments | There is currently no comments section on their own platform, so evidence will be thin | Wikipedia on; other sources off |
 
@@ -46,12 +46,12 @@ With the default config, recognition evidence mainly comes from Wikipedia page v
 For every non-Chinese audience, there are also three numbers: page views for that article on Wikipedia in that language over the last 12 months; sales certifications and peak chart positions by country on the English article (use `--region` to show one region); YouTube views (worldwide, not by country).
 
 Things to watch for while reading:
-- **First check whether the result is the same song.** The tool marks “Does it match?”; this is often wrong (translated titles and original titles differ). Use the “Fetched as” line and judge for yourself. Do not treat old records marked “May not be the same song” as evidence; try another name and reread (`--aka "what this audience calls it" --refresh`).
-- **Not being able to read anything does not mean people do not recognise it.** When a platform lacks rights to an artist’s recordings, it may have only covers of their songs, with only a few comments; a classical piece or a film theme may be scattered across hundreds of recording entries, and the one fetched often has no reviews; meme-song audiences may know only a nickname (“Frolic” is called “消消气主题曲” online in Chinese). For these cases, add `--aka` and focus mainly on the “what others use it with” half. If nothing can be read from either source, write “no evidence” as it is; do not force a recognition judgment. (Of 114 foreign songs tried for Chinese audiences, nothing could be read on NetEase Cloud Music for 38.)
+- **First check whether the result is the same song.** The tool gives a match verdict (`identity_match`); this is often wrong (translated titles and original titles differ). Use the entry it selected (`retrieved_item`, printed on each source's first line) and judge for yourself. Do not treat old records whose verdict says “check whether it is the same song” as evidence; try another name and reread (`--aka "what this audience calls it" --refresh`).
+- **Not being able to read anything does not mean people do not recognise it.** When a platform lacks rights to an artist’s recordings, it may have only covers of their songs, with only a few comments; a classical piece or a film theme may be scattered across hundreds of recording entries, and the one fetched often has no reviews; meme-song audiences may know only a nickname (“Frolic” is called “消消气主题曲” (“the calm-down theme song”) online in Chinese). For these cases, add `--aka` and focus mainly on the “what others use it with” half. If nothing can be read from either source, write “no evidence” as it is; do not force a recognition judgment. (Of 114 foreign songs tried for Chinese audiences, nothing could be read on NetEase Cloud Music for 38.)
 - **One audience's reactions cannot stand in for another's.** What you find online in English does not count as Chinese listeners' reactions, and vice versa. YouTube top comments are written by people from many countries. The tool separates them by language; it shows the comments written in this audience's language. If none of the most-liked comments are in that language, it means the video has not drawn that audience.
 - **Top comments under official music videos often discuss the video or boost view counts**, and do not say what the song brings to mind. Top comments for older songs and meme songs are more useful. Give more weight to the Wikipedia and encyclopedia side.
 - Most top comments are personal stories (breakups, jokes); discount them when judging the public reaction.
-- If a source reports an error, rate limit, or page redesign, the tool marks “Could not fetch”—that means it could not read the source, not that “nobody recognises it.”
+- If a source reports an error, rate limit, or page redesign, the tool marks it `fetch_failed` (English output: “fetch failed”)—that means it could not read the source, not that “nobody recognises it.”
 
 ## How much counts as recognised
 The threshold has not been validated. These are only rough measures. State the basis in the rationale:
@@ -60,9 +60,9 @@ The threshold has not been validated. These are only rough measures. State the b
 
   | Language | Widely recognised | Niche | Notes |
   |---|---|---|---|
-| English | 150,000–640,000 | 3,000–8,000 | The groups are distinct |
-| Japanese | 44,000–124,000 | No clean group could be measured | Foreign songs also famous in Japan: around 15,000 |
-| Spanish | 19,000–52,000 | Around 2,000 | Broadly distinct |
+  | English | 150,000–640,000 | 3,000–8,000 | The groups are distinct |
+  | Japanese | 44,000–124,000 | No clean group could be measured | Foreign songs also famous in Japan: around 15,000 |
+  | Spanish | 19,000–52,000 | Around 2,000 | Broadly distinct |
   | Korean | — | — | Korean Wikipedia is not used; this number cannot be used |
 
 - Page views underestimate instrumental themes and meme songs that people recognise by ear but cannot name (Yakety Sax and the Mission: Impossible theme have only 50,000–60,000 in English). For these, use ①. Page views in different languages cannot be compared.
@@ -76,9 +76,9 @@ The threshold has not been validated. These are only rough measures. State the b
 ## Balance
 - If recognition-first is rejected, go back to the fit-first song in the track brief, **not to another, more popular song**. If fit-first is rejected as “not memorable,” switch to the recognition-first song in the track brief, **not to an even more obscure fit-first song**.
 - **Do not take either too far**: recognition-first does not mean using a hit song in every film; fit-first does not mean recognised songs are now forbidden.
-- Platforms are more likely to detect copyright in recognised songs. Before using one, pass the main file's “Two hard limits.”
+- Platforms are more likely to detect copyright in recognised songs. Before using one, pass the main file's “Two bottom lines.”
 
 ## What can happen over time (users need to know)
-- **Everything starts to sound alike**: Everyone picks songs they recognise, so the same types of films get the same few songs, and “recognised” becomes “this song again.” Check “cliché (worn-out pairing) (套路)” on each card in `references/02_sound_worlds.md`; record songs used on your account in the used-songs list.
+- **Everything starts to sound alike**: Everyone picks songs they recognise, so the same types of films get the same few songs, and “recognised” becomes “this song again.” Check “worn-out pairings” (套路) on each card in `references/02_sound_worlds.md`; record songs used on your account in the used-songs list.
 - **A song's meaning can change**: An artist gets into trouble, or an event gives a song a new meaning. Read records and lists do not learn this on their own. Before publishing, think again about the chosen song: has anything recently become associated with it? Think especially carefully if the film is celebratory or commercial. If unsure, change it.
 - **Read records expire**: By default, reread every six months; use `--refresh` any time something seems wrong.
