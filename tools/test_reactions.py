@@ -1,5 +1,10 @@
 """取反应的离线回归测试。所有 HTTP、yt-dlp 和休眠都由测试替身接管。"""
 import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
+import unittest as _ut
+if not hasattr(_ut.TestCase, "enterContext"):        # Python 3.10 没有这个方法，补一个等价的
+    def _进(self, 管理器):
+        值 = 管理器.__enter__(); self.addCleanup(管理器.__exit__, None, None, None); return 值
+    _ut.TestCase.enterContext = _进
 import io
 import json
 import os

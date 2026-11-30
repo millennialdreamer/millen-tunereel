@@ -1,5 +1,10 @@
 """离线回归：搜索、下载和 ffprobe 都用假子进程，文件操作走真实临时目录。"""
 import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
+import unittest as _ut
+if not hasattr(_ut.TestCase, "enterContext"):        # Python 3.10 没有这个方法，补一个等价的
+    def _进(self, 管理器):
+        值 = 管理器.__enter__(); self.addCleanup(管理器.__exit__, None, None, None); return 值
+    _ut.TestCase.enterContext = _进
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 import contextlib
