@@ -8,13 +8,22 @@ Three languages, English first; platform terms checked; safer defaults.
 - Documentation in English (authoritative, in place), Chinese (`zh/`) and Japanese (`ja/`). `tools/check_i18n.py` and the maintainer's packaging step check that the three stay in step.
 - One English entry point: `python tools/bgm.py <command>`. English flag names everywhere; the old Chinese flags and script names still work.
 - Cue sheets, reports and self-checks: English field names and enum values are accepted on input (mixed with Chinese if you like) and written on output. Interface language: `BGM_LANG` or `lang` in the config (`en` default, `zh`, `ja`). With `zh`, output is byte-for-byte what it was before.
-- The measuring code still works in Chinese internally. `tools/i18n.py` translates at the edges from `tools/i18n_catalog.json` (398 field names, 76 values, 380 message templates). A sentence the catalog does not cover is printed in Chinese rather than guessed at.
+- The measuring code still works in Chinese internally. `tools/i18n.py` translates at the edges from `tools/i18n_catalog.json` (about 400 field names, 76 values and 400 message templates). A sentence the catalog does not cover is printed in Chinese rather than guessed at.
 - `--audience` now defaults to the audience of the interface language instead of always Chinese.
 - New `references/07_cue_sheet_format.md` (and `zh/`, `ja/`): every cue sheet field with examples; it used to live only in a Chinese docstring.
 - `lay` warns about field names it does not know (usually a typo) instead of silently ignoring them.
 - The English and Japanese documents were checked section by section against the Chinese originals by a second pass; the corrections it proposed were applied.
 
+**For a first-time reader**
+- `python tools/bgm.py demo`: an offline run with a generated test film and tone that proves the install works. `python tools/run_tests.py` runs every offline suite on any OS; `python tools/check_docs.py` checks that the three languages have the same sections and tables.
+- English help for every command and option; `lay`, `check` and `preview` print usage when called without a cue sheet.
+- The self-check file always carries `"approval_required": true, "human_approved": false`. Exit code 0 means no hard fault failed, not "publishable".
+- Field values are mapped between languages only under fields that hold an enum; notes you type are never rewritten. Writing one field twice (English and Chinese name) is an error instead of a silent overwrite.
+- Output is forced to UTF-8, so legacy Windows code pages no longer crash on CJK text.
+- README rewritten; cover image and a seven-step diagram in three languages; CONTRIBUTING, SECURITY, issue and pull-request templates; a CI workflow that runs the offline suites on Linux, Windows and macOS.
+
 **Platform terms** (read 2026-11-30; see "Platform terms" in `tools/README.md`)
+- `yt-dlp` is no longer installed by default; it is needed only if you turn the `youtube` source on. There is no "all sources" shortcut: each source is named individually.
 - New `sources` setting. Only Wikipedia is on by default (LRCLIB lyrics are also permitted and stay on). NetEase, Bilibili, YouTube, Melon, Niconico Pedia and Know Your Meme are off until the user turns them on: their terms or robots.txt forbid automated reading, or could not be read.
 - `fetch` goes through YouTube, so it is off by default too. The default route is now an audio file you supply. The previous wording ("confirm you hold rights to the song, then download") was not enough: YouTube's terms require YouTube's own permission to download.
 - A source that is off returns `source_off` and is never cached as "nobody knows this song".

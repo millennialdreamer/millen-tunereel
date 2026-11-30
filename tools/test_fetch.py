@@ -1,5 +1,5 @@
 """离线回归：搜索、下载和 ffprobe 都用假子进程，文件操作走真实临时目录。"""
-import os as _os; _os.environ.setdefault("BGM_LANG", "zh"); _os.environ.setdefault("BGM_SOURCES", "all")   # 这些测试核对的是程序内部的中文结果，来源全开
+import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 import contextlib

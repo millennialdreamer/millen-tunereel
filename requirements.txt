@@ -1,4 +1,4 @@
-# 基础：量片子、量歌、铺片、自查都要
+# Core: analysing films and tracks, laying music, self-check
 numpy>=1.26
 scipy>=1.11
 librosa>=0.10
@@ -6,13 +6,15 @@ scikit-learn>=1.3
 Pillow>=10
 soundfile>=0.12
 
-# 取音频、取反应（YouTube 那一半）要：命令行里要能直接跑 yt-dlp
-yt-dlp
+# Optional: only if you turn the `youtube` source on (`fetch`, and YouTube comments in `reactions`).
+# yt-dlp must then be runnable from the command line.
+# yt-dlp
 
-# 可选：从原声里认"哪几秒有人说话"、认歌里的人声。不装也能跑——那就自己给字幕或"台词窗"。
-# 装了还要准备两份模型文件，见 tools/README.md"认说话的模型"。会连带装 torch（几百 MB）。
+# Optional: detect which seconds of the original audio contain speech, and vocals in a track.
+# Without it the tools still run; supply subtitles or "dialogue_windows" yourself.
+# It also needs two model files (see "Speech detection model" in tools/README.md) and pulls in torch (several hundred MB).
 # panns-inference>=0.1.1
 
-# 另外要装（不是 Python 包）：ffmpeg 和 ffprobe，命令行里要能直接跑。
-# 作者机器上跑通过的版本：Python 3.12、numpy 2.5、scipy 1.18、librosa 1.0、scikit-learn 1.9、Pillow 13、
-# panns-inference 0.1.1、torch 2.15、ffmpeg 9.0、yt-dlp 2026.10。别的版本没试过。
+# Also needed, not Python packages: ffmpeg and ffprobe on PATH.
+# Versions the author ran: Python 3.12, numpy 2.5, scipy 1.18, librosa 1.0, scikit-learn 1.9, Pillow 13,
+# panns-inference 0.1.1, torch 2.15, ffmpeg 9.0, yt-dlp 2026.10. Others are untested.

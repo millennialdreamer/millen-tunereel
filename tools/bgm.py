@@ -24,11 +24,16 @@ COMMANDS = {
     "lay": ("铺片", {"en": "lay the music under the film from a cue sheet", "zh": "照编排单把音乐铺到片子上", "ja": "キューシートどおりに音楽を敷き込む"}),
     "check": ("自查", {"en": "self-check the result for mechanical faults", "zh": "自查硬伤", "ja": "機械的な欠陥をセルフチェック"}),
     "preview": ("出试听", {"en": "lay + check in one go", "zh": "铺片＋自查一步做完", "ja": "敷き込みとセルフチェックを一度に実行"}),
+    "demo": ("demo", {"en": "offline test run with a generated film and tone: proves the install works", "zh": "离线试跑：自己生成一条测试片和一段测试音，验证装好了", "ja": "オフライン動作確認：テスト映像とテスト音を生成して実行"}),
     "config": ("配置", {"en": "show the configuration in effect", "zh": "看当前配置", "ja": "現在の設定を表示"}),
 }
 _USAGE = {"en": "usage: python bgm.py [--lang en|zh|ja] <command> [arguments]\n\ncommands:", "zh": "用法：python bgm.py [--lang en|zh|ja] <命令> [参数]\n\n命令：",
           "ja": "使い方: python bgm.py [--lang en|zh|ja] <コマンド> [引数]\n\nコマンド:"}
 _MORE = {"en": "\n`python bgm.py <command> -h` shows a command's arguments.", "zh": "\n`python bgm.py <命令> -h` 看这个命令的参数。", "ja": "\n`python bgm.py <コマンド> -h` で各コマンドの引数を表示します。"}
+_SHEET = ("lay", "check", "preview")
+_SHEET_USAGE = {"en": "usage: python bgm.py {0} <cue_sheet.json>\n\n{1}\nThe cue sheet format is in references/07_cue_sheet_format.md.",
+                "zh": "用法：python bgm.py {0} <编排单.json>\n\n{1}\n编排单怎么写见 zh/references/07_编排单格式.md。",
+                "ja": "使い方: python bgm.py {0} <cue_sheet.json>\n\n{1}\nキューシートの書き方は ja/references/07_cue_sheet_format.md を参照。"}
 _UNKNOWN = {"en": "unknown command: {0}", "zh": "没有这个命令：{0}", "ja": "不明なコマンド: {0}"}
 
 
@@ -36,6 +41,36 @@ def usage():
     L = i18n.lang()
     lines = [_USAGE[L]] + [f"  {name:<14} {text[L]}" for name, (_, text) in COMMANDS.items()] + [_MORE[L]]
     return "\n".join(lines)
+
+
+def _english_help(prog):
+    """The tools build their argparse parsers with Chinese dest names. Show the command as it was
+    typed, and name option values after the English flag instead of the Chinese dest."""
+    import argparse
+    init = argparse.ArgumentParser.__init__
+    add = argparse._ActionsContainer.add_argument
+
+    def new_init(self, *a, **k):
+        k.setdefault("prog", prog); init(self, *a, **k)
+
+    def new_add(self, *names, **k):
+        flags = [n for n in names if n.startswith("--") and n.isascii()]
+        if flags and "metavar" not in k and k.get("action") in (None, "store", "append"):
+            k["metavar"] = flags[0].lstrip("-").upper().replace("-", "_")
+        return add(self, *names, **k)
+    argparse.ArgumentParser.__init__ = new_init
+    argparse._ActionsContainer.add_argument = new_add
+    if i18n.lang() != "zh":                       # the Chinese aliases still work; they are just not listed
+        inv = argparse.HelpFormatter._format_action_invocation
+
+        def new_inv(self, action):
+            keep = [s for s in action.option_strings if s.isascii()]
+            if keep and len(keep) != len(action.option_strings):
+                old = action.option_strings; action.option_strings = keep
+                try: return inv(self, action)
+                finally: action.option_strings = old
+            return inv(self, action)
+        argparse.HelpFormatter._format_action_invocation = new_inv
 
 
 def main(argv=None):
@@ -46,8 +81,13 @@ def main(argv=None):
         print(usage()); return 0
     if argv[0] not in COMMANDS:
         print(_UNKNOWN[i18n.lang()].format(argv[0]), file=sys.stderr); print(usage(), file=sys.stderr); return 2
+    if argv[0] in _SHEET and (len(argv) < 2 or argv[1] in ("-h", "--help")):
+        L = i18n.lang(); wanted = len(argv) >= 2
+        print(_SHEET_USAGE[L].format(argv[0], COMMANDS[argv[0]][1][L]), file=sys.stdout if wanted else sys.stderr)
+        return 0 if wanted else 2
     module = COMMANDS[argv[0]][0]
     sys.argv = ["bgm.py " + argv[0]] + argv[1:]
+    _english_help("bgm.py " + argv[0])
     try:
         runpy.run_module(module, run_name="__main__", alter_sys=True)
     except SystemExit as e:

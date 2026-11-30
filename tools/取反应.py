@@ -198,7 +198,7 @@ def YouTube(曲名, 作者="", 叫法="", 观众="英文", 热评条数=15):
     def 调用(参数, 超时):
         time.sleep(0.7)
         return subprocess.run(["yt-dlp", "--ignore-config", "--retries", "0", "--extractor-retries", "0",
-                               "--sleep-requests", "0.7", *参数], capture_output=True, text=True, timeout=超时)
+                               "--sleep-requests", "0.7", *参数], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=超时)
 
     try:
         r = 调用([f"ytsearch8:{出['搜的']}", "--flat-playlist", "--dump-single-json", "--abort-on-error"], 240)
@@ -258,7 +258,8 @@ def YouTube(曲名, 作者="", 叫法="", 观众="英文", 热评条数=15):
 
 def 自报():
     """给允许程序读取的平台（维基、歌词库）看的身份：程序名、版本、用的人留的联系方式。"""
-    return f"bgm-director/0.11 ({配置('联系方式') or 'no contact set; see tools/README'}) python-urllib"
+    联系 = 配置("联系方式")
+    return f"bgm-director/0.11 (https://github.com/millennialdreamer/bgm-director{'; ' + 联系 if 联系 else ''}) python-urllib"
 
 
 def _维基读(语言, 参, 址=None):
@@ -618,9 +619,9 @@ def _读各来源(路, 曲名, 作者, 叫法, 重读, 观众, 地区):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("曲名", metavar="title"); ap.add_argument("歌手", nargs="?", default="", metavar="artist"); ap.add_argument("--aka", "--叫法", dest="叫法", default=""); ap.add_argument("--out", "--出", dest="出", default="")
+    ap.add_argument("曲名", metavar="title"); ap.add_argument("歌手", nargs="?", default="", metavar="artist"); ap.add_argument("--aka", "--叫法", dest="叫法", default="", help=T("这群观众怎么叫这首歌（外号、译名）；搜的时候用它")); ap.add_argument("--out", "--出", dest="出", default="", help=T("把结果另存成一份 JSON"))
     ap.add_argument("--refresh", "--重读", dest="重读", action="store_true", help=T("读过也再上网读一次（上次取错了条目、换了叫法时用）"))
-    ap.add_argument("--audience", "--观众", dest="观众", default=i18n.default_audience(), type=_观众名, help=T("这条片给谁看：中文（默认，读网易云和 B 站）／英文、日文、韩文…或维基语言代码（读 YouTube 热评和那种语言的维基）"))
+    ap.add_argument("--audience", "--观众", dest="观众", default=i18n.default_audience(), type=_观众名, help=T("这条片给谁看：中文／英文、日文、韩文…或语言代码（zh、en、ja、ko…）。不写时等于界面语言。读哪些平台看配置里开了哪些来源"))
     ap.add_argument("--region", "--地区", dest="地区", default="", help=T("从已有认证、榜单中单列这个地区的记录，可填中文或英文国名"))
     a = ap.parse_args()
     r = 取反应(a.曲名, a.歌手, a.叫法, a.重读, a.观众, 地区=a.地区)

@@ -1,5 +1,5 @@
 """离线回归：直接运行本文件。"""
-import os as _os; _os.environ.setdefault("BGM_LANG", "zh"); _os.environ.setdefault("BGM_SOURCES", "all")   # 这些测试核对的是程序内部的中文结果，来源全开
+import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
 import builtins
 import hashlib
 import importlib

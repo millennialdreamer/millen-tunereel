@@ -36,6 +36,13 @@ class 语言层(unittest.TestCase):
             self.assertFalse([k for k in 外 if i18n._CJK.search(k)], "字段名里还有中文")
             self.assertEqual(i18n.to_internal(外), 里)
 
+    def test_用户自己写的东西不被改(self):
+        里 = i18n.to_internal({"custom_note": "A", "meta": {"remark": "drama", "lang_name": "Japanese"}, "film_type": "drama"})
+        self.assertEqual(里["custom_note"], "A"); self.assertEqual(里["meta"], {"remark": "drama", "lang_name": "Japanese"}); self.assertEqual(里["片型"], "戏")
+        外 = i18n.to_output({"备注_自己写的": "戏", "片型": "戏"})
+        self.assertEqual(外["备注_自己写的"], "戏"); self.assertEqual(外["film_type"], "drama")
+        with self.assertRaises(SystemExit): i18n.to_internal({"title": "a", "曲名": "b"})          # 同一个字段中英文各写一遍
+
     def test_中文界面一字不动(self):
         i18n.set_lang("zh")
         里 = {"片型": "戏", "提醒": ["编排单的\"段\"是空的：至少要写一段"]}
@@ -83,7 +90,8 @@ class 来源开关(unittest.TestCase):
     def test_默认只开维基(self):
         import 配置
         self.assertEqual(配置.配置("来源"), ["wikipedia"]); self.assertFalse(配置.配置("允许下载"))
-        os.environ["BGM_SOURCES"] = "all"; self.assertIn("youtube", 配置.配置("来源"))
+        os.environ["BGM_SOURCES"] = "wikipedia,youtube"; self.assertIn("youtube", 配置.配置("来源"))
+        os.environ["BGM_SOURCES"] = "all"; self.assertEqual(配置.配置("来源"), ["all"])      # 没有"一键全开"：每个来源要自己点名
         os.environ["BGM_SOURCES"] = "wikipedia, netease"; self.assertEqual(配置.配置("来源"), ["wikipedia", "netease"])
 
     def test_关着的来源不上网_也不记成没有(self):
@@ -102,7 +110,7 @@ class 来源开关(unittest.TestCase):
 
     def test_网易云开着时中文观众照旧不读维基(self):
         import 取反应
-        os.environ["BGM_SOURCES"] = "all"
+        os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili"
         旧 = (取反应.网易云, 取反应.B站, 取反应.维基)
         取反应.网易云 = lambda *a, **k: {"取的是": "x", "热评": []}; 取反应.B站 = lambda 词, *a: {"搜的": 词, "结果": []}
         取反应.维基 = lambda *a, **k: (_ for _ in ()).throw(AssertionError("网易云开着，不该多读维基"))

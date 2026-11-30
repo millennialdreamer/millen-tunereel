@@ -12,7 +12,7 @@
   "reaction_ttl_days"／"反应过期天"  BGM_REACTION_TTL_DAYS 180                                读过的歌超过多少天要重读
   "sources"／"来源"                  BGM_SOURCES           ["wikipedia"]                      许程序去读哪些平台。默认只开条款许可程序读取的维基百科；
                                                                                              其余（netease bilibili youtube melon niconico knowyourmeme）
-                                                                                             的条款不许或没说清，要用的人自己加上、自己负责。"all"＝全开
+                                                                                             的条款不许或没说清，要用的人自己一个个写上、自己负责（没有"一键全开"）
   "contact"／"联系方式"              BGM_CONTACT           空                                 你的联系方式（邮箱或网址），写进发给维基和歌词库的自报身份里——它们的规矩要求这样
   "lang"／"语言"                     BGM_LANG              en                                 界面语言：en／zh／ja（i18n.py 读它）
 
@@ -54,7 +54,7 @@ def 配置(键):
     if 键 == "反应过期天": return float(值)
     if 键 == "来源":
         项 = [str(x).strip().lower() for x in (值 if isinstance(值, (list, tuple)) else str(值).replace("，", ",").split(",")) if str(x).strip()]
-        return list(全部来源) if "all" in 项 or "全部" in 项 else 项
+        return 项
     if 键 == "联系方式": return str(值).strip()
     return os.path.expanduser(str(值))
 

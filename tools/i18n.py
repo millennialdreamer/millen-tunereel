@@ -26,6 +26,12 @@ _CJK = re.compile(r"[぀-ヿ㐀-鿿]")
 _lang = None
 _cat = None
 
+for _s in (sys.stdout, sys.stderr):        # legacy Windows code pages cannot print CJK or the warning sign
+    try:
+        if (getattr(_s, "encoding", "") or "").lower().replace("-", "") != "utf8": _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 
 def lang():
     """The interface language: en, zh or ja."""
@@ -86,6 +92,7 @@ def catalog():
     c = {"keys": keys, "keys_back": {v: k for k, v in keys.items()},
          "values": values, "values_back": {v: k for k, v in values.items()},
          "verbatim": set(raw.get("verbatim_keys", [])),
+         "enum": set(raw.get("enum_keys", [])),
          "const": {}, "tpl": [], "by_file": {}}
     for m in raw.get("messages", []):
         zh = m["zh"]
@@ -130,43 +137,104 @@ def _try(s, L, c, cands, strict):
     return None
 
 
-def _known(s, L, c):
+def _known(s, L, c, loose=True):
     """A value token or a constant phrase, exactly (ignoring padding)."""
     core = s.strip()
     if not core: return s
-    if core in c["values"]: return s.replace(core, c["values"][core], 1)
+    if loose and core in c["values"]: return s.replace(core, c["values"][core], 1)
     m = c["const"].get(s) or c["const"].get(core)
-    if m and m.get(L): return s.replace(core, m[L].strip(), 1)
-    if core in c["keys"]: return s.replace(core, c["keys"][core], 1)
+    if m and m.get(L) and (loose or len(core) > 4): return s.replace(core, m[L].strip(), 1)
+    if loose and core in c["keys"]: return s.replace(core, c["keys"][core], 1)
     return None
 
 
-def _piece(s, L, c, split=True):
-    """One captured hole or one sentence: a known value or constant, a whole known sentence,
-    or several known sentences in a row. Anything else is returned unchanged."""
+def _piece(s, L, c, split=True, loose=True):
+    """One captured hole or one string: a known value or constant, a whole known sentence,
+    or known sentences run together. Anything else is returned unchanged."""
     if not s or not _CJK.search(s): return s
-    r = _known(s, L, c)
+    r = _known(s, L, c, loose)
     if r is not None: return r
     r = _try(s, L, c, c["tpl"], True)
     if r is not None: return r
-    if not split: return s
-    parts = [p for p in re.split(r"(?<=[。；])", s) if p]
-    if len(parts) < 2:
-        if s[-1:] in "。；" and len(s) > 1:
-            r = _piece(s[:-1], L, c, False)
-            if r != s[:-1]: return r + ({"。": ". ", "；": "; "}[s[-1]] if L == "en" else s[-1])
-        return s
-    out = []
-    for p in parts:
-        end = p[-1] if p[-1] in "。；" else ""
-        body = p[:-1] if end else p
-        r = _piece(body, L, c, False)
-        if r == body and end: r2 = _piece(p, L, c, False); out.append(r2); continue
-        out.append(r + (({"。": ". ", "；": "; "}[end] if L == "en" else end) if end else ""))
-    return "".join(out).rstrip(" ") if L == "en" else "".join(out)
+    return _segment(s, L, c) if split else s
 
 
-def translate(s, file=None, line=None):
+_STOPS = "；。，（）—"
+
+
+def _parts(tpl):
+    """'第 {0} 段：{1}' -> [('lit', '第 '), ('hole', 0), ('lit', ' 段：'), ('hole', 1)]"""
+    out = []; i = 0
+    for m in re.finditer(r"\{\{|\}\}|\{(\d+)\}", tpl):
+        if m.start() > i: out.append(("lit", tpl[i:m.start()]))
+        if m.group(1) is None: out.append(("lit", m.group(0)[0]))
+        else: out.append(("hole", int(m.group(1))))
+        i = m.end()
+    if i < len(tpl): out.append(("lit", tpl[i:]))
+    merged = []
+    for kind, v in out:
+        if kind == "lit" and merged and merged[-1][0] == "lit": merged[-1] = ("lit", merged[-1][1] + v)
+        else: merged.append((kind, v))
+    return merged
+
+
+def _seg_index(c):
+    """Templates that can start a piece inside a longer string, by their first character."""
+    if "seg" in c: return c["seg"]
+    idx = {}
+    for m in list(c["const"].values()) + [e[2] for e in c["tpl"]]:
+        parts = _parts(m["zh"])
+        if not parts or parts[0][0] != "lit": continue
+        lit = "".join(v for k, v in parts if k == "lit")
+        if _han(lit) < (4 if len(parts) == 1 else 3): continue
+        idx.setdefault(parts[0][1][0], []).append((parts, m))
+    for v in idx.values(): v.sort(key=lambda e: -len(e[1]["zh"]))
+    c["seg"] = idx
+    return idx
+
+
+def _ends(parts, s, i):
+    """Where a template starting at s[i] can end: [(end, {hole: text}), ...]."""
+    pos = i; groups = {}; hole = None
+    for kind, v in parts:
+        if kind == "hole": hole = v; continue
+        if hole is None:
+            if not s.startswith(v, pos): return []
+            pos += len(v)
+        else:
+            j = s.find(v, pos + 1)
+            if j < 0 or j - pos > 90 or any(ch in s[pos:j] for ch in "；。"): return []
+            groups[hole] = s[pos:j]; pos = j + len(v); hole = None
+    if hole is None: return [(pos, groups)]
+    out = []                                            # the template ends with a hole: it may stop at any pause
+    for j in range(pos + 1, len(s) + 1):
+        if j == len(s) or s[j] in _STOPS:
+            g = dict(groups); g[hole] = s[pos:j]; out.append((j, g))
+            if len(out) >= 4 or (j < len(s) and s[j] in "；。"): break
+    return out
+
+
+def _segment(s, L, c):
+    """A string put together from several known sentences: translate each known piece and keep
+    whatever is left as it is. Chooses the split that leaves the fewest Chinese characters over."""
+    idx = _seg_index(c); n = len(s)
+    best = [None] * (n + 1); best[n] = (0, "")
+    for i in range(n - 1, -1, -1):
+        cost, text = best[i + 1]
+        choice = (cost + (1 if _HAN.match(s[i]) else 0), s[i] + text)
+        for parts, m in idx.get(s[i], ()):
+            if not m.get(L): continue
+            for end, groups in _ends(parts, s, i):
+                tail = best[end]
+                done = {k: _piece(v, L, c, False) for k, v in groups.items()}
+                left = tail[0] + sum(_han(v) for k, v in groups.items() if done[k] == v)      # holes that stayed Chinese count too
+                if left < choice[0]: choice = (left, _fmt(m[L], done) + tail[1])
+        best[i] = choice
+    # half-translated sentences read worse than Chinese ones: use the result only if almost nothing is left over
+    return best[0][1] if best[0][0] <= 0.12 * _han(s) else s
+
+
+def translate(s, file=None, line=None, loose=True):
     """One string into the interface language. Unknown strings come back unchanged."""
     L = lang()
     if L == "zh" or not isinstance(s, str) or not _CJK.search(s): return s
@@ -175,7 +243,7 @@ def translate(s, file=None, line=None):
         near = [e for e in c["by_file"][file] if abs(e[2].get("l", -99) - line) <= 6]
         r = _try(s, L, c, near, False)
         if r is not None: return r
-    return _piece(s, L, c)
+    return _piece(s, L, c, loose=loose)
 
 
 T = translate
@@ -184,27 +252,35 @@ T = translate
 # ---------------------------------------------------------------- JSON in / out
 
 def to_internal(obj, parent=None):
-    """English field names and enum values -> internal ones. Chinese input passes through."""
+    """English field names and enum values -> internal ones. Chinese input passes through.
+    Values are mapped only under fields that hold an enum (film_type, original_audio, ...);
+    text under any other field is left exactly as written."""
     c = catalog()
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
             k2 = c["keys_back"].get(k, k) if isinstance(k, str) else k
+            if k2 in out:
+                raise SystemExit(f"同一个字段写了两遍：「{k}」和「{k2}」是同一个字段的两种写法，只留一个")
             out[k2] = to_internal(v, k2)
         return out
     if isinstance(obj, list): return [to_internal(v, parent) for v in obj]
-    if isinstance(obj, str) and parent not in c["verbatim"] and obj in c["values_back"]: return c["values_back"][obj]
+    if isinstance(obj, str) and parent in c["enum"] and obj in c["values_back"]: return c["values_back"][obj]
     return obj
 
 
 def to_output(obj, parent=None):
-    """Internal field names, values and messages -> the interface language (no-op for zh)."""
+    """Internal field names, values and messages -> the interface language (no-op for zh).
+    Enum values are mapped only under enum fields; elsewhere only whole sentences the tools
+    themselves wrote are translated, so a note you typed stays as you typed it."""
     if lang() == "zh": return obj
     c = catalog()
     if isinstance(obj, dict):
         return {(c["keys"].get(k, k) if isinstance(k, str) else k): to_output(v, k) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)): return [to_output(v, parent) for v in obj]
-    if isinstance(obj, str) and parent not in c["verbatim"]: return translate(obj)
+    if isinstance(obj, str):
+        if parent in c["enum"]: return c["values"].get(obj, obj)
+        if parent not in c["verbatim"]: return translate(obj, loose=False)
     return obj
 
 

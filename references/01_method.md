@@ -24,7 +24,9 @@ The table of four layers (四层)—style fit, restraint, contribution, and desi
 - **Do not choose a song for a design move.** First find a track that fits. Then see whether it offers room for design.
 - First try to fix a song's problems (a section is too big, vocals cover dialogue lines (台词), or the ending is hard to land) through design: skip that section, stop, or end early. Change the song only if those fixes fail.
 
-### Six listening corrections, and the directions that then went too far (see the case files for the original wording)
+### Six listening corrections, and the directions that then went too far
+
+This table is the author’s edited summary. The original records are not included in the public repository.
 | Listening feedback | What was wrong before | Where it swung afterward |
 |---|---|---|
 | One film: no need to hit every beat; get the tone right and avoid upstaging (抢戏) the film first | Research had led to plans for beat cuts and splitting choruses | — |

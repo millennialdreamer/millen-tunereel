@@ -16,7 +16,7 @@ import ast, glob, json, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = re.compile(r"[㐀-鿿]")
-SELF = ("bgm.py", "i18n.py", "check_i18n.py")
+SELF = ("bgm.py", "i18n.py", "check_i18n.py", "demo.py", "run_tests.py", "check_docs.py")
 
 
 def _template(node, src):

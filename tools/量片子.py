@@ -176,7 +176,7 @@ def 量(path, 字幕=None, 出目录=None, 要拼图=True):
     原声 = [round(float(20 * np.log10(np.sqrt((y[i * hop:(i + 1) * hop] ** 2).mean()) + 1e-9)), 1) for i in range(nb)]
     听 = 听原声(path); 听简 = {k: v for k, v in 听.items() if k != "每半秒"}
     声长 = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration", "-of", "csv=p=0", path],
-                        capture_output=True, text=True).stdout.strip()
+                        capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     try: 声短 = round(长 - float(声长), 1)
     except ValueError: 声短 = None
     res = {"片": os.path.abspath(path), "时长": round(长, 2), "片型_估": 判片型(听, bool(字幕)), "听原声": 听简,
@@ -222,7 +222,7 @@ def 量(path, 字幕=None, 出目录=None, 要拼图=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("视频", metavar="video"); ap.add_argument("--subs", "--字幕", dest="字幕"); ap.add_argument("--out", "--出", dest="出"); ap.add_argument("--no-contact-sheet", "--不拼图", dest="不拼图", action="store_true")
+    ap.add_argument("视频", metavar="video"); ap.add_argument("--subs", "--字幕", dest="字幕", help=T("字幕文件（srt）；有就带上")); ap.add_argument("--out", "--出", dest="出", help=T("结果存到哪个目录")); ap.add_argument("--no-contact-sheet", "--不拼图", dest="不拼图", action="store_true", help=T("不出镜头拼图"))
     a = ap.parse_args()
     r, 出 = 量(a.视频, a.字幕, a.出, not a.不拼图)
     print(f"时长 {r['时长']}s｜片型（估）{r['片型_估']}｜硬切 {len(r['切点秒'])} 处、渐变 {len(r['渐变秒'])} 处，镜头平均 {r['镜头平均长']}s，中位 {r['镜头中位长']}s｜运动 {r['运动均值']}｜亮度 {r['亮度均值']}")

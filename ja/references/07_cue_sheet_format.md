@@ -14,6 +14,8 @@ python tools/bgm.py lay <cue_sheet.json>      （通常は `preview` を使う�
 
 ## キューシート（JSON）
 
+`why` と `direction` は人とAI向けのメモ欄であり、ツールは読み取らず、使用しない。英語のフィールド名（ツールが認識しない名前）を誤記すると、`lay` は注意を出し、黙って無視することはない。
+
 以下の例で使うフィールドは、`film`（片）、`song`（歌）、`segments`（段）、`film_start`（片起）、`film_end`（片止）、`song_start`（歌起）、`speed`（变速）、`fade_in_s`（淡入）、`fade_out_s`（淡出）、`gain_db`（增益dB）、`steps`（台阶）、`at_s`（片秒）、`ramp_s`（用时）、`drop_db`（降dB）、`why`（为什么）、`seam_s`（接缝秒）、`film_type`（片型）、`subtitles`（字幕）、`dialogue_windows`（台词窗）、`start`（起）、`end`（止）、`original_audio`（原声）、`original_audio_gain_db`（原声增益dB）、`ducking_mode`（让位方式）、`dialogue_above_music_min_db`（台词比音乐至少高dB）、`music_floor_db`（音乐底dB）、`output_loudness_lufs`（成片响度LUFS）、`vocal_space_cut_db`（让出人声dB）、`ambient_audio_leads`（环境声当主角）、`music_below_ambient_db`（音乐比环境声低dB）、`music_loudness_without_dialogue_db`（没台词时音乐响度dB）、`starting_ducking_db`（让位起步dB）、`film_start_fade_s`（片头淡入）、`film_end_fade_s`（片尾淡出）、`pre_pause_fade_s`（停前淡出）、`resume_fade_in_s`（回来淡入）、`stabilize_first`（先稳）、`key_moment`（最重要一刻）、`fullness_limit`（体量上限）、`out`（出）である。
 
 ```jsonc

@@ -47,4 +47,4 @@ When you encounter a kind of film not yet tested (a long educational film, a son
 - When you change the main file to set priorities or direction, also state how far it must not go.
 
 ## Keeping the three languages in sync
-Use the English version as the source of truth. Change the English file first, then sync the matching files in `zh/` and `ja/`. Keep the same number of headings and table rows in all three versions. If you change a Chinese sentence or field in the tools, run `python tools/check_i18n.py` and add any missing entries to `tools/i18n_catalog.json`. Put each user's own taste only in `local/`.
+Use the English version as the source of truth. Change the English file first, then sync the matching files in `zh/` and `ja/`. Run `python tools/check_docs.py` to check whether each section in the three language versions has the same number of table rows. If you change a Chinese sentence or field in the tools, run `python tools/check_i18n.py` and add any missing entries to `tools/i18n_catalog.json`. Put each user's own taste only in `local/`.

@@ -85,9 +85,9 @@ def 对(量测路径, 歌, 片起, 片止, 歌起, 范围=2.0, 最大变速=0.0,
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("量测", metavar="video_analysis"); ap.add_argument("歌", metavar="song"); ap.add_argument("--film-start", "--片起", dest="片起", type=float, default=0.0); ap.add_argument("--film-end", "--片止", dest="片止", type=float)
-    ap.add_argument("--song-start", "--歌起", dest="歌起", type=float, required=True); ap.add_argument("--search", "--找", dest="找", type=float, default=2.0)
-    ap.add_argument("--speed", "--变速", dest="变速", type=float, default=0.0); ap.add_argument("--early", "--早", dest="早", type=float, default=0.12); ap.add_argument("--late", "--晚", dest="晚", type=float, default=0.04); ap.add_argument("--with-dissolves", "--算渐变", dest="算渐变", action="store_true")
+    ap.add_argument("量测", metavar="video_analysis"); ap.add_argument("歌", metavar="song"); ap.add_argument("--film-start", "--片起", dest="片起", type=float, default=0.0, help=T("只看片子从第几秒起的这一段")); ap.add_argument("--film-end", "--片止", dest="片止", type=float, help=T("只看片子到第几秒为止的这一段"))
+    ap.add_argument("--song-start", "--歌起", dest="歌起", type=float, required=True, help=T("想从歌的哪一秒起（先按乐句定一个大概的）")); ap.add_argument("--search", "--找", dest="找", type=float, default=2.0, help=T("在这个起点前后各找几秒（默认 2；范围越大越容易蒙对，别放太大）"))
+    ap.add_argument("--speed", "--变速", dest="变速", type=float, default=0.0, help=T("最多变速百分之几（默认 0＝不变速；3 以内放心，超过 5 容易听出来）")); ap.add_argument("--early", "--早", dest="早", type=float, default=0.12, help=T("切点比拍子早多少秒以内算落上（默认 0.12）")); ap.add_argument("--late", "--晚", dest="晚", type=float, default=0.04, help=T("切点比拍子晚多少秒以内算落上（默认 0.04）")); ap.add_argument("--with-dissolves", "--算渐变", dest="算渐变", action="store_true", help=T("渐变转场也算切点"))
     a = ap.parse_args()
     r = 对(a.量测, a.歌, a.片起, a.片止, a.歌起, a.找, a.变速, (a.早, a.晚), a.算渐变)
     print(f"切点 {r['切点数']} 个｜歌的拍距 {r['歌的拍距秒']}s")

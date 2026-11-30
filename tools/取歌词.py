@@ -21,7 +21,7 @@ from i18n import tprint as print, T
 
 def 查(曲名, 歌手):
     q = urllib.parse.urlencode({"track_name": 曲名, "artist_name": 歌手} if 歌手 else {"track_name": 曲名})
-    req = urllib.request.Request("https://lrclib.net/api/search?" + q, headers={"User-Agent": f"bgm-director/0.11 ({配置('联系方式') or 'no contact set; see tools/README'}) python-urllib"})
+    req = urllib.request.Request("https://lrclib.net/api/search?" + q, headers={"User-Agent": "bgm-director/0.11 (https://github.com/millennialdreamer/bgm-director" + ("; " + 配置("联系方式") if 配置("联系方式") else "") + ") python-urllib"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -85,7 +85,7 @@ def 校准(音频, r):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("音频", metavar="audio"); ap.add_argument("曲名", metavar="title"); ap.add_argument("歌手", nargs="?", default="", metavar="artist"); ap.add_argument("--query", "--找", dest="找", default="")
+    ap.add_argument("音频", metavar="audio"); ap.add_argument("曲名", metavar="title"); ap.add_argument("歌手", nargs="?", default="", metavar="artist"); ap.add_argument("--query", "--找", dest="找", default="", help=T("只列出含这个词的歌词行"))
     ap.add_argument("--apply-offset", "--照建议挪", dest="照建议挪", action="store_true", help=T("显式应用校准建议，并保留每句原始时间"))
     a = ap.parse_args()
     r = 取歌词(a.音频, a.曲名, a.歌手)

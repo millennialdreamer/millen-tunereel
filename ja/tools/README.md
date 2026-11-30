@@ -4,33 +4,36 @@
 
 ## インストール
 
-1. Python 3.10以上（作者のマシンでは3.12）。スキルディレクトリで専用環境を作る。
-   ```bash
-   python3 -m venv .venv && . .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-2. コマンドラインから `ffmpeg`、`ffprobe`、`yt-dlp` を直接実行できるようにする（それぞれ `-version`／`--version` を実行して確認する）。
-3. （任意）話者検出モデル。下記「話者検出モデル」を参照。インストールしなくても実行できる。
-4. 設定を確認する：`python tools/bgm.py config`。
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+```
 
-ほかのOSやバージョンでは試していない。まっさらなマシンに一からインストールしたこともない。作者のマシンで使ったバージョンは `requirements.txt` の末尾に記載されている。
+Windows PowerShell では次を使う。
+
+```powershell
+py -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+`ffmpeg` と `ffprobe` は `PATH` 上に必要だ。`yt-dlp` は `requirements.txt` に含まれず、既定ではインストールされない。`youtube` 情報源を有効にする場合だけ `pip install yt-dlp` を実行し、コマンドラインから直接実行できるようにする。
 
 ## 設定（マシンごとに異なる項目）
 
-設定ファイルは `~/.config/bgm-director/config.json`。なくても実行できる。キーと環境変数は `配置.py` の冒頭を参照。
+読み込み順は、環境変数 > 設定ファイル > デフォルト値。
 
-| キー（旧キー） | デフォルト | 内容 |
-|---|---|---|
-| `"sources"`（情報源） | `["wikipedia"]` | `sources`（中国語の旧キーは `来源`、環境変数は `BGM_SOURCES`）の既定値は `["wikipedia"]` です。読む情報源として `netease`、`bilibili`、`youtube`、`melon`、`niconico`、`knowyourmeme` を追加でき、`"all"` ですべて有効になります。無効な情報源は『没开』（英語表示では `source_off`）を返します。 |
-| `"contact"`（連絡先） | なし | `contact`（中国語の旧キーは `联系方式`、環境変数は `BGM_CONTACT`）には使用者のメールアドレスまたは URL を指定します。これは Wikipedia と LRCLIB に送る User-Agent に含めます。両者の規則では、身元と連絡先を示すことが求められます。 |
-| `"lang"` | `"en"` | 画面表示の言語。`en`、`zh`、`ja` を指定する |
-| `"audio_cache"`（音频缓存） | `~/.cache/bgm-director/audio` | 取得した曲の保存先 |
-| `"reaction_cache"`（反应缓存） | `~/.cache/bgm-director/reactions` | 読み込んだ曲（各プラットフォームのコメント）の保存先。スキルディレクトリに置かず、リポジトリにも含めない |
-| `"model_dir"`（模型目录） | `~/panns_data` | 話者検出モデルのファイル |
-| `"allow_download"`（允许下载） | `false` | 曲を実際にダウンロードしてよいか（「権利」参照） |
-| `"reaction_ttl_days"`（反应过期天） | `180` | 読み込んだ曲を何日後に再調査するか |
+| キー | 環境変数 | デフォルト値 | 内容 |
+|---|---|---|---|
+| `audio_cache` | `BGM_CACHE_DIR` | `~/.cache/bgm-director/audio` | 取得した曲の保存先 |
+| `reaction_cache` | `BGM_REACTION_DIR` | `~/.cache/bgm-director/reactions` | 読み込んだ曲の反応の保存先。スキルディレクトリに置かず、リポジトリにも含めない |
+| `model_dir` | `BGM_PANNS_DIR` | `~/panns_data` | 話者検出モデルのファイル |
+| `allow_download` | `BGM_ALLOW_DOWNLOAD` | `false` | 曲を実際にダウンロードしてよいか（「権利」参照） |
+| `reaction_ttl_days` | `BGM_REACTION_TTL_DAYS` | `180` | 読み込んだ曲を何日後に再調査するか |
+| `sources` | `BGM_SOURCES` | `["wikipedia"]` | 読む情報源を名前で指定する。`netease`、`bilibili`、`youtube`、`melon`、`niconico`、`knowyourmeme`。全情報源を有効にする `all` はない |
+| `contact` | `BGM_CONTACT` | 空 | 設定すると、Wikimedia と LRCLIB に送る User-Agent にプロジェクト URL と使用者自身の連絡先を含める。入力を推奨 |
+| `lang` | `BGM_LANG` | `en` | 画面表示の言語。`en`、`zh`、`ja` を指定する |
 
-『没读』は『誰も聞き覚えがない』という意味ではありません。選曲理由書には『这个来源没读』と事実どおりに書いてください。
+Wikimedia と LRCLIB に送る User-Agent にはプロジェクト URL（`https://github.com/millennialdreamer/bgm-director`）が含まれる。`contact` を設定すると、使用者自身の連絡先も含まれる。
 
 ## 権利
 
@@ -42,7 +45,7 @@
 | 新しいコマンド | 旧スクリプト名 | 内容 | 出力 |
 |---|---|---|---|
 | `python tools/bgm.py analyze-video <video> [--subs srt]` | `量片子.py` | カットの長さ、ハードカット、ディゾルブ、映像の呼吸点、ビートに合わせて編集されているかを分析する。元の音声も確認し、話者がいる秒数、元音声内の音楽、映像タイプを推定する。カット一覧のコンタクトシートも作る | `片子量测.json`、`镜头拼图_N.jpg` |
-| `python tools/bgm.py reactions <title> [artist] [--audience zh] [--region US] [--aka "別名"] [--refresh] [--out result.json]` | `取反应.py` | 特定の観客層における候補曲への反応を調べる。既定では Wikipedia だけを読みます。対応する情報源を有効にすると、中国語では NetEase Cloud Music の人気コメントと Bilibili、その他の言語では YouTube の人気コメントを読めます。韓国語では Melon のコメント、日本語ではニコニコ大百科、英語では Know Your Meme も対象です。Wikipedia からは閲覧数、各国の認定、チャートも読みます。情報源ごとに『读到／没有／没取成／没开』の状態を記録します（英語表示で『没开』は `source_off`）。読まなかったことは『誰も聞き覚えがない』という意味ではありません。調査結果は反応キャッシュに保存し、繰り返し読まない | 表示、反応キャッシュに記録 |
+| `python tools/bgm.py reactions <title> [artist] [--audience <audience>] [--region US] [--aka "別名"] [--refresh] [--out result.json]` | `取反应.py` | 特定の観客層における候補曲への反応を調べる。既定では Wikipedia だけを読みます。対応する情報源を有効にすると、中国語では NetEase Cloud Music の人気コメントと Bilibili、その他の言語では YouTube の人気コメントを読めます。韓国語では Melon のコメント、日本語ではニコニコ大百科、英語では Know Your Meme も対象です。Wikipedia からは閲覧数、各国の認定、チャートも読みます。情報源ごとに『读到／没有／没取成／没开』の状態を記録します（英語表示で『没开』は `source_off`）。読まなかったことは『誰も聞き覚えがない』という意味ではありません。調査結果は反応キャッシュに保存し、繰り返し読まない | 表示、反応キャッシュに記録 |
 | `python tools/bgm.py fetch <title> [artist] [--version piano] [--original-duration 秒] [--query "…"] [--search-only] [--i-have-rights]` | `取音频.py` | 曲名でYouTubeを検索し、音声を採点する（原版を識別する）。終了コード：0 取得／キャッシュ利用／検索のみ、2 取得できない（候補違い）、3 取得失敗（ネットワークまたはダウンロードの問題、再試行）、4 ダウンロードしていない、または情報源がオフ | 音声キャッシュ `<曲名_作者>/音频.m4a`、`来源.json` |
 | `python tools/bgm.py analyze-track <audio> [--no-vocal-detect] [--recompute]` | `量歌.py` | テンポ、明確な拍の有無、旋律が入る秒数、セクション、各セクションのラウドネスと音の厚み、盛り上がりの境目、フレーズ間の隙間、強弱差、ボーカル帯域の割合、音の質感（粗さ、明るさの中心、打撃音の割合）、スマートフォン再生で失われるdBを計測する。最低8秒。15秒以内なら1セクションのみ出力 | `<音频>.量.json` |
 | `python tools/bgm.py lyrics <audio> <title> [artist] [--query "歌詞の一部"] [--apply-offset]` | `取歌词.py` | ボーカル入りの曲について、歌詞の各行が何秒にあるかを調べる（歌詞データベース lrclib.net）。内容の確認、サビ探し、歌のない区間探しにのみ使う。データベースの曲長と手元の音声の長さに2秒以上の差がある場合、信頼できないと記す。『校准建议』は提案にすぎず、デフォルトでは時刻をずらしません。 | `<音频>.歌词.json` |
@@ -55,15 +58,20 @@
 | `python tools/bgm.py <command>` | — | 英語コマンドを使う統一入口 | — |
 | `tools/i18n.py`、`tools/i18n_catalog.json` | — | 言語処理層と対応表 | — |
 | `python tools/check_i18n.py` | — | 対応表に不足する項目を確認する | 表示 |
+| `python tools/bgm.py demo [folder]` | — | オフラインでテスト映像とテスト音を作り、敷き込みとセルフチェックを実行する | 指定フォルダーまたは一時フォルダーにファイルを保存 |
+| `python tools/run_tests.py` | — | `tools/test_*.py` をすべて実行する | 表示、失敗時はゼロ以外の終了コード |
+| `python tools/check_docs.py` | — | 3言語の各節の表の行数を確認する | 表示 |
 
-`--audience` の値：`zh`、`en`、`ja`、`ko`、`es` など（言語コード）。省略時はインターフェース言語と同じ。
-設定ファイルのキー（旧キーも引き続き認識する）：`audio_cache`（音频缓存）、`reaction_cache`（反应缓存）、`model_dir`（模型目录）、`allow_download`（允许下载）、`reaction_ttl_days`（反应过期天）、`lang`。
+**公開前の承認：** セルフチェックには常に `"approval_required": true` と `"human_approved": false` がある。終了コード 0 は機械的な欠陥が 0 件だったことだけを示し、公開してよいという意味ではない。自動処理につなぐ場合はこの二つのフィールドを確認し、人だけが承認に変更する。
+
+`--audience` は画面表示の言語ではなく、この動画を見る観客の言語を指定する。例：`--audience en`。省略した場合に限り、画面表示の言語が既定値になる。
+設定ファイルでは上表の8つのキーを使う（旧キーも引き続き認識する）。
 
 ## 1本の動画の処理手順
 
 ```bash
 python tools/bgm.py analyze-video video.mp4 [--subs video.srt]
-python tools/bgm.py reactions "曲名" "歌手" --audience zh            # 認知度優先の各候補曲
+python tools/bgm.py reactions "曲名" "歌手" --audience <audience> # 認知度優先の各候補曲（例：--audience en）
 python tools/bgm.py fetch "曲名" "作者" --original-duration 153       # 手元に音声がある場合は取得不要
 python tools/bgm.py analyze-track <audio>
 python tools/bgm.py find-repeats <audio> <合わせたい秒数>               # 必要な場合
@@ -76,14 +84,10 @@ python tools/bgm.py preview cue_sheet.json
 ## 最小例（ネット接続不要、モデル不要）
 
 ```bash
-ffmpeg -f lavfi -i testsrc=d=12:s=320x240 -f lavfi -i anullsrc -shortest /tmp/片.mp4
-ffmpeg -f lavfi -i "sine=f=220:d=40" /tmp/歌.wav
-python tools/bgm.py analyze-track /tmp/歌.wav
-echo '{"film": "/tmp/片.mp4", "song": "/tmp/歌.wav", "film_type": "no_dialogue", "segments": [{"film_start": 0, "film_end": 12, "song_start": 5}], "out": "/tmp/试听.mp4"}' > /tmp/单.json
-python tools/bgm.py preview /tmp/单.json
+python tools/bgm.py demo [folder]
 ```
 
-実行後、セルフチェックの 11 項目と『发布状态：待人听』が表示されます。
+ネットワーク不要、モデル不要、実際の音楽も使わない。`ffmpeg` で12秒のテスト映像とテスト音を作り、英語フィールド名のキューシートを書き、音を計測して映像に敷き込み、セルフチェックする。ファイルは指定したフォルダーに残る。フォルダーを指定しない場合は一時フォルダーを作成する。これはインストールできていることだけを確認する。
 
 ## 話者検出モデル（任意）
 
@@ -97,11 +101,10 @@ python tools/bgm.py preview /tmp/单.json
 ## セルフテスト
 
 ```bash
-cd tools
-for t in test_*.py; do python -B "$t"; done
+python tools/run_tests.py
 ```
 
-5セット、40項目以上。すべてオフラインで実行される（プラットフォームの応答は偽物）。プラットフォームのインターフェースが変わったかどうかは、実際に曲を 1 つ読まないと分かりません。各プラットフォームについて四半期ごとに 1 回確認してください（`ja/UPDATING.md`）。
+すべてのシステムで `tools/test_*.py` を実行する。1つでも失敗すると、ゼロ以外の終了コードで終了する。ネットワークアクセスは行わない。対応表の不足は `python tools/check_i18n.py`、3言語の各節の表の行数は `python tools/check_docs.py` で確認する。
 
 ## 各プラットフォームを読む際のルール
 
@@ -113,7 +116,7 @@ for t in test_*.py; do python -B "$t"; done
 
 | プラットフォーム | ツールの動作 | 条項／robots.txt の記載 | 既定 |
 |---|---|---|---|
-| Wikipedia／Wikimedia | 公式APIで項目と閲覧数を読む | 公式にAPIを公開しており、規則に従えば事前許可は不要。User-Agentで身元と連絡先を示すこと、並列アクセスをしないこと、429ではRetry-Afterに従うことなどが求められる | **オン** |
+| Wikipedia／Wikimedia | 公式APIで項目と閲覧数を読む | 公式にAPIを公開し、利用規則を公表している。User-Agentで身元を明かして連絡先を含めること、並列アクセスをしないこと、429ではRetry-Afterに従うこと | **オン** |
 | LRCLIB | 公開APIを呼び、時間付き歌詞を取得する | 公式文書にAPIが公開され、キーは不要。User-Agentでプログラム名を示すこと、リクエスト間隔を空けること、429ではRetry-Afterに従うことが求められる。歌詞自体の著作権については記載がない | **オン**（`lyrics` コマンド） |
 | YouTube | yt-dlpで曲を検索し、人気コメントを読み、音声をダウンロードする | 利用規約（2023-12-15版）は、自動化された手段によるサービスへのアクセスを禁止する（robots.txtに従う公共検索エンジン、またはYouTubeから事前に書面で許可を得た場合を除く）。サービスが明示的に提供する場合、またはYouTubeと権利者から事前に書面で許可を得た場合を除き、コンテンツのダウンロードも禁止する。robots.txtはすべてのプログラムに `/results` と `/comment` を Disallow。公式YouTube Data APIでは検索結果と公開コメントを読める（キーが必要で、データの保存は最大30日）——このツールは接続していない | オフ |
 | Bilibili | 検索APIをリクエストする | 条項は書面による同意なしのボット、クローラー、スクリプトによるデータ取得を禁止する。`api.bilibili.com` と `search.bilibili.com` のrobots.txtはすべてのプログラムに `Disallow: /` | オフ |
@@ -122,11 +125,42 @@ for t in test_*.py; do python -B "$t"; done
 | NetEase Cloud Music | ウェブ版APIをリクエストして人気コメントを読む | robots.txtは一般的なプログラムについて無関係なパスを一つだけ禁止するが、AI学習クローラーを名指しで禁止する。旧版の条項ページは許可されていない第三者ソフトによるサービス利用を禁止している。現行条項の本文は確認できていない | オフ（不明点あり） |
 | ニコニコ大百科 | 項目ページを読む | robots.txtは項目ページ（`/a/`）を許可し、`Crawl-delay: 5` を求めている。サイト内規約の本文は確認できていない | オフ（不明点あり） |
 
+**読んだページ（2026-11-30）**
+
+- Wikimedia
+  - <https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy/en>
+  - <https://www.mediawiki.org/wiki/API:Etiquette/en>
+  - <https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_API_Usage_Guidelines>
+  - <https://en.wikipedia.org/robots.txt>
+- LRCLIB
+  - <https://lrclib.net/docs.txt>
+  - <https://github.com/tranxuanthang/lrclib>
+- YouTube
+  - <https://www.youtube.com/t/terms>
+  - <https://www.youtube.com/robots.txt>
+  - <https://developers.google.com/youtube/terms/api-services-terms-of-service>
+- Bilibili
+  - <https://www.bilibili.com/blackboard/protocal/licence.html>
+  - <https://api.bilibili.com/robots.txt>
+  - <https://search.bilibili.com/robots.txt>
+- Know Your Meme
+  - <https://knowyourmeme.com/terms-of-service>
+  - <https://knowyourmeme.com/robots.txt>
+- Melon
+  - <https://www.melon.com/robots.txt>
+  - <https://cmt.melon.com/robots.txt>
+  - <https://info.melon.com/terms/web/terms1_1.html>
+- NetEase Cloud Music
+  - <https://music.163.com/robots.txt>
+  - <https://music.163.com/html/web2/service.html>（旧版条款ページ。現行条項の本文は確認できていない）
+- ニコニコ大百科
+  - <https://dic.nicovideo.jp/robots.txt>（サイト内規約の本文は確認できていない）
+
 ここでは条項に書かれている内容だけを述べており、法律上の助言ではない。条項は変更される可能性があり、これは2026-11-30に読んだ内容だ。既定でオフの情報源を有効にするかどうかは、使う人自身の判断と責任による。
 
 ## 言語
 
-画面表示の言語は環境変数 `BGM_LANG` または設定の `lang` で指定する。`en`（デフォルト）、`zh`、`ja` を選べる。統一入口は `python tools/bgm.py <command>` で、必要に応じて `--lang ja` を追加できます。中国語のスクリプト名（`python tools/铺片.py` など）も引き続き直接実行できる。JSON は英語名と中国語の旧名を混在して使える。出力は画面表示の言語に従い、`zh` ではフィールドとメッセージがすべて中国語になり、以前と完全に同じです。`en`／`ja` はフィールド名と値が英語、メッセージが英語／日本語になる。内部処理は常に中国語で行う。対応表は `tools/i18n_catalog.json`（フィールド名、値、メッセージのテンプレート392件）で、未登録の文は中国語のまま出力される。フィールドまたは中国語の文を変更した場合は、`python tools/check_i18n.py` を実行して対応表の不足を確認してください。`--audience` の既定値は画面表示言語に対応する観客言語である。
+画面表示の言語は環境変数 `BGM_LANG` または設定の `lang` で指定する。`en`（デフォルト）、`zh`、`ja` を選べる。統一入口は `python tools/bgm.py <command>` で、必要に応じて `--lang ja` を追加できる。中国語のスクリプト名（`python tools/铺片.py` など）も引き続き直接実行できる。JSON は英語名と中国語の旧名を混在して使える。出力は画面表示の言語に従い、`zh` ではフィールドとメッセージがすべて中国語になる。`en`／`ja` ではフィールド名、値、コマンド、ヘルプは英語／日本語である。セルフチェックの説明文は作者のテスト映像では約10文中6文が全文翻訳され、残りは中国語のまま出力される（部分翻訳はしない）。出力ファイルの拡張子は引き続き中国語（`.自查单.json`、`.铺片报告.json`、`.量.json`、`.音乐轨.wav`）。`tools/i18n_catalog.json` の不足項目は `python tools/check_i18n.py` で確認する。`--audience` は画面表示の言語ではなく、この動画を見る観客の言語を指定する。省略時に限り、画面表示の言語が既定値となる。
 
 ## 試した内容（事実）
 

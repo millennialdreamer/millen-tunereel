@@ -240,7 +240,7 @@ def 量(path, 认人声=True, 重算=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("音频", metavar="audio"); ap.add_argument("--no-vocal-detect", "--不认人声", dest="不认人声", action="store_true"); ap.add_argument("--recompute", "--重算", dest="重算", action="store_true")
+    ap.add_argument("音频", metavar="audio"); ap.add_argument("--no-vocal-detect", "--不认人声", dest="不认人声", action="store_true", help=T("跳过认歌声那一步")); ap.add_argument("--recompute", "--重算", dest="重算", action="store_true", help=T("不用已有的量测，重新量一遍"))
     a = ap.parse_args()
     r = 量(a.音频, not a.不认人声, a.重算)
     print(f"{r['时长']}s｜{r['速度BPM']} BPM｜旋律进来 {r['旋律进来秒']}s｜最响处 {r['最响处秒_8秒平滑']}s｜起伏 {r['起伏dB']} dB｜人声占比 {r.get('人声占比', r.get('人声'))}｜占余量约 {r['占余量_估']}")

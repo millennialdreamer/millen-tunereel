@@ -99,7 +99,7 @@ def 打分(c, 曲名, 作者们, 版本词, 线索=(), 原版时长=None):
 def 搜一次(q, 个数=8):
     try:
         r = subprocess.run(["yt-dlp", f"ytsearch{个数}:{q}", "--dump-json", "--no-playlist", "--skip-download", "--no-warnings", "--ignore-errors"],
-                           capture_output=True, text=True, timeout=180)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
     except Exception as ex:
         raise RuntimeError(f"搜索没跑成（{type(ex).__name__}）")
     out = r.stdout
@@ -145,7 +145,7 @@ def _音频可用(路径):
     try:
         探测 = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0",
                              "-show_entries", "stream=codec_type,duration", "-of", "json", 路径],
-                            capture_output=True, text=True, check=True, timeout=30)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace", check=True, timeout=30)
         音轨 = json.loads(探测.stdout)["streams"][0]
         秒 = float(音轨["duration"])
         return 音轨["codec_type"] == "audio" and math.isfinite(秒) and 秒 > 1
@@ -255,7 +255,7 @@ def 取(曲名, 作者="", 版本词=(), 只搜=False, 个数=8, 搜索词="", �
             with tempfile.TemporaryDirectory(dir=缓存) as 临时:
                 音频 = os.path.join(临时, "音频.m4a")
                 下载 = subprocess.run(["yt-dlp", 这条["链接"], "-f", "bestaudio[ext=m4a]/bestaudio", "-x", "--audio-format", "m4a", "--no-playlist",
-                                     "--no-warnings", "-o", os.path.join(临时, "音频.%(ext)s")], capture_output=True, text=True, timeout=600)
+                                     "--no-warnings", "-o", os.path.join(临时, "音频.%(ext)s")], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
                 if 下载.returncode:
                     错 = f"yt-dlp 退出码 {下载.returncode}，{(下载.stderr or '')[-300:]}"
                     continue
@@ -275,7 +275,7 @@ def 取(曲名, 作者="", 版本词=(), 只搜=False, 个数=8, 搜索词="", �
 def _命令行():
     ap = argparse.ArgumentParser()
     ap.add_argument("曲名", metavar="title"); ap.add_argument("作者", nargs="?", default="", metavar="artist")
-    ap.add_argument("--version", "--版本", dest="版本", action="append", default=[]); ap.add_argument("--search-only", "--只搜", dest="只搜", action="store_true"); ap.add_argument("--candidates", "--候选", dest="候选", type=int, default=8)
+    ap.add_argument("--version", "--版本", dest="版本", action="append", default=[], help=T("要哪个版本，可以写多次（伴奏、钢琴、现场……）")); ap.add_argument("--search-only", "--只搜", dest="只搜", action="store_true", help=T("只列出候选，不下载")); ap.add_argument("--candidates", "--候选", dest="候选", type=int, default=8, help=T("搜几条候选来比"))
     ap.add_argument("--query", "--搜索词", dest="搜索词", default="", help=T("另给一行搜索词（作者的罗马字、专辑名），作者写的是汉字时很有用"))
     ap.add_argument("--original-duration", "--原版时长", dest="原版时长", type=float, help=T("用于候选打分的原录音时长，单位为秒，可带小数"))
     ap.add_argument("--i-have-rights", "--确认有权使用", dest="确认有权使用", action="store_true", help=T('允许本次下载；也可在配置文件中设 "允许下载": true'))

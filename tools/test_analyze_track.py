@@ -1,5 +1,5 @@
 """量歌、找重复的回归测试；外部响应均用替身，不联网、不启动子进程。"""
-import os as _os; _os.environ.setdefault("BGM_LANG", "zh"); _os.environ.setdefault("BGM_SOURCES", "all")   # 这些测试核对的是程序内部的中文结果，来源全开
+import os as _os; _os.environ["BGM_LANG"] = "zh"; _os.environ["BGM_SOURCES"] = "wikipedia,netease,bilibili,youtube,melon,niconico,knowyourmeme"   # 这些测试核对的是程序内部的中文结果，来源全开
 import json
 import os
 import sys

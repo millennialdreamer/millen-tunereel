@@ -8,25 +8,26 @@
    python3 -m venv .venv && . .venv/bin/activate
    pip install -r requirements.txt
    ```
-2. 命令行里要能直接跑 `ffmpeg`、`ffprobe`、`yt-dlp`（各跑一下 `-version` / `--version` 看在不在）。
+   Windows PowerShell 用 `py -m venv .venv; .venv\Scripts\Activate.ps1` 建环境并启用。
+2. `ffmpeg`、`ffprobe` 必须在 `PATH` 上，命令行里能直接跑。`yt-dlp` 是可选的，`requirements.txt` 默认不装；只有打开 `youtube` 来源才需要，那时自己 `pip install yt-dlp`，并保证命令行里能直接跑。
 3. （可选）认说话的模型，见下面"认说话的模型"。不装也能跑。
 4. 看一眼配置：`python tools/配置.py`。
 
 别的系统、别的版本没试过；在一台干净机器上从零装也没试过。作者机器上的版本写在 `requirements.txt` 末尾。
 
 ## 配置（每台机器不一样的东西）
-配置文件 `~/.config/bgm-director/config.json`，没有也能跑。键和环境变量见 `配置.py` 开头：
+配置文件 `~/.config/bgm-director/config.json`，没有也能跑。读取顺序：环境变量 > 配置文件 > 默认值。
 
-| 键 | 默认 | 是什么 |
-|---|---|---|
-| `"音频缓存"` | `~/.cache/bgm-director/audio` | 取回来的歌放哪 |
-| `"反应缓存"` | `~/.cache/bgm-director/reactions` | 读过的歌（各平台评论）记哪。别放进技能目录，别进仓库 |
-| `"模型目录"` | `~/panns_data` | 认说话的模型文件 |
-| `"允许下载"` | `false` | 许不许真的把歌下载下来（见"版权"） |
-| `"反应过期天"` | `180` | 读过的歌多少天后重读 |
-| `sources`（中文旧名"来源"；环境变量 `BGM_SOURCES`） | `["wikipedia"]` | 要读哪些来源；可加 `netease` `bilibili` `youtube` `melon` `niconico` `knowyourmeme`；`"all"` 是全开。关着的来源回"没开"（英文界面 `source_off`） |
-| `contact`（中文旧名"联系方式"；环境变量 `BGM_CONTACT`） | — | 用的人的邮箱或网址，写进发给维基和 LRCLIB 的 User-Agent；它们的规矩要求自报身份并带联系方式 |
-| `lang`（环境变量 `BGM_LANG`） | `en` | 界面语言：`en`／`zh`／`ja` |
+| 键 | 环境变量 | 默认 | 是什么 |
+|---|---|---|---|
+| `audio_cache`（中文旧名`"音频缓存"`） | `BGM_CACHE_DIR` | `~/.cache/bgm-director/audio` | 取回来的歌放哪 |
+| `reaction_cache`（中文旧名`"反应缓存"`） | `BGM_REACTION_DIR` | `~/.cache/bgm-director/reactions` | 读过的歌（各平台评论）记哪。别放进技能目录，别进仓库 |
+| `model_dir`（中文旧名`"模型目录"`） | `BGM_PANNS_DIR` | `~/panns_data` | 认说话的模型文件 |
+| `allow_download`（中文旧名`"允许下载"`） | `BGM_ALLOW_DOWNLOAD` | `false` | 许不许真的把歌下载下来（见"版权"） |
+| `reaction_ttl_days`（中文旧名`"反应过期天"`） | `BGM_REACTION_TTL_DAYS` | `180` | 读过的歌多少天后重读 |
+| `sources`（中文旧名`"来源"`） | `BGM_SOURCES` | `["wikipedia"]` | 要开哪个平台就把名字写进去：`netease` `bilibili` `youtube` `melon` `niconico` `knowyourmeme`。没有"全开"写法。关着的来源回"没开"（英文界面 `source_off`） |
+| `contact`（中文旧名`"联系方式"`） | `BGM_CONTACT` | 空 | 发给维基和 LRCLIB 的 User-Agent 会带项目网址；填了就再带上用的人的邮箱或网址，建议填 |
+| `lang` | `BGM_LANG` | `en` | 界面语言：`en`／`zh`／`ja` |
 
 打开条款不许或没说清的来源，是用的人自己的决定和责任。"没读"不等于"没人认得"；理由书要照实写"这个来源没读"。
 
@@ -38,8 +39,11 @@
 | 工具 | 干什么 | 出什么 |
 |---|---|---|
 | `bgm.py <command>` | 统一入口，跑英文命令；例如 `python tools/bgm.py lay cue_sheet.json` | 按所选命令输出 |
+| `bgm.py demo [文件夹]` | 离线试跑：用 ffmpeg 生成 12 秒测试片和测试音，写英文字段编排单，量、铺、自查；只证明装好了 | 文件留在指定文件夹；不指定就新建临时文件夹 |
 | `i18n.py` | 界面语言层；字段名、取值和提示语照 `tools/i18n_catalog.json` 对照 | 英文、中文或日文界面 |
 | `check_i18n.py` | 查 `tools/i18n_catalog.json` 缺什么 | 缺项报告 |
+| `run_tests.py` | 在任何系统上跑全部 `tools/test_*.py`；有一套没过就以非零退出 | 测试结果 |
+| `check_docs.py` | 检查三种语言的文件每一节的表格行数是不是一样 | 检查结果 |
 | `量片子.py <视频> [--字幕 srt]` | 镜头长短、硬切、渐变转场、画面在哪换气、是不是照拍子剪的；听原声：哪几秒有人说话、原声里有没有音乐；估片型；镜头拼图 | `片子量测.json`、`镜头拼图_N.jpg` |
 | `取反应.py "曲名" "歌手" [--观众 中文\|英文\|日文\|韩文\|… 或 zh\|en\|ja\|ko\|…] [--地区 美国] [--叫法 "这群观众怎么叫它"] [--重读] [--出 结果.json]` | 一首候选歌在某群观众那里的反应。默认只读维基；打开对应来源后，中文可读网易云热评和 B 站，别的可读 YouTube 热评，韩文加 Melon 留言，日文加ニコニコ大百科，英文加 Know Your Meme。维基含浏览量、各国认证和榜单。每个来源各记"读到／没有／没取成／没开"；读过的记进反应缓存，不重复读 | 打印；记进反应缓存 |
 | `取音频.py "曲名" "作者" [--版本 钢琴] [--原版时长 秒] [--搜索词 "…"] [--只搜] [--确认有权使用]` | 按歌名从 YouTube 找音频并打分（认原版）。退出码：0 取到／用缓存／只搜，2 取不到（点错了），3 没取成（网或下载的问题，重试），4 没下载，或来源没开 | 音频缓存 `<曲名_作者>/音频.m4a`、`来源.json` |
@@ -58,7 +62,7 @@
 ```bash
 cd tools
 python 量片子.py 片.mp4 [--字幕 片.srt]
-python 取反应.py "曲名" "歌手" --观众 中文            # 流量向的每首候选
+python bgm.py reactions "曲名" "歌手" --audience <语言代码>  # 这条片给谁看；例如 --audience en
 python 取音频.py "曲名" "作者" --原版时长 153         # 手里已有的音频不用取
 python 量歌.py <音频>
 python 找重复.py <音频> <要对准的那一秒>              # 需要时
@@ -66,30 +70,27 @@ python 对拍.py <片子量测.json> <音频> --歌起 12.4     # 只有片子�
 python 出试听.py 编排单.json
 ```
 出来的是试听片。有人从头听完并点头之前不要发布。
+自查单里永远有 `"approval_required": true`（中文字段 `"需要人批准"`）和 `"human_approved": false`（`"有人批准过"`）。退出码 0 只说明硬伤没过的是 0 项，不等于可以发布。接自动流程的人应该看这两个字段，而且只能由人把它改成批准。
 
 ## 最小例子（不联网、不要模型）
 ```bash
-cd tools
-ffmpeg -f lavfi -i testsrc=d=12:s=320x240 -f lavfi -i anullsrc -shortest /tmp/片.mp4
-ffmpeg -f lavfi -i "sine=f=220:d=40" /tmp/歌.wav
-python 量歌.py /tmp/歌.wav
-echo '{"片": "/tmp/片.mp4", "歌": "/tmp/歌.wav", "片型": "无台词", "段": [{"片起": 0, "片止": 12, "歌起": 5}], "出": "/tmp/试听.mp4"}' > /tmp/单.json
-python 出试听.py /tmp/单.json
+python tools/bgm.py demo [文件夹]
 ```
-跑完会打印自查的十一项和"发布状态：待人听"。
+不联网、不要模型、不要真音乐：用 ffmpeg 生成一条 12 秒测试片和一段测试音，写一张英文字段的编排单，量一下、铺上去、自查。文件留在那个文件夹里；不给文件夹就新建一个临时文件夹。它只证明装好了。
 
 ## 认说话的模型（可选）
-没给字幕时，铺片靠 PANNs 从原声里认"哪几秒有人说话"；量歌用它估人声。要：
+只有装了可选的 PANNs 包、放好下面两份模型文件，没给字幕时铺片才会从原声里认"哪几秒有人说话"并保护；量歌用它估人声。要：
 - `pip install panns-inference`（会连带装 torch）；
 - 在模型目录（默认 `~/panns_data`）放两份文件：`class_labels_indices.csv`（约 14 KB）和 `Cnn14_DecisionLevelMax.pth`（约 312 MB）。这两份是 PANNs 项目（Kong 等，audioset_tagging_cnn）公开发布的，去它的发布页取；本技能不带、也不自动下载。
 没装或缺文件时：工具会写明缺哪个文件、该放哪；铺片不再自动保护台词——**有人说话的片必须自己给字幕或"台词窗"**，报告里会提醒。
 
 ## 自测
 ```bash
-cd tools
-for t in test_*.py; do python -B "$t"; done
+python tools/run_tests.py
+python tools/check_i18n.py
+python tools/check_docs.py
 ```
-五套、四十多项，都不联网（平台响应是假的）。平台接口改没改，要真读一首歌才知道——每季度各跑一次（`zh/更新办法.md`）。
+`run_tests.py` 在任何系统上把 `tools/test_*.py` 全跑一遍，有一套没过就以非零退出。`check_i18n.py` 查对照表缺什么；`check_docs.py` 查三种语言的文件每一节的表格行数是不是一样。平台接口改没改，要真读一首歌才知道——每季度各跑一次（`zh/更新办法.md`）。
 
 ## 读各平台的规矩
 - 只读公开页面，不登录、不带任何账号。每次请求之间有间隔；一个来源回了 403、429 或验证页，这一次运行里就不再碰它——不换伪装、不绕。
@@ -99,7 +100,7 @@ for t in test_*.py; do python -B "$t"; done
 
 | 平台 | 工具做什么 | 条款／robots.txt 怎么写 | 默认 |
 |---|---|---|---|
-| Wikipedia／Wikimedia | 用官方 API 读词条、浏览量 | 官方公开提供 API，照规矩用不需要事先许可；规矩：User-Agent 自报身份并带联系方式、不并发、429 照 Retry-After 等 | **开** |
+| Wikipedia／Wikimedia | 用官方 API 读词条、浏览量 | 官方公开提供 API，并公布了使用规矩：User-Agent 自报身份并带联系方式、不并发、429 照 Retry-After | **开** |
 | LRCLIB | 调公开接口取带时间的歌词 | 官方文档开放接口、不要密钥；要求自报程序名、请求间隔、429 照 Retry-After。歌词本身的版权它没有交代 | **开**（`lyrics` 命令） |
 | YouTube | 经 yt-dlp 搜歌、读热评、下载音频 | 服务条款（2023-12-15 版）不许用自动化手段访问服务（例外：公共搜索引擎照 robots.txt，或事先拿到 YouTube 书面许可）；不许下载内容，除非服务本身明确提供或事先拿到 YouTube 和权利人的书面许可。robots.txt 对所有程序 Disallow `/results`、`/comment`。官方 YouTube Data API 可以读搜索结果和公开评论（要密钥，数据最多存 30 天）——本工具没有接 | 关 |
 | 哔哩哔哩 | 请求搜索接口 | 条款不许未经书面同意用机器人、爬虫、脚本获取数据；`api.bilibili.com` 和 `search.bilibili.com` 的 robots.txt 对所有程序 `Disallow: /` | 关 |
@@ -108,12 +109,22 @@ for t in test_*.py; do python -B "$t"; done
 | 网易云音乐 | 请求网页端接口读热评 | robots.txt 对一般程序只禁一个无关路径，但点名禁止 AI 训练爬虫；旧版条款页禁止经未授权的第三方软件使用服务；现行条款正文没读到 | 关（没说清） |
 | ニコニコ大百科 | 读词条页 | robots.txt 许可词条页（`/a/`），要求 Crawl-delay: 5；站内规约正文没读到 | 关（没说清） |
 
+条款表读过的页面（2026-11-30）：
+- Wikimedia：<https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy/en>、<https://www.mediawiki.org/wiki/API:Etiquette/en>、<https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_API_Usage_Guidelines>、<https://en.wikipedia.org/robots.txt>
+- LRCLIB：<https://lrclib.net/docs.txt>、<https://github.com/tranxuanthang/lrclib>
+- YouTube：<https://www.youtube.com/t/terms>、<https://www.youtube.com/robots.txt>、<https://developers.google.com/youtube/terms/api-services-terms-of-service>
+- 哔哩哔哩：<https://www.bilibili.com/blackboard/protocal/licence.html>、<https://api.bilibili.com/robots.txt>、<https://search.bilibili.com/robots.txt>
+- Know Your Meme：<https://knowyourmeme.com/terms-of-service>、<https://knowyourmeme.com/robots.txt>
+- Melon：<https://www.melon.com/robots.txt>、<https://cmt.melon.com/robots.txt>、<https://info.melon.com/terms/web/terms1_1.html>
+- 网易云音乐：<https://music.163.com/robots.txt>、<https://music.163.com/html/web2/service.html>（旧版条款页；现行条款正文没读到）
+- ニコニコ大百科：<https://dic.nicovideo.jp/robots.txt>（站内规约正文没读到）
+
 这里只说条款写了什么，不是法律意见。条款会改，上表是 2026-11-30 读到的。打开默认关着的来源，是用的人自己的决定和责任。
 
 ## 语言
 
-界面语言由环境变量 `BGM_LANG` 或配置里的 `lang` 定，取 `en`（默认）／`zh`／`ja`。统一入口是 `python tools/bgm.py <command>`，也可加 `--lang ja`；中文脚本名（如 `python tools/铺片.py`）照旧能直接跑。`--观众` 不写时，默认等于界面语言对应的观众。
-JSON 字段英文名和中文旧名都认，可以混写；输出按界面语言：`zh` 时字段和提示全是中文，和以前完全一样；`en`／`ja` 时字段名和取值是英文，提示语是英文／日文。程序内部一直用中文算。对照表是 `tools/i18n_catalog.json`，有 392 个字段名、取值、提示语模板；没收进对照表的句子会原样用中文输出。改了字段或中文句子，跑 `python tools/check_i18n.py` 看缺什么。
+界面语言由环境变量 `BGM_LANG` 或配置里的 `lang` 定，取 `en`（默认）／`zh`／`ja`。统一入口是 `python tools/bgm.py <command>`，也可加 `--lang ja`；中文脚本名（如 `python tools/铺片.py`）照旧能直接跑。`--观众` 是这条片给谁看，不是界面语言；不写时才默认等于界面语言。例如 `--观众 en` 表示给英语观众看。
+JSON 字段英文名和中文旧名都认，可以混写；输出按界面语言：`zh` 时字段和提示全是中文，和以前完全一样；`en`／`ja` 时字段名、取值、命令和帮助是英文／日文。程序内部一直用中文算。自查里解释性的句子，在作者的测试片上大约十句里有六句能整句翻过去，其余原样用中文输出，不半翻。输出文件的后缀仍是中文（`.自查单.json`、`.铺片报告.json`、`.量.json`、`.音乐轨.wav`）。对照表是 `tools/i18n_catalog.json`；改了字段或中文句子，跑 `python tools/check_i18n.py` 看缺什么。
 
 ## 试过什么（照实）
 - 铺片、自查在四十来条片上跑过（三种片型都有），其中有人听过并给了话的不到十条。

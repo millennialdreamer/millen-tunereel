@@ -31,7 +31,7 @@ def load(path, sr=22050, ch=1):
 
 def 有音轨(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", path],
-                         capture_output=True, text=True).stdout
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     return "audio" in out
 
 
@@ -42,7 +42,7 @@ def 时长(path):
 
 def 有视频轨(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", path],
-                         capture_output=True, text=True).stdout
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     return "video" in out
 
 
@@ -205,7 +205,7 @@ def 判片型(听, 有字幕=False):
 
 def 响度(path):
     """成片响度（EBU R128，平台用的那种量法）：整条的 LUFS 和最高峰（dBTP）。用 ffmpeg 自带的量。"""
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     尾 = r[r.rfind("Summary:"):] if "Summary:" in r else ""
     I = re.search(r"I:\s*(-?[\d.]+)\s*LUFS", 尾); P = re.search(r"Peak:\s*(-?[\d.]+|-inf)\s*dBFS", 尾); L = re.search(r"LRA:\s*(-?[\d.]+)\s*LU", 尾)
     f = lambda m: None if (m is None or m.group(1) == "-inf") else float(m.group(1))

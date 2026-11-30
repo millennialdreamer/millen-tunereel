@@ -1,6 +1,8 @@
 ---
 name: bgm-director
 description: A method and set of decision rules for automatically scoring (配乐) a video—after reading the script or watching the film, choose one existing piece of music that fits the film instead of asking a person to choose or limiting the search to a fixed library, then lay it under the film as a playable preview; when needed, do a small amount of design (pause, skip an unsuitable section, change songs, or hit one climax). It covers three film types: drama (戏) with dialogue, voiceover (口播) from start to finish, and no-dialogue (无台词) films (stream of consciousness, film edits, scenery, silent films). Use it when the user asks for “配乐”, “选 BGM”, “这条片用什么音乐”, “风格不搭”, “音乐抢戏了”, “太宏大/太素/忽高忽低/太小声”, “这里停一下”, or “换首歌”. Do not use it when the user only asks for information about a song, wants a beat-matched video (choose the song first, then edit the images), or wants a new piece of music generated. Triggers in Chinese and Japanese: 配乐、选 BGM、这条片用什么音乐、音乐抢戏了、BGMを付けて、選曲して、この動画に合う音楽。
+license: Non-commercial research license (see LICENSE)
+compatibility: Needs Python 3.10+ with the packages in requirements.txt, and ffmpeg and ffprobe on PATH. Network access is used only for optional lookups (Wikipedia by default).
 ---
 
 Language: this is the authoritative English `SKILL.md`; the Chinese version has the same content. Chinese script names, parameter names, and JSON field names still work (`python tools/铺片.py 编排单.json`) and use the same program as the English form (`python tools/bgm.py lay cue_sheet.json`). The interface language is set by `BGM_LANG` or `lang` in the config and can be `en` (the default), `zh`, or `ja`; to use Chinese, set `BGM_LANG=zh` or write `"lang": "zh"` in the config file. If `--audience` is omitted, the audience defaults to the interface language.
@@ -49,7 +51,7 @@ What the user says this time > project config > taste profile > the starting val
 8. **Give the user a preview they can play with one click**, not paths and links. Report only measured numbers; do not say “passed” or “verified”.
 
 ## Two directions: fit-first (契合向) and recognition-first (流量向)
-When “no fault and fitting” is still not enough, what is missing is the moment that makes people “like the film because of this song”. So there are two directions. **Choose the direction before choosing songs, and write it in the track brief and cue sheet as `"direction"`:**
+When “no fault and fitting” is still not enough, what is missing is the moment that makes people “like the film because of this song”. So there are two directions. **Choose the direction before choosing songs, and write it in the track brief and cue sheet as `"direction"`. This is a note for people and AI; the tools do not read or use it:**
 - If the user specifies one, follow it. If not: for a single short film intended for reach, make recognition-first the main direction; for a series or an authored film (one with a fixed sound world), make fit-first the main direction.
 - Whichever is primary, record one song in the other direction among the three songs in the track brief, to use if the first is rejected. If the user says “no recognition-first”, use fit-first for all of them.
 
@@ -91,7 +93,7 @@ Volume numbers can be changed in the cue sheet; if the project config has values
 - **A film with only one or two scattered lines counts as no-dialogue**: treat the music as protagonist and protect those lines separately (write a step to lower the music before the line, pause, or put it in `"dialogue_windows"`). Do not pull the music down for the whole film because of one line. If lay recognises speech but no protection was added, it will report it.
 - **A stream-of-consciousness film and a beat-matched montage are different things**:
   - Stream-of-consciousness and atmosphere films: cut points are irregular by nature. The music's job is to provide one line that sticks unrelated images into one thing. Match only two things: the music's breath with the image's breath, and the music's fullest point with the film's fullest point. Let the music flow through other cut points; **do not beat-match**.
-- For montages with a strong beat-matching feel and trailers, `python tools/bgm.py analyze-video <video>` reports “looks cut to the beat, approximately how many BPM”. The pace must match; after choosing the song, use `python tools/bgm.py beat-match <video-analysis.json> <song>` to find the start point.
+- For montages with a strong beat-matching feel and trailers, `python tools/bgm.py analyze-video <video>` reports “looks cut to the beat, approximately how many BPM”. The pace must match; after choosing the song, use `python tools/bgm.py beat-match <video-analysis.json> <song> --song-start <seconds>` to find the start point.
   - Tested in practice: 64% of the cut points in one trailer fell on beats in the original music; the cut points in two AI dialogue-free shorts had no relation to the beats in the original music. Professional films are not all beat-matched.
 
 ## Five layers (五层); change only the layer the user names
@@ -142,11 +144,10 @@ How to close:
 ```
 
 ### 2. Choose songs: choose by fit
-- If this series already has a fixed sound world (written in the project config): choose 3–5 songs only from that world.
-- For a new series or film type: read `references/02_sound_worlds.md`, look at three or four worlds, and choose 2–3 songs from each.
-- Set the direction first. For each song, write where each of the four layers matches, how many people in this audience recognise it, and how you plan to use it legally; for recognition-first, also write “where it is unexpected” and check it against `references/06_songs_an_audience_recognises.md`.
+- For fit-first, read `references/02_sound_worlds.md` and choose 2–3 songs from each of 3–4 sound worlds. If the project has a fixed sound world, include it among those worlds.
+- For recognition-first, make 8 candidates and check one by one whether this audience recognises them. Filter the candidate pool to 3 songs for the track brief. Across the three, include one song in the other direction. For each song, write where each of the four layers matches, how many people in this audience recognise it, and how you plan to use it legally; for recognition-first, also write “where it is unexpected” and check it against `references/06_songs_an_audience_recognises.md`. Use the empty template at `templates/track_brief.md`.
 - Risks of recognised songs: meme (梗), overuse (check `references/03_association_risks.md`), and copyright (bottom line 1). Record a fallback song at the same time.
-- Do not reuse the same song repeatedly in the same series. Check the used-songs list (用过清单) (`local/用过清单.md`; “do not use it a third time” is a starting value).
+- Do not reuse the same song repeatedly in the same series. Check the used-songs list (用过清单) (the file in `local/` whose name starts with `used` or `用过`; “do not use it a third time” is a starting value).
 - By default, `python tools/bgm.py reactions <title> [artist]` reads only Wikipedia; to read other platforms, first enable the corresponding sources in `sources` (legacy Chinese key: “来源”). Mark disabled sources as `source_off` (Chinese output: “没开”), not as “nobody recognises the song”.
 
 ### 3. Fetch the audio
@@ -175,7 +176,7 @@ By default, use an audio file you have the right to use and put its path in `son
 | **Skip a section of the song** | That section does not fit; or you want the song's own ending to land at the end of the film | Land both ends at the end and beginning of a phrase. Lay automatically makes the join; a rhythmic song also automatically moves the start by a fraction of a second so the beats connect |
 | **Change songs** | The film has two different characters before and after, and one song cannot carry it (a short film usually changes at most once) | Change at a place where the image breathes; end the first song at the end of its own phrase. Crossfade two non-drum songs for 2–3 seconds; if the difference is large or the second song begins with a strong accent, end the first, leave 0.3 seconds, and bring the second in hard. A crossfade needs extra sound before the second song (do not start it at second 0) |
 | **Hit one climax** | The film has a turn, reveal, or decision | Land the song's “opening up” at that moment; use only weak sections before it |
-| **Beat-match** | The film was cut to the beat from the start and the images are locked | After choosing the song by fit, use `python tools/bgm.py beat-match <video-analysis.json> <song>` to find the start; if needed, change speed within 3%. If it says “does not match”, do not force it and do not change songs because of it |
+| **Beat-match** | The film was cut to the beat from the start and the images are locked | After choosing the song by fit, use `python tools/bgm.py beat-match <video-analysis.json> <song> --song-start <seconds>` to find the start; if needed, change speed within 3%. If it says “does not match”, do not force it and do not change songs because of it |
 | **Do not** | A voiceover film spoken throughout; ordinary cuts in a stream-of-consciousness film; no such moment in the film | Manage only fit and restraint |
 
 See `references/05_arrangement_techniques.md` for detailed methods.
@@ -186,7 +187,7 @@ See the cue-sheet format in `references/07_cue_sheet_format.md`.
 - Exit: preferably let the song end by itself; second best is a fade-out at the end of a phrase.
 - Volume: **one fixed volume for each section**, not up and down with every dialogue line. If it must change, change it once and slowly at a scene change (write a “step” (台阶)); after a climax, do not lower it immediately (starting value: 10 seconds; an opinion from one film).
 - If the series has an approved “fullness limit”, write it so self-check can compare against fullness.
-- Without subtitles, lay recognises from the original audio which seconds contain speech and protects them the same way; it may miss quiet speech, so provide subtitles when available.
+- Without subtitles, lay can recognise speech from the original audio and protect those seconds only if the optional PANNs package is installed and both model files are in place. Without them, speech is not protected automatically. It may miss quiet speech, so provide subtitles or `dialogue_windows`; the report will warn you.
 - Read every `warnings` item from lay.
 
 ### 7. Lay, self-check, let a person listen, and keep records
@@ -206,7 +207,7 @@ The self-check has four categories. **Only hard faults count as “not passed”
 | Design | 2, 6, 10 | Check only if done: whether that moment landed, how much it got louder, and how many cut points landed on beats. If not done, do not check it or change the song for it |
 
 - If there is a hard fault, return to the corresponding layer and change it; do not restart the whole process.
-- Let a person listen: send a preview that plays with one click; follow the project config if it has a delivery process. **Do not publish before anyone has listened (bottom line 2).**
+- Let a person listen: send a preview that plays with one click; follow the project config if it has a delivery process. **Do not publish before anyone has listened (bottom line 2). The self-check always has `"approval_required": true` and `"human_approved": false`. Exit code 0 means only that zero hard faults failed; it does not mean the preview can be published. An automated pipeline must check these fields, and only a person may change them to record approval.**
 - Write a rationale (理由书), add it to the used-songs list, and record the user's exact words in the taste profile.
 
 ```
@@ -230,10 +231,11 @@ Risk:      what is uncertain; what cannot be measured; which song is the fallbac
 | `references/05_arrangement_techniques.md` | Entry, exit, empty space, pause, skip, change songs, beat-match, close, and volume | Steps 5 and 6 |
 | `references/06_songs_an_audience_recognises.md` | Eight recognition-first steps, where to check for each audience, and what counts as recognised | Step 2, recognition-first |
 | `references/07_cue_sheet_format.md` | Every cue sheet field, with examples | Step 6 |
+| `templates/track_brief.md` | Empty track brief for the three final songs | Step 2 |
 | `tools/bgm.py` | Unified entry point for English commands | Whenever running a tool |
 | `tools/i18n.py` and `tools/i18n_catalog.json` | Interface language layer and mappings for field names and prompts | When checking language output |
 | `tools/check_i18n.py` | Checks for missing entries in the translation catalog | After changing tool text or fields |
-| `templates/` | Empty templates for taste profile, project config, and used-songs list | First use for a new user |
+| `templates/` | Empty templates for taste profile, project config, used-songs list, and track brief | First use for a new user |
 | `local/` | This user's taste profile, project config, used-songs list, and cases (private, not public) | Step 1 for every film |
 | `UPDATING.md` | What to add during regular updates | Maintenance |
 
@@ -251,3 +253,6 @@ The tools are under `tools/`; run the unified entry from the project root as `py
 | General | `bgm.py` (unified entry point, English commands) | The interface language is set by `BGM_LANG` or `lang` |
 | General | `i18n.py`, `i18n_catalog.json` (language layer and translation catalog) | Sentences missing from the catalog are output in Chinese as-is |
 | Maintenance | `check_i18n.py` (checks for missing catalog entries) | Run it after changing Chinese sentences or fields in the tools |
+| Setup | `demo` (offline run with a generated test film and tone) | Proves the install only; a test tone is not music |
+| Maintenance | `run_tests.py` (every offline suite, on any system) | Offline only: it cannot tell whether a platform API has changed |
+| Maintenance | `check_docs.py` (same sections and tables in the three languages) | Checks shape, not meaning |

@@ -8,25 +8,26 @@
    python3 -m venv .venv && . .venv/bin/activate
    pip install -r requirements.txt
    ```
-2. `ffmpeg`, `ffprobe`, and `yt-dlp` must run directly from the command line (run `-version` / `--version` for each to check).
+   On Windows PowerShell, use `py -m venv .venv; .venv\Scripts\Activate.ps1`.
+2. `ffmpeg` and `ffprobe` must be on `PATH` and run directly from the command line (run `-version` to check). `yt-dlp` is optional and is not installed by default. It is needed only when the `youtube` source is enabled; then install it with `pip install yt-dlp` and make sure it runs directly from the command line.
 3. (Optional) For the speech detection model, see "Speech detection model" below. The tools also run without it.
 4. Check the config: `python tools/bgm.py config`.
 
 Other operating systems and versions have not been tested. Installation from scratch on a clean machine has not been tested either. The versions on the author's machine are listed at the end of `requirements.txt`.
 
 ## Config (machine-specific settings)
-The config file is `~/.config/bgm-director/config.json`; the tools run without it. The keys and environment variables are listed at the start of `tools/配置.py`:
+The config file is `~/.config/bgm-director/config.json`; the tools run without it. For each setting, the environment variable takes precedence over the config file, which takes precedence over the default:
 
-| Key (old Chinese key) | Default | What it controls |
-|---|---|---|
-| `"audio_cache"` (`"音频缓存"`) | `~/.cache/bgm-director/audio` | Where fetched songs are stored |
-| `"reaction_cache"` (`"反应缓存"`) | `~/.cache/bgm-director/reactions` | Where songs already checked (comments from each platform) are recorded. Do not put it in the skill directory or repository |
-| `"model_dir"` (`"模型目录"`) | `~/panns_data` | Speech detection model files |
-| `"allow_download"` (`"允许下载"`) | `false` | Whether songs may actually be downloaded (see "Copyright") |
-| `"reaction_ttl_days"` (`"反应过期天"`) | `180` | Days until a checked song is checked again |
-| `"sources"` (`"来源"`) | `["wikipedia"]` | Reaction sources to use. Other available sources are `netease`, `bilibili`, `youtube`, `melon`, `niconico`, and `knowyourmeme`; `"all"` enables all. Also settable with `BGM_SOURCES`. A disabled source returns `source_off`. |
-| `"contact"` (`"联系方式"`) | — | Your email address or website, included in the User-Agent sent to Wikimedia and LRCLIB; their rules require the program to identify itself and provide contact details. Also settable with `BGM_CONTACT`. |
-| `"lang"` | `"en"` | Interface language: `en` (default), `zh`, or `ja`. Also settable with `BGM_LANG` |
+| Key (old Chinese key) | Environment variable | Default | What it controls |
+|---|---|---|---|
+| `"audio_cache"` (`"音频缓存"`) | `BGM_CACHE_DIR` | `~/.cache/bgm-director/audio` | Where fetched songs are stored |
+| `"reaction_cache"` (`"反应缓存"`) | `BGM_REACTION_DIR` | `~/.cache/bgm-director/reactions` | Where songs already checked (comments from each platform) are recorded. Do not put it in the skill directory or repository |
+| `"model_dir"` (`"模型目录"`) | `BGM_PANNS_DIR` | `~/panns_data` | Speech detection model files |
+| `"allow_download"` (`"允许下载"`) | `BGM_ALLOW_DOWNLOAD` | `false` | Whether songs may actually be downloaded (see "Copyright") |
+| `"reaction_ttl_days"` (`"反应过期天"`) | `BGM_REACTION_TTL_DAYS` | `180` | Days until a checked song is checked again |
+| `"sources"` (`"来源"`) | `BGM_SOURCES` | `["wikipedia"]` | Reaction sources. Name each enabled source: `netease`, `bilibili`, `youtube`, `melon`, `niconico`, `knowyourmeme`, or `wikipedia`. There is no "all" option. A disabled source returns `source_off`. |
+| `"contact"` (`"联系方式"`) | `BGM_CONTACT` | (empty) | Optional contact details. The User-Agent sent to Wikimedia and LRCLIB includes the project URL; when `contact` is set, it also includes your contact details. |
+| `"lang"` | `BGM_LANG` | `"en"` | Interface language: `en` (default), `zh`, or `ja`. |
 
 Enabling a source whose terms prohibit access or are unclear is the user's own decision and responsibility. A source not read does not mean that no one recognises the song; the rationale must state accurately that this source was not read.
 
@@ -50,6 +51,9 @@ Enabling a source whose terms prohibit access or are unclear is the user's own d
 | `python tools/bgm.py <command>` | `bgm.py` | Unified entry point; commands use English names | Runs the selected tool |
 | `i18n.py` and `i18n_catalog.json` | — | Interface language layer; field names, values, and prompts follow `tools/i18n_catalog.json` | English, Chinese, or Japanese interface |
 | `python tools/check_i18n.py` | `check_i18n.py` | Checks which tool text or fields are missing from the translation catalog | Prints missing entries |
+| `python tools/bgm.py demo [folder]` | `demo` | Offline: uses ffmpeg to make a 12-second test film and test tone, writes an English-field cue sheet, analyzes the tone, lays it, and self-checks it. Proves only that the install works | Files stay in the folder; if omitted, a temporary folder is created |
+| `python tools/run_tests.py` | `run_tests.py` | Runs every `tools/test_*.py` suite on any system; exits nonzero if any suite fails | Offline test suites |
+| `python tools/check_docs.py` | `check_docs.py` | Checks whether each section in the three language versions has the same number of table rows | Prints mismatches, if any |
 
 The cue sheet format and the meaning of every field are documented in `references/07_cue_sheet_format.md`.
 
@@ -57,25 +61,17 @@ The cue sheet format and the meaning of every field are documented in `reference
 ```bash
 cd <skill-directory>
 python tools/bgm.py analyze-video 片.mp4 [--subs 片.srt]
-python tools/bgm.py reactions "Song title" "Artist" --audience zh      # For each recognition-first (流量向) candidate
+python tools/bgm.py reactions "Song title" "Artist" --audience <audience-language> # Example: --audience en
 python tools/bgm.py fetch "Song title" "Artist" --original-duration 153 # No need to fetch audio already on hand
 python tools/bgm.py analyze-track <audio>
 python tools/bgm.py find-repeats <audio> <second-to-align>       # When needed
 python tools/bgm.py beat-match <video-analysis.json> <audio> --song-start 12.4 # Only if the film was already cut to a beat
 python tools/bgm.py preview cue_sheet.json
 ```
-The result is a preview (试听片). Do not publish until a person has listened from start to finish and approved it.
+The result is a preview (试听片). Do not publish until a person has listened from start to finish and approved it. The self-check always has `"approval_required": true` and `"human_approved": false`. Exit code 0 means only that zero hard faults failed; it does not mean the preview can be published. An automated pipeline must check these fields, and only a person may change them to record approval.
 
 ## Minimal example (no network or model needed)
-```bash
-cd <skill-directory>
-ffmpeg -f lavfi -i testsrc=d=12:s=320x240 -f lavfi -i anullsrc -shortest /tmp/片.mp4
-ffmpeg -f lavfi -i "sine=f=220:d=40" /tmp/歌.wav
-python tools/bgm.py analyze-track /tmp/歌.wav
-echo '{"film": "/tmp/片.mp4", "song": "/tmp/歌.wav", "film_type": "no_dialogue", "segments": [{"film_start": 0, "film_end": 12, "song_start": 5}], "out": "/tmp/试听.mp4"}' > /tmp/单.json
-python tools/bgm.py preview /tmp/单.json
-```
-When it finishes, it prints the eleven self-check items and "release status: awaiting a human listen (待人听)".
+`python tools/bgm.py demo [folder]` uses ffmpeg to generate a 12-second test film and a test tone, writes a cue sheet with English fields, analyzes the tone, lays it under the film, and self-checks it. It uses no network, model, or real music. Files stay in the given folder; if you omit it, the tool creates a temporary folder. This proves only that the install works.
 
 ## Speech detection model (optional)
 Without subtitles, the lay tool uses PANNs to detect "which seconds contain speech" in the original audio; the track analysis tool uses it to estimate vocals. It needs:
@@ -84,11 +80,11 @@ Without subtitles, the lay tool uses PANNs to detect "which seconds contain spee
 If the package is not installed or a file is missing, the tools state which file is missing and where it belongs. The lay tool then stops automatically protecting dialogue lines (台词): **for films with speech, supply subtitles or dialogue windows (`dialogue_windows`) yourself**. The report will warn you.
 
 ## Self-tests
-```bash
-cd tools
-for t in test_*.py; do python -B "$t"; done
-```
-Five suites and more than forty checks, all offline (platform responses are faked). Only a real check of a song can show whether platform APIs have changed. Run one for each platform every quarter (`UPDATING.md`).
+`python tools/run_tests.py` runs every `tools/test_*.py` suite on any system. It exits nonzero if any suite fails.
+
+`python tools/check_i18n.py` checks which entries are missing from the translation catalog.
+
+`python tools/check_docs.py` checks whether every section in the three language versions has the same number of table rows.
 
 ## Rules for reading platforms
 - Read public pages only. Do not log in or use any account. Leave an interval between requests. If a source returns 403, 429, or a verification page, do not touch it again in that run. Do not change disguise or bypass it.
@@ -98,7 +94,7 @@ Five suites and more than forty checks, all offline (platform responses are fake
 
 | Platform | What the tool does | What the terms / robots.txt say | Default |
 |---|---|---|---|
-| Wikipedia / Wikimedia | Reads articles and page views through the official API | The official API is public; using it by the rules does not require prior permission. Rules: identify yourself in the User-Agent and include contact details, do not make concurrent requests, and follow Retry-After on 429 | **On** |
+| Wikipedia / Wikimedia | Reads articles and page views through the official API | The official API is publicly provided, with published use rules: identify yourself in the User-Agent and include contact details, do not make concurrent requests, and follow Retry-After on 429 | **On** |
 | LRCLIB | Calls the public API for timed lyrics | The official documentation provides an open API with no key. It requires a self-identifying program name, request intervals, and following Retry-After on 429. It does not address copyright in the lyrics themselves | **On** (`lyrics` command) |
 | YouTube | Searches for songs, reads top comments, and downloads audio through yt-dlp | The Terms of Service (2023-12-15 version) prohibit automated access to the service (except public search engines following robots.txt, or with prior written permission from YouTube); they prohibit downloading content unless the service explicitly provides that option or prior written permission has been obtained from YouTube and the rights holder. robots.txt disallows `/results` and `/comment` for all programs. The official YouTube Data API can read search results and public comments (key required; data may be stored for up to 30 days); this tool does not use it | Off |
 | Bilibili | Requests the search API | The terms prohibit using bots, crawlers, or scripts to obtain data without written consent; robots.txt for `api.bilibili.com` and `search.bilibili.com` disallows `/` for all programs | Off |
@@ -109,8 +105,18 @@ Five suites and more than forty checks, all offline (platform responses are fake
 
 This table reports what the terms say; it is not legal advice. Terms can change; this was read on 2026-11-30. Enabling a source that is off by default, or whose terms are unclear or prohibitive, is the user's own decision and responsibility.
 
+Pages read:
+- Wikimedia: <https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy/en>, <https://www.mediawiki.org/wiki/API:Etiquette/en>, <https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_API_Usage_Guidelines>, <https://en.wikipedia.org/robots.txt>
+- LRCLIB: <https://lrclib.net/docs.txt>, <https://github.com/tranxuanthang/lrclib>
+- YouTube: <https://www.youtube.com/t/terms>, <https://www.youtube.com/robots.txt>, <https://developers.google.com/youtube/terms/api-services-terms-of-service>
+- Bilibili: <https://www.bilibili.com/blackboard/protocal/licence.html>, <https://api.bilibili.com/robots.txt>, <https://search.bilibili.com/robots.txt>
+- Know Your Meme: <https://knowyourmeme.com/terms-of-service>, <https://knowyourmeme.com/robots.txt>
+- Melon: <https://www.melon.com/robots.txt>, <https://cmt.melon.com/robots.txt>, <https://info.melon.com/terms/web/terms1_1.html>
+- NetEase Cloud Music: <https://music.163.com/robots.txt>, <https://music.163.com/html/web2/service.html> (older terms page; the current terms body was not read)
+- Nico Nico Pedia: <https://dic.nicovideo.jp/robots.txt> (the site's rules body was not read)
+
 ## Language
-The interface language is set by `BGM_LANG` or `lang` in the config: `en` (default), `zh`, or `ja`. The unified entry point is `python tools/bgm.py <command>`; `--lang ja` is also available. The original Chinese script files, such as `铺片.py`, also remain directly runnable. JSON fields accept English names and old Chinese names, including a mix. The program internals always use Chinese. Output follows the interface language: in `zh`, fields and prompts are Chinese as before; in `en` and `ja`, field names and values are English and prompts are English or Japanese. Sentences missing from `tools/i18n_catalog.json` are output in Chinese as-is. The catalog contains 392 field names, values, and prompt templates. After changing a field or a Chinese sentence, run `python tools/check_i18n.py` to see what is missing. If `--audience` is omitted, it defaults to the audience for the interface language.
+The interface language is set by `BGM_LANG` or `lang` in the config: `en` (default), `zh`, or `ja`. The unified entry point is `python tools/bgm.py <command>`; `--lang ja` is also available. The original Chinese script files, such as `铺片.py`, also remain directly runnable. JSON fields accept English names and old Chinese names, including a mix. The program internals always use Chinese. In `zh`, fields and prompts are Chinese as before; in `en` and `ja`, field names, values, commands, and help are English or Japanese. In the self-check, about six in ten explanatory sentences on the author's test films were translated as complete sentences; the rest were output in Chinese as-is, not half translated. Output file suffixes remain Chinese: `.自查单.json`, `.铺片报告.json`, `.量.json`, and `.音乐轨.wav`. Sentences missing from `tools/i18n_catalog.json` are output in Chinese as-is. After changing a field or a Chinese sentence, run `python tools/check_i18n.py` to see what is missing. `--audience` means who the video is for, not the interface language; if omitted, it defaults to the interface language. For example, use `--audience en` for an English-speaking audience.
 
 ## What has been tested (as it is)
 - Lay and self-check have run on about forty films (all three film types); fewer than ten were listened to and commented on by a person.

@@ -398,7 +398,9 @@
 "梗百科": "knowyourmeme",
 "没开": "source_off",
 "联系方式": "contact",
-"为什么": "why"
+"为什么": "why",
+"需要人批准": "approval_required",
+"有人批准过": "human_approved"
 },
 "values": {
 "去": "mute",
@@ -514,12 +516,26 @@
 "从歌",
 "到歌",
 "音乐轨",
-"设计",
-"说明",
-"搭配",
 "最重要一刻",
 "联系方式",
-"台词"
+"台词",
+"为什么",
+"方向"
+],
+"enum_keys": [
+"片型",
+"片型_估",
+"原声",
+"让位方式",
+"状态",
+"类",
+"最强的重复段_类",
+"观众",
+"混音方式",
+"片型来源",
+"台词来源",
+"哪国话",
+"台词和音乐的差怎么量的"
 ],
 "skip": [
 "(?:まだ記事が作成されていません|この記事は存在しません)",
@@ -925,175 +941,175 @@
 },
 {
 "f": "取反应.py",
-"l": 271,
+"l": 272,
 "zh": "维基接口返回网页，本次停读",
 "en": "Wikipedia API returned a web page; stopped reading it for this request",
 "ja": "Wikipedia API がウェブページを返したため、今回の読み取りを停止した"
 },
 {
 "f": "取反应.py",
-"l": 273,
+"l": 274,
 "zh": "维基接口报错：{0}",
 "en": "Wikipedia API error: {0}",
 "ja": "Wikipedia API エラー: {0}"
 },
 {
 "f": "取反应.py",
-"l": 283,
+"l": 284,
 "zh": "浏览量接口缺少月份记录",
 "en": "The pageview API is missing monthly records",
 "ja": "ページビュー API に月別記録がない"
 },
 {
 "f": "取反应.py",
-"l": 299,
+"l": 300,
 "zh": "{0} 维基搜不到这首歌：说这种话的人没给它写条目",
 "en": "This song was not found on {0} Wikipedia: no article was written in that language",
 "ja": "{0} Wikipedia にこの曲が見つからない。この言語では記事が作られていない"
 },
 {
 "f": "取反应.py",
-"l": 303,
+"l": 304,
 "zh": "{0} 维基没有这个条目",
 "en": "This article does not exist on {0} Wikipedia",
 "ja": "{0} Wikipedia にこの記事はない"
 },
 {
 "f": "取反应.py",
-"l": 307,
+"l": 308,
 "zh": "搜到的条目名字不像这首歌本身（可能是歌手、专辑的条目，或这种语言没有这首歌的条目）：下面的浏览量不能当这首歌的。",
 "en": "The result title does not look like the song itself (it may be an article about the artist or album, or this language may have no article for the song). The pageviews below cannot be attributed to the song.",
 "ja": "検索結果のタイトルが曲そのものを指していないようだ（アーティストやアルバムの記事、またはこの言語に曲の記事がない可能性がある）。以下のページビューを曲のものとして扱えない。"
 },
 {
 "f": "取反应.py",
-"l": 326,
+"l": 327,
 "zh": "{0} 第{1}",
 "en": "{0}, section {1}",
 "ja": "{0} 第{1}節"
 },
 {
 "f": "取反应.py",
-"l": 354,
+"l": 355,
 "zh": "Melon 搜索页缺少结果标记",
 "en": "Melon search page is missing its results marker",
 "ja": "Melon の検索ページに結果マーカーがない"
 },
 {
 "f": "取反应.py",
-"l": 355,
+"l": 356,
 "zh": "Melon 搜不到",
 "en": "No results on Melon",
 "ja": "Melon で見つからない"
 },
 {
 "f": "取反应.py",
-"l": 358,
+"l": 359,
 "zh": "Melon 详情页缺少歌名或歌手",
 "en": "Melon details page is missing the title or artist",
 "ja": "Melon の詳細ページに曲名またはアーティスト名がない"
 },
 {
 "f": "取反应.py",
-"l": 365,
+"l": 366,
 "zh": "Melon 接口报错 {0} {1} {2}",
 "en": "Melon API error {0} {1} {2}",
 "ja": "Melon API エラー {0} {1} {2}"
 },
 {
 "f": "取反应.py",
-"l": 382,
+"l": 383,
 "zh": "ニコニコ大百科没有这个词条",
 "en": "No such entry in Niconico Encyclopedia",
 "ja": "ニコニコ大百科に該当する項目がない"
 },
 {
 "f": "取反应.py",
-"l": 384,
+"l": 385,
 "zh": "ニコニコ大百科缺少词条正文标记",
 "en": "Niconico Encyclopedia entry is missing its body marker",
 "ja": "ニコニコ大百科の記事本文マーカーがない"
 },
 {
 "f": "取反应.py",
-"l": 388,
+"l": 389,
 "zh": "ニコニコ大百科没有这个词条",
 "en": "No such entry in Niconico Encyclopedia",
 "ja": "ニコニコ大百科に該当する項目がない"
 },
 {
 "f": "取反应.py",
-"l": 405,
+"l": 406,
 "zh": "Know Your Meme 搜索页缺少结果标记",
 "en": "Know Your Meme search page is missing its results marker",
 "ja": "Know Your Meme の検索ページに結果マーカーがない"
 },
 {
 "f": "取反应.py",
-"l": 406,
+"l": 407,
 "zh": "Know Your Meme 没有名字对得上的条目",
 "en": "Know Your Meme has no entry with a matching name",
 "ja": "Know Your Meme に名前が一致する項目がない"
 },
 {
 "f": "取反应.py",
-"l": 410,
+"l": 411,
 "zh": "Know Your Meme 详情页缺少 About 标记",
 "en": "Know Your Meme details page is missing the About marker",
 "ja": "Know Your Meme の詳細ページに About マーカーがない"
 },
 {
 "f": "取反应.py",
-"l": 420,
+"l": 421,
 "zh": "英文维基参照：公认认得的 11 首（Bohemian Rhapsody、Sweet Caroline、Eye of the Tiger…）15 万–64 万；耳朵认得但叫不出名的器乐主题（Yakety Sax、碟中谍主题、洛奇主题）5 万–6 万；小众的 0.3 万–0.8 万。",
 "en": "English Wikipedia reference: 11 widely recognised songs (Bohemian Rhapsody, Sweet Caroline, Eye of the Tiger…) at 150,000–640,000; instrumental themes people recognise but cannot name (Yakety Sax, Mission: Impossible theme, Rocky theme) at 50,000–60,000; niche songs at 3,000–8,000.",
 "ja": "英語版 Wikipedia の参考値：広く知られる11曲（Bohemian Rhapsody、Sweet Caroline、Eye of the Tiger…）は15万～64万、曲名はわからなくても耳なじみのあるインスト曲（Yakety Sax、ミッション：インポッシブルのテーマ、ロッキーのテーマ）は5万～6万、ニッチな曲は0.3万～0.8万。"
 },
 {
 "f": "取反应.py",
-"l": 421,
+"l": 422,
 "zh": "日文维基参照：公认认得的 10 首（上を向いて歩こう、残酷な天使のテーゼ、ルパン三世のテーマ…）4.4 万–12.4 万；在日本也有名的外国歌（Seven Nation Army、Sweet Caroline）1.5 万上下。",
 "en": "Japanese Wikipedia reference: 10 widely recognised songs (上を向いて歩こう, 残酷な天使のテーゼ, ルパン三世のテーマ…) at 44,000–124,000; foreign songs also known in Japan (Seven Nation Army, Sweet Caroline) around 15,000.",
 "ja": "日本語版 Wikipedia の参考値：広く知られる10曲（上を向いて歩こう、残酷な天使のテーゼ、ルパン三世のテーマ…）は4.4万～12.4万、日本でも知られる外国曲（Seven Nation Army、Sweet Caroline）は約1.5万。"
 },
 {
 "f": "取反应.py",
-"l": 422,
+"l": 423,
 "zh": "西班牙文维基参照：公认认得的 5 首（Despacito、Bésame mucho、La bamba…）1.9 万–5.2 万；Sweet Caroline 1.6 万；Yakety Sax 0.2 万。",
 "en": "Spanish Wikipedia reference: 5 widely recognised songs (Despacito, Bésame mucho, La bamba…) at 19,000–52,000; Sweet Caroline at 16,000; Yakety Sax at 2,000.",
 "ja": "スペイン語版 Wikipedia の参考値：広く知られる5曲（Despacito、Bésame mucho、La bamba…）は1.9万～5.2万、Sweet Caroline は1.6万、Yakety Sax は0.2万。"
 },
 {
 "f": "取反应.py",
-"l": 423,
+"l": 424,
 "zh": "韩文维基没什么人用（강남스타일 一年才 5400 次、아리랑 1.8 万），这个数在韩文里分不出认得不认得，别用它下结论。",
 "en": "Korean Wikipedia gets little use (강남스타일 has only 5,400 views a year; 아리랑 18,000). These numbers cannot distinguish recognition in Korean; do not draw conclusions from them.",
 "ja": "韓国語版 Wikipedia はあまり使われていない（강남스타일 は年間5,400回、아리랑 は1.8万回）。韓国語ではこの数値から認知度を判別できないため、結論に使わない。"
 },
 {
 "f": "取反应.py",
-"l": 463,
+"l": 464,
 "zh": "这个地区没有认证和榜单记录（不等于没人认得）",
 "en": "This region has no certification or chart records (that does not mean nobody recognises the song)",
 "ja": "この地域に認定やチャートの記録がない（誰も曲を知っていないという意味ではない）"
 },
 {
 "f": "取反应.py",
-"l": 488,
+"l": 489,
 "zh": "缓存不是对象",
 "en": "Cache is not an object",
 "ja": "キャッシュがオブジェクトではない"
 },
 {
 "f": "取反应.py",
-"l": 574,
+"l": 575,
 "zh": "本次请求失败",
 "en": "This request failed",
 "ja": "今回のリクエストに失敗した"
 },
 {
 "f": "取反应.py",
-"l": 575,
+"l": 576,
 "zh": "B 站本次停读：{0}",
 "en": "Stopped reading Bilibili for this run: {0}",
 "ja": "今回の Bilibili の読み取りを停止した: {0}"
@@ -1101,244 +1117,258 @@
 {
 "f": "取反应.py",
 "l": 622,
+"zh": "这群观众怎么叫这首歌（外号、译名）；搜的时候用它",
+"en": "What this audience calls the song (nickname, translated title); used when searching",
+"ja": "この観客層での曲の呼び方（通称、訳題）。検索に使う"
+},
+{
+"f": "取反应.py",
+"l": 622,
+"zh": "把结果另存成一份 JSON",
+"en": "Also save the result as a JSON file",
+"ja": "結果を JSON ファイルにも保存する"
+},
+{
+"f": "取反应.py",
+"l": 623,
 "zh": "读过也再上网读一次（上次取错了条目、换了叫法时用）",
 "en": "Fetch again even if already read (use if the wrong entry was selected or the name has changed)",
 "ja": "取得済みでも再取得する（前回違う項目を取得した場合や呼び名を変えた場合に使う）"
 },
 {
 "f": "取反应.py",
-"l": 623,
-"zh": "这条片给谁看：中文（默认，读网易云和 B 站）／英文、日文、韩文…或维基语言代码（读 YouTube 热评和那种语言的维基）",
-"en": "Who is this film for: Chinese (default; reads NetEase and Bilibili), English, Japanese, Korean, etc., or a Wikipedia language code (reads YouTube top comments and that language’s Wikipedia)",
-"ja": "この映像の視聴者：中国語（既定。NetEase と Bilibili を読む）、英語・日本語・韓国語など、または Wikipedia の言語コード（YouTube の人気コメントと該当言語の Wikipedia を読む）"
+"l": 624,
+"zh": "这条片给谁看：中文／英文、日文、韩文…或语言代码（zh、en、ja、ko…）。不写时等于界面语言。读哪些平台看配置里开了哪些来源",
+"en": "Who the film is for: Chinese, English, Japanese, Korean ... or a language code (zh, en, ja, ko ...). Defaults to the interface language. Which platforms are read depends on the sources enabled in the config",
+"ja": "この映像を誰に見せるか：中国語、英語、日本語、韓国語…または言語コード（zh、en、ja、ko…）。省略時は画面表示の言語と同じ。どのプラットフォームを読むかは設定で有効にしたソースによる"
 },
 {
 "f": "取反应.py",
-"l": 624,
+"l": 625,
 "zh": "从已有认证、榜单中单列这个地区的记录，可填中文或英文国名",
 "en": "Show records for this region from existing certifications and charts. Enter the country name in Chinese or English.",
 "ja": "既存の認定・チャートからこの地域の記録を絞り込む。国名は中国語または英語で入力する"
 },
 {
 "f": "取反应.py",
-"l": 629,
+"l": 630,
 "zh": "读过的，没上网（{0} 读的）",
 "en": "Already read; not fetched online (read on {0})",
 "ja": "取得済み。今回はネットに接続していない（{0} に取得）"
 },
 {
 "f": "取反应.py",
-"l": 629,
+"l": 630,
 "zh": "刚上网读的{0}",
 "en": "Just fetched online{0}",
 "ja": "オンラインで取得した{0}"
 },
 {
 "f": "取反应.py",
-"l": 632,
+"l": 633,
 "zh": "这个地区的认证和榜单（{0}）",
 "en": "Certifications and charts for this region ({0})",
 "ja": "この地域の認定とチャート（{0}）"
 },
 {
 "f": "取反应.py",
-"l": 638,
+"l": 639,
 "zh": "⚠ {0} 重读失败，沿用 {1} 的过期记录。",
 "en": "⚠ Refresh failed for {0}; using its expired record from {1}.",
 "ja": "⚠ {0} の再取得に失敗したため、{1} の期限切れ記録を使う。"
 },
 {
 "f": "取反应.py",
-"l": 639,
+"l": 640,
 "zh": "{0} 没取成，本次未缓存。",
 "en": "{0} could not be fetched; this run was not cached.",
 "ja": "{0} を取得できなかった。今回はキャッシュしない。"
 },
 {
 "f": "取反应.py",
-"l": 640,
+"l": 641,
 "zh": "{0} 没开。",
 "en": "{0} is off.",
 "ja": "{0} は無効。"
 },
 {
 "f": "取反应.py",
-"l": 644,
+"l": 645,
 "zh": "  点赞最多的 {0} 条里各种话各几条：",
 "en": "  Language counts among the {0} most-liked comments:",
 "ja": "  いいね数上位 {0} 件の言語別コメント数："
 },
 {
 "f": "取反应.py",
-"l": 646,
+"l": 647,
 "zh": "  {0} 赞  {1}",
 "en": "  {0} likes {1}",
 "ja": "  {0} いいね  {1}"
 },
 {
 "f": "取反应.py",
-"l": 647,
+"l": 648,
 "zh": "  （{0}）{1} 赞  {2}",
 "en": "  ({0}) {1} likes {2}",
 "ja": "  （{0}）{1} いいね  {2}"
 },
 {
 "f": "取反应.py",
-"l": 648,
+"l": 649,
 "zh": "维基（{0}）：",
 "en": "Wikipedia ({0}):",
 "ja": "Wikipedia（{0}）："
 },
 {
 "f": "取反应.py",
-"l": 648,
+"l": 649,
 "zh": "｜搜到",
 "en": "| Found",
 "ja": "｜見つかった記事"
 },
 {
 "f": "取反应.py",
-"l": 649,
+"l": 650,
 "zh": "  近 12 个月浏览量：",
 "en": "  Pageviews in the last 12 months:",
 "ja": "  過去 12 か月のページビュー："
 },
 {
 "f": "取反应.py",
-"l": 649,
+"l": 650,
 "zh": "｜英文维基：",
 "en": "| English Wikipedia:",
 "ja": "｜英語版 Wikipedia："
 },
 {
 "f": "取反应.py",
-"l": 649,
+"l": 650,
 "zh": "｜多少种语言有条目：",
 "en": "| Languages with an article:",
 "ja": "｜記事がある言語数："
 },
 {
 "f": "取反应.py",
-"l": 651,
+"l": 652,
 "zh": "这种语言没有量过参照：浏览量只能拿同一种语言里你确定大家都认得的两三首歌现量一下来比（python 取反应.py 那首歌 --观众 同一种）。",
 "en": "No reference has been measured for this language. Compare pageviews only with two or three songs in the same language that you know people recognise (python tools/bgm.py reactions \"that song\" --audience same-language).",
 "ja": "この言語の比較基準はまだ測定されていない。ページビューは、同じ言語で誰もが知っていると確信できる2、3曲を実測して比べる（python tools/bgm.py reactions \"曲名\" --audience 同じ言語）。"
 },
 {
 "f": "取反应.py",
-"l": 652,
+"l": 653,
 "zh": "  各国销量认证：",
 "en": "  Certifications by country:",
 "ja": "  国別の販売認定："
 },
 {
 "f": "取反应.py",
-"l": 653,
+"l": 654,
 "zh": "  各国榜单最高位：",
 "en": "  Highest chart position by country:",
 "ja": "  国別チャート最高位："
 },
 {
 "f": "取反应.py",
-"l": 654,
+"l": 655,
 "zh": "  开头：",
 "en": "  Lead:",
 "ja": "  冒頭："
 },
 {
 "f": "取反应.py",
-"l": 658,
+"l": 659,
 "zh": "｜留言 {0}",
 "en": "| Comments {0}",
 "ja": "｜コメント {0}"
 },
 {
 "f": "取反应.py",
-"l": 659,
+"l": 660,
 "zh": "  {0} 赞 {1}  {2}",
 "en": "  {0} 赞 {1} {2}",
 "ja": "  {0} 赞 {1}  {2}"
 },
 {
 "f": "取反应.py",
-"l": 663,
+"l": 664,
 "zh": "网易云：",
 "en": "N",
 "ja": "e"
 },
 {
 "f": "取反应.py",
-"l": 663,
+"l": 664,
 "zh": "｜评论",
 "en": "| Comments",
 "ja": "｜コメント数"
 },
 {
 "f": "取反应.py",
-"l": 664,
+"l": 665,
 "zh": "歌名歌手都对上",
 "en": "Title and artist match",
 "ja": "曲名とアーティストが一致"
 },
 {
 "f": "取反应.py",
-"l": 665,
+"l": 666,
 "zh": "⚠ 程序比字面，歌名歌手没全对上（译名、原文名不同也会这样）：先看上面「取的是」那一行是不是你要的那首。是，就照常用；不是，这份热评别当证据，换 --叫法 加 --重读。",
 "en": "⚠ The program compares literal text, and the title and artist did not fully match (translations and original names can differ). Check whether the “selected” line above is the song you want. If yes, use it as usual. If not, do not treat these comments as evidence; try --aka with --refresh.",
 "ja": "⚠ プログラムは文字列を比較しており、曲名とアーティスト名が完全には一致しなかった（訳名と原題が異なる場合もある）。上の「取得した項目」が目的の曲か確認する。一致していればそのまま使う。違う場合、この人気コメントを根拠にせず、--aka と --refresh で再取得する。"
 },
 {
 "f": "取反应.py",
-"l": 666,
+"l": 667,
 "zh": "  {0} 赞  {1}",
 "en": "  {0} likes {1}",
 "ja": "  {0} いいね  {1}"
 },
 {
 "f": "取反应.py",
-"l": 669,
+"l": 670,
 "zh": "维基（{0}）：",
 "en": "Wikipedia ({0}):",
 "ja": "Wikipedia（{0}）："
 },
 {
 "f": "取反应.py",
-"l": 669,
+"l": 670,
 "zh": "｜搜到",
 "en": "| Found",
 "ja": "｜見つかった記事"
 },
 {
 "f": "取反应.py",
-"l": 670,
+"l": 671,
 "zh": "  近 12 个月浏览量：",
 "en": "  Pageviews in the last 12 months:",
 "ja": "  過去 12 か月のページビュー："
 },
 {
 "f": "取反应.py",
-"l": 670,
+"l": 671,
 "zh": "｜多少种语言有条目：",
 "en": "| Languages with an article:",
 "ja": "｜記事がある言語数："
 },
 {
 "f": "取反应.py",
-"l": 671,
+"l": 672,
 "zh": "  开头：",
 "en": "  Lead:",
 "ja": "  冒頭："
 },
 {
 "f": "取反应.py",
-"l": 673,
+"l": 674,
 "zh": "B 站搜：",
 "en": "Bilibili search:",
 "ja": "Bilibili 検索："
 },
 {
 "f": "取反应.py",
-"l": 674,
+"l": 675,
 "zh": "  {0} 播放 {1}  {2}",
 "en": "  {0} views {1} {2}",
 "ja": "  {0} 回再生 {1}  {2}"
@@ -1419,6 +1449,13 @@
 "zh": "人声进来的地方和歌词库只差 {0} 秒，未建议偏移",
 "en": "The vocal entry differs from the lyrics database by only {0} seconds; no offset is suggested",
 "ja": "歌声の入りと歌詞データベースとの差はわずか {0} 秒。オフセットは提案しない"
+},
+{
+"f": "取歌词.py",
+"l": 88,
+"zh": "只列出含这个词的歌词行",
+"en": "List only the lyric lines containing this text",
+"ja": "この語を含む歌詞行だけを表示する"
 },
 {
 "f": "取歌词.py",
@@ -1625,6 +1662,27 @@
 },
 {
 "f": "取音频.py",
+"l": 278,
+"zh": "要哪个版本，可以写多次（伴奏、钢琴、现场……）",
+"en": "Which version you want; may be given more than once (instrumental, piano, live ...)",
+"ja": "欲しいバージョン。複数回指定できる（インスト、ピアノ、ライブ…）"
+},
+{
+"f": "取音频.py",
+"l": 278,
+"zh": "只列出候选，不下载",
+"en": "List the candidates only; do not download",
+"ja": "候補を表示するだけで、ダウンロードしない"
+},
+{
+"f": "取音频.py",
+"l": 278,
+"zh": "搜几条候选来比",
+"en": "How many candidates to fetch and compare",
+"ja": "比較する候補の数"
+},
+{
+"f": "取音频.py",
 "l": 279,
 "zh": "另给一行搜索词（作者的罗马字、专辑名），作者写的是汉字时很有用",
 "en": "Add a separate search query (artist’s romanized name or album title); useful when the artist is written in Chinese characters",
@@ -1731,9 +1789,23 @@
 {
 "f": "对拍.py",
 "l": 88,
+"zh": "只看片子从第几秒起的这一段",
+"en": "Only consider the film from this second",
+"ja": "映像のこの秒以降だけを対象にする"
+},
+{
+"f": "对拍.py",
+"l": 88,
 "zh": "--片止",
 "en": "--film-end",
 "ja": "--film-end"
+},
+{
+"f": "对拍.py",
+"l": 88,
+"zh": "只看片子到第几秒为止的这一段",
+"en": "Only consider the film up to this second",
+"ja": "映像のこの秒までだけを対象にする"
 },
 {
 "f": "对拍.py",
@@ -1745,9 +1817,23 @@
 {
 "f": "对拍.py",
 "l": 89,
+"zh": "想从歌的哪一秒起（先按乐句定一个大概的）",
+"en": "Where in the song you want to start, in seconds (pick roughly by phrase first)",
+"ja": "曲のどの秒から始めたいか（まずフレーズで大まかに決める）"
+},
+{
+"f": "对拍.py",
+"l": 89,
 "zh": "--找",
 "en": "--search",
 "ja": "--search"
+},
+{
+"f": "对拍.py",
+"l": 89,
+"zh": "在这个起点前后各找几秒（默认 2；范围越大越容易蒙对，别放太大）",
+"en": "Seconds to search either side of that start (default 2; a wider range matches by luck more easily, so keep it small)",
+"ja": "その開始点の前後を何秒探すか（既定 2。広げるほど偶然合いやすいので大きくしない）"
 },
 {
 "f": "对拍.py",
@@ -1759,9 +1845,23 @@
 {
 "f": "对拍.py",
 "l": 90,
+"zh": "最多变速百分之几（默认 0＝不变速；3 以内放心，超过 5 容易听出来）",
+"en": "Largest speed change allowed, in percent (default 0 = none; up to 3 is safe, above 5 is easy to hear)",
+"ja": "許容する速度変更の上限（％）。既定 0＝変更なし。3 までは安全、5 を超えると聞き取られやすい"
+},
+{
+"f": "对拍.py",
+"l": 90,
 "zh": "--早",
 "en": "--early",
 "ja": "--early"
+},
+{
+"f": "对拍.py",
+"l": 90,
+"zh": "切点比拍子早多少秒以内算落上（默认 0.12）",
+"en": "A cut this many seconds before a beat still counts as on it (default 0.12)",
+"ja": "カットが拍より何秒早いまでを合ったとみなすか（既定 0.12）"
 },
 {
 "f": "对拍.py",
@@ -1773,9 +1873,23 @@
 {
 "f": "对拍.py",
 "l": 90,
+"zh": "切点比拍子晚多少秒以内算落上（默认 0.04）",
+"en": "A cut this many seconds after a beat still counts as on it (default 0.04)",
+"ja": "カットが拍より何秒遅いまでを合ったとみなすか（既定 0.04）"
+},
+{
+"f": "对拍.py",
+"l": 90,
 "zh": "--算渐变",
 "en": "--with-dissolves",
 "ja": "--with-dissolves"
+},
+{
+"f": "对拍.py",
+"l": 90,
+"zh": "渐变转场也算切点",
+"en": "Count dissolves as cut points too",
+"ja": "ディゾルブもカット点として数える"
 },
 {
 "f": "对拍.py",
@@ -1815,9 +1929,23 @@
 {
 "f": "找重复.py",
 "l": 38,
+"zh": "拿多长的一段去比，单位秒（默认 6）",
+"en": "Length of the passage to compare, in seconds (default 6)",
+"ja": "比較する区間の長さ（秒、既定 6）"
+},
+{
+"f": "找重复.py",
+"l": 38,
 "zh": "--门",
 "en": "--threshold",
 "ja": "--threshold"
+},
+{
+"f": "找重复.py",
+"l": 38,
+"zh": "像到多少才算同一段，0 到 1（默认 0.8）",
+"en": "How similar counts as the same passage, 0 to 1 (default 0.8)",
+"ja": "どの程度似ていれば同じ区間とみなすか（0〜1、既定 0.8）"
 },
 {
 "f": "找重复.py",
@@ -2528,112 +2656,112 @@
 },
 {
 "f": "自查.py",
-"l": 336,
+"l": 338,
 "zh": "对上  ",
 "en": "Aligned  ",
 "ja": "一致  "
 },
 {
 "f": "自查.py",
-"l": 336,
+"l": 338,
 "zh": "没对上",
 "en": "Not aligned",
 "ja": "不一致"
 },
 {
 "f": "自查.py",
-"l": 336,
+"l": 338,
 "zh": "没做  ",
 "en": "Not done  ",
 "ja": "未実施  "
 },
 {
 "f": "自查.py",
-"l": 337,
+"l": 339,
 "zh": "没事  ",
 "en": "No issue  ",
 "ja": "問題なし  "
 },
 {
 "f": "自查.py",
-"l": 337,
+"l": 339,
 "zh": "留意  ",
 "en": "Check  ",
 "ja": "要確認  "
 },
 {
 "f": "自查.py",
-"l": 337,
+"l": 339,
 "zh": "没量  ",
 "en": "Not measured  ",
 "ja": "未測定  "
 },
 {
 "f": "自查.py",
-"l": 338,
+"l": 340,
 "zh": "没超  ",
 "en": "Within limit  ",
 "ja": "上限内  "
 },
 {
 "f": "自查.py",
-"l": 338,
+"l": 340,
 "zh": "超了  ",
 "en": "Over limit  ",
 "ja": "超過  "
 },
 {
 "f": "自查.py",
-"l": 338,
+"l": 340,
 "zh": "没比  ",
 "en": "Not compared  ",
 "ja": "未比較  "
 },
 {
 "f": "自查.py",
-"l": 339,
+"l": 341,
 "zh": "过    ",
 "en": "Pass    ",
 "ja": "合格    "
 },
 {
 "f": "自查.py",
-"l": 339,
+"l": 341,
 "zh": "没过  ",
 "en": "Fail  ",
 "ja": "不合格  "
 },
 {
 "f": "自查.py",
-"l": 339,
+"l": 341,
 "zh": "没量  ",
 "en": "Not measured  ",
 "ja": "未測定  "
 },
 {
 "f": "自查.py",
-"l": 343,
+"l": 345,
 "zh": "片型：{0}",
 "en": "Film type: {0}",
 "ja": "映像タイプ：{0}"
 },
 {
 "f": "自查.py",
-"l": 346,
+"l": 348,
 "zh": "\n硬伤没过 {0} 项{1}。",
 "en": "\n{0} hard fault(s) failed{1}.",
 "ja": "\n機械的な欠陥で不合格は {0} 項目{1}。"
 },
 {
 "f": "自查.py",
-"l": 347,
+"l": 349,
 "zh": "提醒、搭配、设计几项只是参考，不为了它们去换歌。搭配（气质、音色、画风、联想）量不了，要人听。",
 "en": "Warnings, fit, and design checks are only guides; do not change songs just for them. Fit (character, timbre, visual style, associations) cannot be measured and needs a human listen.",
 "ja": "注意・組み合わせ・設計の項目は参考にすぎず、それだけを理由に曲を替えない。組み合わせ（雰囲気、音色、画風、連想）は測定できないので、人が聞く必要がある。"
 },
 {
 "f": "自查.py",
-"l": 348,
+"l": 350,
 "zh": "发布状态：{0}",
 "en": "Release status: {0}",
 "ja": "公開状態：{0}"
@@ -2767,9 +2895,23 @@
 {
 "f": "量歌.py",
 "l": 243,
+"zh": "跳过认歌声那一步",
+"en": "Skip vocal detection",
+"ja": "ボーカル検出を省く"
+},
+{
+"f": "量歌.py",
+"l": 243,
 "zh": "--重算",
 "en": "--recompute",
 "ja": "--recompute"
+},
+{
+"f": "量歌.py",
+"l": 243,
+"zh": "不用已有的量测，重新量一遍",
+"en": "Ignore the saved analysis and measure again",
+"ja": "保存済みの解析を使わず、測り直す"
 },
 {
 "f": "量歌.py",
@@ -2858,6 +3000,13 @@
 {
 "f": "量片子.py",
 "l": 225,
+"zh": "字幕文件（srt）；有就带上",
+"en": "Subtitle file (srt); pass it if you have one",
+"ja": "字幕ファイル（srt）。あれば指定する"
+},
+{
+"f": "量片子.py",
+"l": 225,
 "zh": "--出",
 "en": "--out",
 "ja": "--out"
@@ -2865,9 +3014,23 @@
 {
 "f": "量片子.py",
 "l": 225,
+"zh": "结果存到哪个目录",
+"en": "Folder to write the results to",
+"ja": "結果を書き出すフォルダ"
+},
+{
+"f": "量片子.py",
+"l": 225,
 "zh": "--不拼图",
 "en": "--no-contact-sheet",
 "ja": "--no-contact-sheet"
+},
+{
+"f": "量片子.py",
+"l": 225,
+"zh": "不出镜头拼图",
+"en": "Do not make the contact sheet",
+"ja": "コンタクトシートを作らない"
 },
 {
 "f": "量片子.py",

@@ -35,7 +35,7 @@ def 找(path, 秒, 长=6.0, 门=0.8):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("音频", metavar="audio"); ap.add_argument("秒", type=float, metavar="second"); ap.add_argument("--length", "--长", dest="长", type=float, default=6.0); ap.add_argument("--threshold", "--门", dest="门", type=float, default=0.8)
+    ap.add_argument("音频", metavar="audio"); ap.add_argument("秒", type=float, metavar="second"); ap.add_argument("--length", "--长", dest="长", type=float, default=6.0, help=T("拿多长的一段去比，单位秒（默认 6）")); ap.add_argument("--threshold", "--门", dest="门", type=float, default=0.8, help=T("像到多少才算同一段，0 到 1（默认 0.8）"))
     a = ap.parse_args()
     r = 找(a.音频, a.秒, a.长, a.门)
     print(f"模板：{r['贴到最近的起音']}s 起 {a.长}s")
