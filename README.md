@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-24292f" alt="Apache-2.0 licence"></a>
 <a href="SKILL.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
 <a href="docs/demo/README.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
 </p>
@@ -156,4 +156,4 @@ The most useful contribution is a listening report: a film type, the track that 
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). It covers this repository, not the music: every recording you use has its own rights holder.
+Apache-2.0. See [`LICENSE`](LICENSE). It covers this repository, not the music: every recording you use has its own rights holder.

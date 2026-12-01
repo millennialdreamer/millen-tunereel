@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+**Licence**
+- **Apache-2.0** (was MIT), the same licence as the other millen skills (millen-vfreel, millen-plotreel). It adds an explicit patent grant. It still covers this repository, not the music you use.
+
 **Name and installation**
 - **Renamed to `millen-tunereel`** (was `bgm-director`). The command (`python tools/bgm.py`), the `BGM_*` environment variables and the config and cache folders (`~/.config/bgm-director/`, `~/.cache/bgm-director/`) keep their names, so existing setups keep working.
 - **Three ways to install**: as a Claude Code plugin (`.claude-plugin/plugin.json` and `marketplace.json`), through the Skills CLI (`npx skills add`), or by cloning. `AGENTS.md` tells an agent how to set the skill up. The plugin manifests pass `claude plugin validate`; the first two routes have not yet been tried on a clean machine.

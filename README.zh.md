@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-24292f" alt="Apache-2.0 licence"></a>
 <a href="zh/SKILL.zh.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
 <a href="docs/demo/README.zh.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
 </p>
@@ -156,4 +156,4 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
 
 ## 许可
 
-MIT 许可，见 [`LICENSE`](LICENSE)。它管的是这个仓库，不是音乐；每段录音都有各自的权利人。
+Apache-2.0 许可，见 [`LICENSE`](LICENSE)。它管的是这个仓库，不是音乐；每段录音都有各自的权利人。

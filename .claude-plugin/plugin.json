@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/millennialdreamer/millen-tunereel",
   "repository": "https://github.com/millennialdreamer/millen-tunereel",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": ["video", "music", "bgm", "soundtrack", "ffmpeg", "agent-skill"],
   "skills": ["./"]
 }

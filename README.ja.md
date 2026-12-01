@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml"><img src="https://github.com/millennialdreamer/millen-tunereel/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f" alt="MIT licence"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-24292f" alt="Apache-2.0 licence"></a>
 <a href="ja/SKILL.ja.md"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-d1462f" alt="Agent skill"></a>
 <a href="docs/demo/README.ja.md"><img src="https://img.shields.io/badge/demo-listen-1b1b1f" alt="Demo"></a>
 </p>
@@ -156,4 +156,4 @@ Windows PowerShell では、3行目を `py -m venv .venv; .venv\Scripts\Activate
 
 ## ライセンス
 
-MIT。[`LICENSE`](LICENSE) を参照してください。対象はこのリポジトリで、音楽は対象外です。使う録音には、それぞれ権利者がいます。
+Apache-2.0。[`LICENSE`](LICENSE) を参照してください。対象はこのリポジトリで、音楽は対象外です。使う録音には、それぞれ権利者がいます。

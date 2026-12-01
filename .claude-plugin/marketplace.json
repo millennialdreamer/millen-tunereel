@@ -11,7 +11,7 @@
       "name": "millen-tunereel",
       "source": "./",
       "description": "Score a video with existing music: the agent names one track, lays it under the cut, sets the levels and self-checks what a machine can measure.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "keywords": ["video", "music", "bgm", "soundtrack", "ffmpeg", "agent-skill"]
     }
   ]
