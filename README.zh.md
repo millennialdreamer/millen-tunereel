@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel：用现成音乐给视频配乐"></p>
 
+<p align="center">millen-tunereel 是 <a href="https://github.com/millennialdreamer/millen-reels">millen-reels</a> 三个技能里的一个。</p>
+
 <p align="center"><a href="README.md">English</a> · <b>中文</b> · <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
@@ -34,6 +36,17 @@
 - 用平常话来回改：「太宏大」「这里停音乐」「换首歌」「和口播打架了」。规矩写明每句话该改哪一层。
 - 给剪辑师听之前先做一版：硬伤已经量过，人听的时候可以专心判断搭不搭。
 - 批量做视频的流水线，发布那一步仍要有人。
+
+## 和另外两个 millen 技能一起用
+
+millen-tunereel 是 [millen-reels](https://github.com/millennialdreamer/millen-reels) 三个技能里的一个。每个都能单独用，谁也不依赖谁；合在一起，能把一条短解说片从故事做到声音。
+
+| 技能 | 和本技能一起用时多了什么 |
+|---|---|
+| millen-plotreel | 故事结构。它的节拍表标出转折或高潮在哪，那里通常就是唯一一处设计（停一下、卡一次高潮）该放的地方，章节交界也是换歌可以放的地方 |
+| millen-vfreel | 用代码画的解说视频。装了本技能时，它先交一版只有旁白和音效的片，本技能点一首歌铺上，配好乐的片再回到那一集里。没装本技能，它照旧工作 |
+
+三个可以从同一个插件市场装：`/plugin marketplace add millennialdreamer/millen-reels`。它们怎么互相调用，写在合集的 `CONVENTIONS.md` 里。
 
 ## 在一条真片子上听听
 

@@ -72,3 +72,38 @@ The fields used below are: `film` (片), `song` (歌), `segments` (段), `film_s
 
 Output: the finished film or audio track, `<out>.music.wav` (the laid music as a separate track for self-check), and `<out>.lay_report.json` (read its `warnings` (提醒)).
 
+## Self-check file: fields for programs
+
+`<out>.self_check.json` follows the interface language: with `--lang zh` its field names and values are Chinese (`硬伤没过`), otherwise English (`hard_faults_failed`). A program should read `machine`, which is written the same way in every language:
+
+```jsonc
+{
+  "machine": {
+    "hard_fault_numbers_failed": [1],        numbers of the hard-fault checks that failed (empty: none failed)
+    "hard_fault_numbers_unmeasured": [],     numbers of the hard-fault checks that could not be measured
+    "film_type_token": "voiceover",          drama | voiceover | no_dialogue
+    "needs_human_approval": true,            always true
+    "human_approved_flag": false             always false: the tools never approve
+  }
+}
+```
+
+Exit status 0 from `check` or `preview` means no measured hard fault failed. It never means the film may be published.
+
+## A song that may be used only inside a platform
+
+Some songs may be used only through a platform's own music feature when uploading. Do not lay them into the film. Write `platform_music.json` in the folder where the cue sheet would be, and deliver the film without music:
+
+```jsonc
+{
+  "platform": "douyin",                         where the song will be added
+  "song": "title", "artist": "artist",
+  "song_start": 12.0,                           second in the song to start from, if the platform lets you choose
+  "volume": "about 30% in the app",              how loud, as the person will set it in the app; narration must stay clearly above it
+  "film_start": 0.0, "film_end": 58.0,          the part of the film it should cover (on most platforms, the whole film)
+  "why": "...",                                 one sentence: why this song
+  "fallback": "..."                             a song with a clear licence (path or title), in case the platform does not offer this one
+}
+```
+
+No tool reads or checks this file, and the self-check cannot measure a song that is not in the mix. A person adds the song when uploading and listens to the result before publishing.

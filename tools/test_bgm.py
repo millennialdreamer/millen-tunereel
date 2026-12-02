@@ -81,5 +81,25 @@ class EntryPoint(unittest.TestCase):
         self.assertIn("youtub", r.stderr)
 
 
+class Output(unittest.TestCase):
+    def test_machine_fields_and_faststart_in_every_language(self):
+        import shutil
+        if not shutil.which("ffmpeg"): self.skipTest("ffmpeg not installed")
+        for lang in ("zh", "en"):
+            folder = tempfile.mkdtemp(prefix="millen-tunereel-test-")
+            code, out, err = run("demo", folder, lang=lang)
+            self.assertEqual(code, 0, (lang, err[-500:]))
+            checks = [name for name in os.listdir(folder) if name.endswith(".self_check.json")]
+            self.assertEqual(len(checks), 1, (lang, os.listdir(folder)))
+            with open(os.path.join(folder, checks[0]), encoding="utf-8") as stream: machine = json.load(stream)["machine"]
+            self.assertEqual(set(machine), {"hard_fault_numbers_failed", "hard_fault_numbers_unmeasured", "film_type_token",
+                                            "needs_human_approval", "human_approved_flag"}, lang)
+            self.assertIn(machine["film_type_token"], ("drama", "voiceover", "no_dialogue"))
+            self.assertIs(machine["human_approved_flag"], False)
+            video = os.path.join(folder, checks[0][: -len(".self_check.json")])
+            with open(video, "rb") as stream: data = stream.read()
+            self.assertLess(data.find(b"moov"), data.find(b"mdat"), "mp4 must start playing before it is fully downloaded")
+
+
 if __name__ == "__main__":
     unittest.main()

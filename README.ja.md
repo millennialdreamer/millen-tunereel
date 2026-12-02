@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel：既存の音楽で動画に音楽を付ける"></p>
 
+<p align="center">millen-tunereel は <a href="https://github.com/millennialdreamer/millen-reels">millen-reels</a> の 3 つのスキルのうちの 1 つです。</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh.md">中文</a> · <b>日本語</b></p>
 
 <p align="center">
@@ -34,6 +36,17 @@ AIコーディングエージェント（Claude Code など）向けの、**既�
 - 「大げさすぎる」「ここで音楽を止めて」「曲を替えて」「ナレーションとぶつかっている」といった普通の言葉で直していくとき。それぞれがどの層を変えるかはルールに書いてあります。
 - 編集者が聴く前の最初のたたき台。機械的な欠陥（硬伤）はすでに測ってあるので、聴くときは合っているかどうかに集中できます。
 - 大量の動画を作るパイプライン。ただし、公開の工程には人を置いてください。
+
+## ほかの millen スキルと一緒に使う
+
+millen-tunereel は [millen-reels](https://github.com/millennialdreamer/millen-reels) の 3 つのスキルのうちの 1 つです。どれも単独で動き、互いに依存しません。組み合わせると、短い解説動画をストーリーから音までまとめて扱えます。
+
+| スキル | このスキルと一緒に使うと加わること |
+|---|---|
+| millen-plotreel | ストーリー構成。ビートシートが転換点やクライマックスの位置を示します。そこが、ふつう唯一の設計箇所（音楽を止める、クライマックスを合わせる）を置く場所であり、曲を替えられる場所でもあります |
+| millen-vfreel | コードで描く解説動画。このスキルが入っていれば、ナレーションと効果音だけの版を渡し、このスキルが 1 曲を選んで敷き込み、音楽を付けた映像がそのエピソードに戻ります。入っていなければ、vfreel はこれまでどおり動きます |
+
+3 つとも同じマーケットプレイスからインストールできます：`/plugin marketplace add millennialdreamer/millen-reels`。互いの呼び出し方は、コレクションの `CONVENTIONS.md` に書かれています。
 
 ## 実際の映像で聴く
 

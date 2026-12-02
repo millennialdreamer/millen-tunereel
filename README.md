@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/social-preview@2x.png" width="860" alt="millen-tunereel: score a video with music that already exists"></p>
 
+<p align="center">millen-tunereel is one of the three skills in <a href="https://github.com/millennialdreamer/millen-reels">millen-reels</a>.</p>
+
 <p align="center"><b>English</b> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
@@ -34,6 +36,17 @@ It does **not** generate music, and it does not hand you a list to choose from. 
 - Iterating in plain words: "too grand", "stop the music here", "change the song", "it is fighting the voiceover". The rules say which layer each of these changes.
 - A first pass before an editor listens: the hard faults are already measured, so the listening can be about whether it fits.
 - Pipelines that make many videos, as long as a person stays at the publish step.
+
+## Use it with the other millen skills
+
+millen-tunereel is one of three skills in [millen-reels](https://github.com/millennialdreamer/millen-reels). Each works alone and none requires another; together they cover a short explainer from story to sound.
+
+| Skill | What it adds when used with this one |
+|---|---|
+| millen-plotreel | Story structure. Its beat sheet says where the turn or climax is, which is usually where the one designed moment goes (a stop, a timed climax) and where a song change can sit |
+| millen-vfreel | Explainer videos drawn by code. When this skill is installed, it hands over a cut with narration and sound effects only, this skill names and lays one track, and the scored video goes back into the episode. Without it, vfreel works as before |
+
+All three can be installed from one marketplace: `/plugin marketplace add millennialdreamer/millen-reels`. How they call each other is written in the collection's `CONVENTIONS.md`.
 
 ## Hear it on a real film
 

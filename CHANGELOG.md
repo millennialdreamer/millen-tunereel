@@ -5,6 +5,12 @@
 **Licence**
 - **Apache-2.0** (was MIT), the same licence as the other millen skills (millen-vfreel, millen-plotreel). It adds an explicit patent grant. It still covers this repository, not the music you use.
 
+**Working with the other millen skills**
+- Part of the **millen-reels** collection with millen-plotreel and millen-vfreel. Each works alone. README and SKILL have a section on using them together; the commands and files millen-vfreel relies on are listed in the collection's `CONVENTIONS.md`.
+- `<out>.self_check.json` has a new `machine` block whose names and values do not change with the interface language (failed and unmeasured hard-fault numbers, film type, approval flags). Existing fields, Chinese ones included, are unchanged.
+- A song that may be used only inside a platform now has a written hand-off: `platform_music.json` (format in `references/07_cue_sheet_format.md`), and the film is delivered without music.
+- `lay` writes mp4 and m4a with `+faststart`, so the file can start playing before it has fully downloaded.
+
 **Name and installation**
 - **Renamed to `millen-tunereel`** (was `bgm-director`). The command (`python tools/bgm.py`), the `BGM_*` environment variables and the config and cache folders (`~/.config/bgm-director/`, `~/.cache/bgm-director/`) keep their names, so existing setups keep working.
 - **Three ways to install**: as a Claude Code plugin (`.claude-plugin/plugin.json` and `marketplace.json`), through the Skills CLI (`npx skills add`), or by cloning. `AGENTS.md` tells an agent how to set the skill up. The plugin manifests pass `claude plugin validate`; the first two routes have not yet been tried on a clean machine.

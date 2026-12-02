@@ -1253,6 +1253,8 @@ def lay_music(cue_sheet_path):
                     "aac",
                     "-b:a",
                     "256k",
+                    "-movflags",
+                    "+faststart",
                     output_path,
                 ]
             )
@@ -1264,7 +1266,7 @@ def lay_music(cue_sheet_path):
             command = (
                 ["ffmpeg", "-v", "error", "-y"]
                 + audio_input_args
-                + ["-c:a", "aac", "-b:a", "256k", output_path]
+                + ["-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", output_path]
             )
         subprocess.run(command, check=True)
         music_raw = f"{temp_dir}/m.f32"

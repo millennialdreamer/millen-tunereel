@@ -249,3 +249,12 @@ skill のディレクトリで `python tools/bgm.py <command>` を実行しま�
 | 共通 | `python tools/bgm.py demo [folder]`（オフラインの試運転） | ネット接続、モデル、実際の楽曲は不要。ffmpeg で 12 秒のテスト映像とテスト音声を生成し、英語のフィールド名でキューシートを書き、分析、敷き込み、セルフチェックを行う。確認できるのはインストールの成否だけ。ファイルは指定したフォルダーに残り、指定しなければ新しく作った一時フォルダーに残る |
 | メンテナンス | `run_tests.py`（すべての `test_*.py` を実行） | どのシステムでも、一つでも失敗すれば非ゼロの終了コードで終了する |
 | メンテナンス | `check_docs.py`（各節の表の行数を三言語で比較） | 表の行数は三言語すべてで一致していなければならない |
+
+## millen-vfreel・millen-plotreel と一緒に使う
+
+このスキルは [millen-reels](https://github.com/millennialdreamer/millen-reels) の 3 つのスキルのうちの 1 つです。どれも単独で動き、互いに依存しません。
+
+- **millen-plotreel**（ストーリー構成）：映像にビートシートがあれば、手順 2 で読みます。転換点やクライマックスとして示されたビートが、`key_moment` と唯一の設計箇所の第一候補です。章の境目は、曲を替えたり音楽を止めたりできる場所です。フィットの判断は引き続きあなたが行います。ビートシートは曲を選びません。
+- **millen-vfreel**（コードで描く解説動画）：ナレーションと効果音だけの版 `music/voice.mp4` を出力し、`music/dialogue_windows.json` を書きます。その `music/` フォルダーで、いつもの 7 つの手順どおりに進めます。キューシートには `film: voice.mp4`、`film_type: voiceover`、そのセリフ区間、`out: scored.mp4` を使います。vfreel は映像を出し直すとき、同じキューシートの `film`、`out`、`dialogue_windows` を書き換えて、もう一度 `preview` を実行します。そのため、キューシートはそうした書き換えに耐えるようにしておきます。相対パスを使い、セグメントは映像の終わりで短くできるようにします。
+- **プログラム向け**：`<out>.self_check.json` の `machine` を読みます。この名前は表示言語によって変わりません。プラットフォーム内でしか使えない曲は、映像に敷き込まず `platform_music.json` を書きます。どちらも `ja/references/07_cue_sheet_format.md` に説明があります。
+- vfreel が使うコマンドとファイルは、コレクションの `CONVENTIONS.md` に一覧があります。名前を変える前に、まずそこで知らせてください。

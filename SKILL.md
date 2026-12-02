@@ -256,3 +256,12 @@ From the skill directory, run `python tools/bgm.py <command>`. See `tools/README
 | General | `python tools/bgm.py demo [folder]` (offline test run) | Requires no network, models, or real music. Uses ffmpeg to generate a 12-second test film and test audio, writes a cue sheet with English field names, then analyzes, lays the music, and runs the self-check. It only confirms the installation. Files stay in the specified folder, or in a newly created temporary folder if none is specified |
 | Maintenance | `run_tests.py` (runs all `test_*.py` suites) | On any system, exits with a nonzero status if any suite fails |
 | Maintenance | `check_docs.py` (checks table row counts in each section across the three languages) | Table row counts must match across all three languages |
+
+## Using it with millen-vfreel and millen-plotreel
+
+This skill is one of three in [millen-reels](https://github.com/millennialdreamer/millen-reels). Each works alone; none requires another.
+
+- **millen-plotreel** (story structure): if the film has a beat sheet, read it in step 2. The beat it marks as the turn or climax is the first candidate for `key_moment` and for the one designed place; its section boundaries are where a song change or a stop can sit. The fit judgement is still yours: a beat sheet does not choose music.
+- **millen-vfreel** (explainer videos drawn by code): it renders a version with narration and sound effects only, `music/voice.mp4`, and writes `music/dialogue_windows.json`. Work inside that `music/` folder with the usual seven steps; the cue sheet uses `film: voice.mp4`, `film_type: voiceover`, those dialogue windows and `out: scored.mp4`. When vfreel renders again, it changes `film`, `out` and `dialogue_windows` in the same cue sheet and runs `preview` again, so keep the cue sheet usable that way: relative paths, and segments that can be trimmed at the end of the film.
+- **For programs**: read `machine` in `<out>.self_check.json`, whose names do not change with the interface language. For a song that may be used only inside a platform, write `platform_music.json` instead of laying it in. Both are described in `references/07_cue_sheet_format.md`.
+- The commands and files vfreel uses are listed in the collection's `CONVENTIONS.md`. Do not rename them without announcing it there first.

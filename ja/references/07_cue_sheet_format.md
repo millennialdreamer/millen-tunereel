@@ -72,3 +72,38 @@ python tools/bgm.py lay <cue_sheet.json>      （通常は python tools/bgm.py p
 
 出力：完成した映像または音声トラック、`<out>.music.wav`（敷き込んだ音楽だけのトラック。セルフチェック用）、`<out>.lay_report.json`（中の `warnings`（提醒）を読んでください）。
 
+## セルフチェックのファイル：プログラム向けのフィールド
+
+`<out>.self_check.json` は表示言語に従います。`--lang zh` ではフィールド名と値が中国語（`硬伤没过`）になり、それ以外では英語（`hard_faults_failed`）です。プログラムは `machine` を読んでください。どの言語でも同じ形で書かれます：
+
+```jsonc
+{
+  "machine": {
+    "hard_fault_numbers_failed": [1],        不合格だった機械的な欠陥の項目番号（空なら不合格なし）
+    "hard_fault_numbers_unmeasured": [],     測定できなかった機械的な欠陥の項目番号
+    "film_type_token": "voiceover",          drama | voiceover | no_dialogue
+    "needs_human_approval": true,            常に true
+    "human_approved_flag": false             常に false：ツールが承認することはありません
+  }
+}
+```
+
+`check` や `preview` の終了コード 0 は、測定できた機械的な欠陥に不合格がなかったことだけを意味します。公開してよいという意味には決してなりません。
+
+## プラットフォーム内でしか使えない曲
+
+一部の曲は、アップロード時にプラットフォーム自身の音楽機能を通してしか使えません。そうした曲は映像に敷き込まないでください。キューシートを置くはずのフォルダーに `platform_music.json` を書き、音楽なしの映像を渡します：
+
+```jsonc
+{
+  "platform": "douyin",                         どのプラットフォームで加えるか
+  "song": "title", "artist": "artist",
+  "song_start": 12.0,                           曲の何秒目から始めるか（プラットフォームで選べる場合）
+  "volume": "about 30% in the app",              アプリで人が設定する音量。ナレーションがはっきり上に聞こえること
+  "film_start": 0.0, "film_end": 58.0,          映像のどの部分にかけるか（多くのプラットフォームでは全体）
+  "why": "...",                                 この曲を選んだ理由を一文で
+  "fallback": "..."                             プラットフォームにこの曲がない場合に備えた、使用許諾が明確な代わりの曲（パスまたは曲名）
+}
+```
+
+このファイルを読んだり確認したりするツールはありません。ミックスに入っていない曲はセルフチェックでも測れません。アップロード時に人が曲を加え、公開前に最初から最後まで聞いてください。

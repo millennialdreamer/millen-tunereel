@@ -1150,6 +1150,16 @@ def check_mix(cue_sheet_path):
         "approval_required": True,
         "human_approved": False,
     }
+    # For other programs: the same facts under names and values that never change with the interface language.
+    report["machine"] = {
+        "hard_fault_numbers_failed": [int(item_number(item)) for item in results
+                                      if item["class_label"] == "hard_faults" and item["passed"] is False],
+        "hard_fault_numbers_unmeasured": [int(item_number(item)) for item in results
+                                          if item["class_label"] == "hard_faults" and item["passed"] is None],
+        "film_type_token": film_type,
+        "needs_human_approval": True,
+        "human_approved_flag": False,
+    }
     # Downstream automation always sees approval as required and not yet granted.
     # Exit status zero means no measured hard fault failed; it never authorizes release.
     save(report, out_path(output_base, "self_check"))

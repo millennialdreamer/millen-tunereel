@@ -254,3 +254,12 @@ python tools/bgm.py preview 编排单.json
 | 4 | `python tools/bgm.py analyze-track` `python tools/bgm.py find-repeats` | 交界准到 1 秒上下；认人声不可靠；量得出毛不毛，量不出「燃」 |
 | 5 | `python tools/bgm.py beat-match` | 只认硬切；自由速度的曲子不可信 |
 | 6–7 | `python tools/bgm.py lay` `python tools/bgm.py check` `python tools/bgm.py preview` | 量不了搭配里的气质、音色、画风、联想；换歌不会加过渡音效；重音很尖的录音做到平台响度会被限幅削（会报） |
+
+## 和 millen-vfreel、millen-plotreel 一起用
+
+本技能是 [millen-reels](https://github.com/millennialdreamer/millen-reels) 三个技能里的一个。每个都能单独用，谁也不依赖谁。
+
+- **millen-plotreel**（故事结构）：片子有节拍表的话，第 2 步读它。它标的转折或高潮那一拍，是 `key_moment` 和唯一一处设计的头号候选；章节交界是换歌或停一下可以放的地方。搭不搭仍由你判断：节拍表不替你选歌。
+- **millen-vfreel**（用代码画的解说视频）：它先出一版只有旁白和音效的片 `music/voice.mp4`，并写好 `music/dialogue_windows.json`。在那个 `music/` 文件夹里照平常的七步做；编排单用 `film: voice.mp4`、`film_type: voiceover`、那份台词窗和 `out: scored.mp4`。vfreel 重新出片时，会改同一张编排单里的 `film`、`out`、`dialogue_windows` 再跑一次 `preview`，所以编排单要经得起这样改：用相对路径，段落能在片尾被剪短。
+- **给程序读的**：读 `<out>.self_check.json` 里的 `machine`，它的名字不随界面语言变。只能在平台站内加的歌，写 `platform_music.json`，不铺进片子。两者都写在 `zh/references/07_编排单格式.md`。
+- vfreel 用到的命令和文件列在合集的 `CONVENTIONS.md`。要改名先在那里说明。
