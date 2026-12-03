@@ -7,7 +7,7 @@ compatibility: Needs Python 3.10+ with the packages in requirements.txt, and ffm
 
 Language: this is the authoritative English `SKILL.md`; the Chinese version has the same content. The program is written in English: file names, function names, field names, values, and output file names. The Chinese script files are gone; run tools as `python tools/bgm.py <command>`. Chinese field names and values in the cue sheet (编排单) still work and can be mixed with English. Chinese command-line parameter aliases (such as `--观众`) and old Chinese config keys still work. Old cache and analysis files with Chinese file names and fields can still be read. The interface language is set by `BGM_LANG` or `lang` in the config and can be `en` (the default), `zh`, or `ja`; to use Chinese, set `BGM_LANG=zh` or write `"lang": "zh"` in the config file. In `zh`, JSON output uses exactly the same Chinese field names and values as before. If `--audience` is omitted, the audience defaults to the interface language.
 
-# Scoring skill (配乐) (v0.12)
+# Scoring skill (配乐) (v0.13)
 
 **Say this plainly first**: these rules grew out of a few dozen previews (试听片); most numbers were tested on only one or two samples, and the text marks them as “starting values” (起步值). AI cannot hear sound, so only a person can judge whether it works. See `CHANGELOG.md` for the update log.
 

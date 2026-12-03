@@ -588,7 +588,7 @@ SOURCE_DISABLED_NOTE = t("reactions.source_disabled_note", source="{0}")
 def get_user_agent():
     """Identify the program by name, version and user contact to Wikipedia and the lyrics service."""
     contact = get_config("contact")
-    return f"millen-tunereel/0.12 (https://github.com/millennialdreamer/millen-tunereel{'; ' + contact if contact else ''}) python-urllib"
+    return f"millen-tunereel/0.13 (https://github.com/millennialdreamer/millen-tunereel{'; ' + contact if contact else ''}) python-urllib"
 
 
 def _read_wikipedia(language, params, url=None):

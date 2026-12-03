@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.13 (2026-12-03)
 
 **Licence**
 - **Apache-2.0** (was MIT), the same licence as the other millen skills (millen-vfreel, millen-plotreel). It adds an explicit patent grant. It still covers this repository, not the music you use.
