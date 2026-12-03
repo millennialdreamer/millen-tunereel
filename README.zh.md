@@ -136,7 +136,7 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
 - 英文是主界面，英文文档是准本。程序现在全是英文写的：文件名、函数名、字段名、取值、输出文件名。每一句提示、提醒、报错都有编号，在 `tools/i18n_catalog.json` 里有英、中、日三种说法；按界面语言整句输出，不再把没翻译的句子原样输出中文。
 - 真实的片子只在一台 Mac 上配过。离线测试和 `demo` 试跑在自动测试里的 Linux、Windows、macOS 上也跑通了；那几个系统上还没配过真片子。长片（半小时以上）会整条读进内存。
 - 「这群观众认得哪些歌」主要在中文观众上试过；英文、日文、韩文、西班牙文只确认能读回数据。
-- 插件清单过了 `claude plugin validate` 的校验，但插件和 Skills CLI 这两种装法都还没有人在一台干净的机器上真装过。真用过的是克隆这一种。
+- 插件这种装法已经在一个干净的 Claude Code 环境里真装过：先 `/plugin marketplace add millennialdreamer/millen-tunereel`，再 `/plugin install millen-tunereel@millen-tunereel`，装得上，装好的那份能跑离线试跑。Skills CLI 这种装法还没有在干净的机器上试过。
 - 如果很多人都用流量向，配出来的视频可能集中在同一批名曲上。用过清单只能防止你自己的项目里重复用歌。
 
 ## 两件事要你自己管

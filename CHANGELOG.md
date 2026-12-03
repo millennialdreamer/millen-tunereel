@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `SKILL.md` front matter: the licence field said MIT; it now says Apache-2.0, like `LICENSE`. The description was 1,167 characters, over the 1,024 that skill loaders accept; it is now shorter and says the same things. The release check now fails on either.
+- The plugin route was tried from a clean Claude Code profile: it installs, and the offline demo runs from the installed copy.
+
 ## v0.13 (2026-12-03)
 
 **Licence**

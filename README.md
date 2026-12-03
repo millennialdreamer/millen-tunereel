@@ -136,7 +136,7 @@ Exit code 0 means no hard fault failed. It does not mean "publishable": the self
 - English is the main interface, and the English documentation is authoritative. The program is written entirely in English: file names, function names, field names, values, and output file names. Every prompt, warning, and error has an ID and English, Chinese, and Japanese wording in `tools/i18n_catalog.json`; it outputs each whole message in the interface language instead of leaving untranslated sentences in Chinese.
 - Real films have been scored on one Mac only. The offline test suites and the `demo` run also pass in CI on Linux, Windows and macOS; no real film has been scored there. Long videos (half an hour and more) are read into memory whole.
 - "Which songs does this audience recognise" has been exercised mostly for Chinese-speaking audiences. For English, Japanese, Korean and Spanish it has only been shown to return data.
-- The plugin manifests pass `claude plugin validate`, but neither the plugin route nor the Skills CLI route has been tried on a clean machine. The clone route is the one that has been used.
+- The plugin route has been tried from a clean Claude Code profile: `/plugin marketplace add millennialdreamer/millen-tunereel`, then `/plugin install millen-tunereel@millen-tunereel`, installs it and the offline demo runs from the installed copy. The Skills CLI route has not been tried on a clean machine.
 - If many people use the recognition-first direction, their videos may converge on the same well-known tracks. The used-songs list only prevents repeats within your own projects.
 
 ## Two things you must handle yourself
