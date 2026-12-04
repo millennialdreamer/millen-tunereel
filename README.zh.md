@@ -153,7 +153,7 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
 | 路径 | 内容 |
 |---|---|
 | `SKILL.md`（中文对照 `zh/SKILL.zh.md`） | 助手遵循的规矩：主次、两个方向、三种片型、每条片七步 |
-| `zh/references/` | 方法论、38 张声音世界卡、联想风险、质感词典、编排手法、按观众找认得的歌、编排单格式 |
+| `zh/references/` | 方法论、38 张声音世界卡、联想风险、质感词典、编排手法、按观众找认得的歌、编排单格式、每一步的完整清单 |
 | `tools/` | `bgm.py` 和它调用的工具：量片子、查一首歌的反应、量歌、铺片、自查。见 [`zh/tools/README.md`](zh/tools/README.md) |
 | `zh/templates/` | 空模板：口味档案、项目配置、用过清单、点歌单 |
 | `docs/demo/` | 在一条开放版权片子上真跑的一次：配乐后的结果、用来对照的原片、编排单、自查说了什么 |

@@ -25,6 +25,7 @@ TRIPLES = [
     ("references/05_arrangement_techniques.md", "zh/references/05_编排手法卡.md", "ja/references/05_arrangement_techniques.md"),
     ("references/06_songs_an_audience_recognises.md", "zh/references/06_按观众找认得的歌.md", "ja/references/06_songs_an_audience_recognises.md"),
     ("references/07_cue_sheet_format.md", "zh/references/07_编排单格式.md", "ja/references/07_cue_sheet_format.md"),
+    ("references/08_step_details.md", "zh/references/08_每步细则.md", "ja/references/08_step_details.md"),
     ("templates/taste_profile.md", "zh/templates/口味档案.md", "ja/templates/taste_profile.md"),
     ("templates/project_config.md", "zh/templates/项目配置.md", "ja/templates/project_config.md"),
     ("templates/used_songs.md", "zh/templates/用过清单.md", "ja/templates/used_songs.md"),

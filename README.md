@@ -153,7 +153,7 @@ By default the tools read only Wikipedia (official API) and, for timed lyrics, L
 | Path | What |
 |---|---|
 | `SKILL.md` | The rules the agent follows: priorities, two directions, three film types, seven steps per film |
-| `references/` | Method notes, 38 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format |
+| `references/` | Method notes, 38 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format, full checklists for each step |
 | `tools/` | `bgm.py` and the tools behind it: analyse the cut, look up reactions to a song, analyse a track, lay music under the film, self-check. See [`tools/README.md`](tools/README.md) |
 | `templates/` | Empty templates: taste profile, project config, used-songs list, track brief |
 | `docs/demo/` | A real run on an open film: the scored result, the original for comparison, the cue sheet, and what the self-check said |

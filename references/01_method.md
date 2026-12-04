@@ -1,6 +1,6 @@
 # 01 Method
 
-> This document explains the reasoning: what music does in a film, what makes a fit, and what goes wrong when it does not fit. **The priority table and "eight aspects (八样) of style fit" appear only in `SKILL.md`; they are not repeated here.** This document keeps the reasons.
+> This document explains the reasoning: what music does in a film, what makes a fit, and what goes wrong when it does not fit. **The priority table is in `SKILL.md` and the "eight aspects (八样) of style fit" are in `references/08_step_details.md`; they are not repeated here.** This document keeps the reasons.
 > Four kinds of evidence are marked in the text: 〔listening feedback〕 comments from listening to a small number of films; they cannot be taken directly as general conclusions; 〔film analysis〕 analysis of existing videos; 〔research〕 material found at the time; 〔theory〕 film music theory written from memory, with sources not checked point by point.
 
 ## What scoring (配乐) does: priorities (combined feedback from several listening sessions; for the reasoning, this section is the authority)
@@ -9,7 +9,7 @@
 
 The four-row priority table—style fit, restraint, lift, and design—is at the start of `SKILL.md`. Maintain it there only.
 
-### Style fit (see the eight aspects in `SKILL.md`)
+### Style fit (see the eight aspects in `references/08_step_details.md`)
 - **A fit is not just "roughly the same emotion."** Versatile music (quiet piano that works under any film) is filler for this film. A fit is specific: the music catches this film's character and adds a little flavour the film does not have on its own.
 - **"Filling a gap" is one aspect of fit, not all of it.** The first principle below covers filling gaps: music speaks the feelings the film leaves unsaid. It answers "what flavour to add," not "whether they belong together."
 - Only fullness (体量) and pace can be measured. The rest depends on knowing the film and the track. Write it in the rationale (理由书).
@@ -105,7 +105,7 @@ Popularity has this role in the reasoning: **it is how many people in the target
 ---
 
 ## From the principles: seven things to read from a film
-> For the current film profile format, use Step 1 in `SKILL.md` (it adds character and fullness, pace, and an "opportunity" field). The table below is the original derivation, kept for its reasoning.
+> For the current film profile format, use Step 1 in `references/08_step_details.md` (it adds character and fullness, pace, and an "opportunity" field). The table below is the original derivation, kept for its reasoning.
 | What to read | Principle | How much it narrows the field of candidates |
 |---|---|---|
 | What is missing (feeling, world, form) | One | Determines what meaning the music should bring to the film |
@@ -140,7 +140,7 @@ These seven things answer three questions:
 | A break | Cut mid-phrase, misplaced climax, cut-off ending, or a stop with nobody waiting | Five |
 
 ## You must be able to write a "rationale" for every scoring job
-For the rationale format, use Step 7 in `SKILL.md` (fit → lift → associations → authorization → design → arrangement → volume → risks). The old version here began with "that moment" and is withdrawn.
+For the rationale format, use Step 7 in `references/08_step_details.md` (fit → lift → associations → authorization → design → arrangement → volume → risks). The old version here began with "that moment" and is withdrawn.
 **If you cannot give evidence for a part, you are guessing at that part.**
 
 ---
