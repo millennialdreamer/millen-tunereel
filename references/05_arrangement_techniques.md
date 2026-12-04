@@ -1,5 +1,7 @@
 # 05 Arrangement Technique Card
 
+Commands are written `bgm <command>`, short for `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` (`<skill>` is the skill folder; on Windows the Python is `<skill>\.venv\Scripts\python`; with no `.venv`, `python3 <skill>/tools/bgm.py`). See “Small tools” in `SKILL.md`.
+
 Source labels: 〔single-film feedback〕 means feedback from a listen to just one film supports the practice. 〔shot analysis〕 comes from studying shots. 〔MediaStorm〕 describes MediaStorm's practice. 〔research〕 draws on research into industry practice. Feedback on one film does not establish that the practice has been verified on other film types (片型).
 
 **Choose the song and plan the arrangement together. The pairing comes first.** If the song fits but cannot do what's needed below, first try skipping a section, stopping the music, or ending it early. Change songs only if those measures fail.
@@ -89,9 +91,9 @@ Two single-film examples:
 
 Overall fit does not mean every section of a song fits. Skip unsuitable sections; you do not need to change the song because of them.
 - **What makes a section unsuitable?** It suddenly gets louder and fuller, exceeding the fullness the film can support. Vocals can come in and mask dialogue, or the mood can shift at a bridge or key change. An overlong intro or a dragging ending can also make a section unsuitable.
-- **Where to cut.** Leave at the end of a phrase and resume at the start of a phrase. The most reliable place to jump to is **where the same melodic phrase recurs**. Use `python tools/bgm.py find-repeats` to find it. The tempo and key match.
+- **Where to cut.** Leave at the end of a phrase and resume at the start of a phrase. The most reliable place to jump to is **where the same melodic phrase recurs**. Use `bgm find-repeats` to find it. The tempo and key match.
 - **How to join**:
-  - Put the two sections right next to each other: in the cue sheet, the later section's `film_start` equals the earlier section's `film_end`; `python tools/bgm.py lay` automatically makes a 0.3-second crossfade seam.
+  - Put the two sections right next to each other: in the cue sheet, the later section's `film_start` equals the earlier section's `film_end`; `bgm lay` automatically makes a 0.3-second crossfade seam.
   - Let the film cover it: put the seam on a dialogue line, a sound, or a cut.
   - Leave a gap between them: that is a “stop,” and it needs a reason.
 - Decide the number of jump cuts by film length, chapters, and narrative purpose; one or two places are only a starting reference for a short-film test mix, with a limited sample size.
@@ -101,7 +103,7 @@ Overall fit does not mean every section of a song fits. Skip unsuitable sections
 - **Music is the protagonist, and also the only sound.** Work to final-program loudness; do not duck.
 - **First distinguish which type it is**:
   - In stream-of-consciousness, atmospheric, or landscape films, the music gives the images a continuous thread. Match just two things. Let the music breathe where the images breathe, and put the music's fullest moment at the film's fullest moment. Let the music flow across ordinary cut points.
-  - Beat-driven montage or trailer: the film was already cut to the beat (`python tools/bgm.py analyze-video` reports this). The pace must match, then use `python tools/bgm.py beat-match` to find the start.
+  - Beat-driven montage or trailer: the film was already cut to the beat (`bgm analyze-video` reports this). The pace must match, then use `bgm beat-match` to find the start.
 - **Putting every cut on a beat looks like an MV; viewers start predicting cuts.** Reserve big changes in the music for only the one or two most important images. Being very close to a hard drum hit but not matching it looks like “trying to match but missing”—either match it or clearly separate it.
 - **When the intro is too quiet.** In classical recordings and tracks that build gradually, the first half-minute can be roughly 11–19 dB quieter than the main section. It may be hard to hear clearly on a phone. Raise that section by about 6 dB using `gain_db`, or use `steps` to bring the level back down when the main section enters. Keep the intro quieter than the main section so the build still comes through. The first half-minute, the roughly 11–19 dB difference, and the 6 dB boost are starting references. The sample size has not been verified.
 - **Stop**: when the film itself has no sound, a stop is a vacuum. A short stop can be powerful; more than 3 seconds may be heard as a playback fault. Three seconds is a starting prompt from short-film experience; decide by narrative purpose and film length. If you want to stop longer, let the later section come in gradually earlier.
@@ -113,7 +115,7 @@ Overall fit does not mean every section of a song fits. Skip unsuitable sections
 
 ## Voiceover (口播) films
 - Put music underneath, but **do not make it so quiet that it cannot be heard**: a voiceover-film preview once reported that the music was too quiet. While speaking, the voiceover average is about 8 dB above the music (full-band); this workflow measures about 13 dB for the part audible on a phone. Both are single-film starting values, with a sample of one film.
-- **Fast is fine, but not fiery or agitated**: a voiceover-film preview said, “快可以，但有点太燃太躁” (fast is fine, but it is a little too fiery and agitated). Agitation is in the texture (hi-hats, distorted rasp), not tempo: to fix agitation, change to one with a clean texture, not a slower song. `python tools/bgm.py analyze-track` can show “texture”; the scale is in section 10 of `references/04_texture_dictionary.md`.
+- **Fast is fine, but not fiery or agitated**: a voiceover-film preview said, “快可以，但有点太燃太躁” (fast is fine, but it is a little too fiery and agitated). Agitation is in the texture (hi-hats, distorted rasp), not tempo: to fix agitation, change to one with a clean texture, not a slower song. `bgm analyze-track` can show “texture”; the scale is in section 10 of `references/04_texture_dictionary.md`.
 - **Do not generate**: music for voiceover films is also selected from existing music. Score sections in original soundtracks can be candidates; they are often used under dialogue.
 - **Measure section by section when a song is dark and bass-heavy**: in the same song, a dark section can be five or six dB quieter than a bright section on a phone, even though full-band measurement does not show it. You can raise the quiet section by two or three dB using “steps.” Five or six dB and two or three dB are starting values from a single-film workflow; the sample size has not been verified.
 - Voiceover films also use the default: the music holds one level throughout a section (`ducking_mode`: `whole_segment`), without riding the volume for every sentence. Voiceover films have very few gaps, so the track's own rises and falls supply the dynamics. You can choose a track that has those changes.

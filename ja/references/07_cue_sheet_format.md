@@ -1,6 +1,8 @@
 # キューシートの形式
 
-`python tools/bgm.py lay cue_sheet.json` で実行します。中国語のフィールド名も引き続き使え、英語と混在させられます。
+コマンドは `bgm <command>` と書きます。`<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` の略です（`<skill>` は skill のフォルダ。Windows では Python は `<skill>\.venv\Scripts\python`、`.venv` がなければ `python3 <skill>/tools/bgm.py`）。`ja/SKILL.ja.md` の「小さなツール」を参照。
+
+`bgm lay cue_sheet.json` で実行します。中国語のフィールド名も引き続き使え、英語と混在させられます。
 
 敷き込み（铺片）：キューシート（编排单）に従って、映像の下に音楽を敷きます。音楽をセグメントに分けて使う、セグメント間で止める、曲の一部を飛ばす、曲を替える、セグメントごとに音量を一定にする、といったことができます。
 
@@ -9,7 +11,7 @@
 ## 使い方
 
 ```text
-python tools/bgm.py lay <cue_sheet.json>      （通常は python tools/bgm.py preview を使う。続けてセルフチェック（自查）も実行する）
+bgm lay <cue_sheet.json>      （通常は bgm preview を使う。続けてセルフチェック（自查）も実行する）
 ```
 
 キューシート内の相対パス（`film`、`song`、`subtitles`、`out`、セグメントの `song`）は、コマンドをどこで実行しても、キューシート自身のフォルダから読みます。現在のフォルダからしか見つからないパスも、v0.14 より前と同じく受け付けます。パスはローカルのファイルに限ります。URL を書いてもダウンロードはしません。
@@ -18,7 +20,7 @@ python tools/bgm.py lay <cue_sheet.json>      （通常は python tools/bgm.py p
 
 以下で使うフィールドは次のとおりです：`film`（片）、`song`（歌）、`segments`（段）、`film_start`（片起）、`film_end`（片止）、`song_start`（歌起）、`speed`（变速）、`fade_in_s`（淡入）、`fade_out_s`（淡出）、`gain_db`（增益dB）、`steps`（台阶）、`at_s`（片秒）、`ramp_s`（用时）、`drop_db`（降dB）、`direction`、`why`（为什么）、`seam_s`（接缝秒）、`film_type`（片型）、`subtitles`（字幕）、`dialogue_windows`（台词窗）、`start`（起）、`end`（止）、`original_audio`（原声）、`original_audio_gain_db`（原声增益dB）、`ducking_mode`（让位方式）、`dialogue_above_music_min_db`（台词比音乐至少高dB）、`music_floor_db`（音乐底dB）、`output_loudness_lufs`（成片响度LUFS）、`vocal_space_cut_db`（让出人声dB）、`ambient_audio_leads`（环境声当主角）、`music_below_ambient_db`（音乐比环境声低dB）、`music_loudness_without_dialogue_db`（没台词时音乐响度dB）、`starting_ducking_db`（让位起步dB）、`film_start_fade_s`（片头淡入）、`film_end_fade_s`（片尾淡出）、`pre_pause_fade_s`（停前淡出）、`resume_fade_in_s`（回来淡入）、`stabilize_first`（先稳）、`key_moment`（最重要一刻）、`fullness_limit`（体量上限）、`film_analysis`（片子量测）、`beat_match_early_s`（对拍早秒）、`beat_match_late_s`（对拍晚秒）、`beat_match_jump_cuts`（跳接对拍）、`song_change_seam_s`（换歌接缝秒）、`voiceover_above_music_max_db`（口播比音乐最多高dB）、`out`（出）。
 
-`direction` と `why` は人とAI向けのメモで、ツールは読まず、使いません。英語のフィールド名を書き間違えた場合や、その他の不明なフィールド名がある場合、`python tools/bgm.py lay` は黙って無視せず、注意を出します。
+`direction` と `why` は人とAI向けのメモで、ツールは読まず、使いません。英語のフィールド名を書き間違えた場合や、その他の不明なフィールド名がある場合、`bgm lay` は黙って無視せず、注意を出します。
 
 ```jsonc
 {

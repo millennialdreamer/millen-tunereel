@@ -1,5 +1,7 @@
 # Tools
 
+Commands are written `bgm <command>`, short for `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` (`<skill>` is the skill folder; on Windows the Python is `<skill>\.venv\Scripts\python`; with no `.venv`, `python3 <skill>/tools/bgm.py`). See “Small tools” in `SKILL.md`.
+
 **These tools measure facts and carry out the cue sheet (编排单). They do not make judgments.** The model chooses songs and arranges them according to `SKILL.md`.
 
 ## Install
@@ -11,9 +13,9 @@
    On Windows PowerShell, create and activate the environment with `py -m venv .venv; .venv\Scripts\Activate.ps1`.
 2. `ffmpeg` and `ffprobe` must be on `PATH` and run directly from the command line. `yt-dlp` is optional and is not installed by `requirements.txt` by default. It is needed only when the `youtube` source is enabled; then install it with `pip install yt-dlp` and make sure it runs directly from the command line.
 3. (Optional) For the speech detection model, see "Speech detection model" below. The tools also run without it.
-4. Check the config: `python tools/bgm.py config`.
+4. Check the config: `bgm config`.
 
-The offline suites and `demo` pass in CI on Linux, Windows and macOS. Real films have been scored on one Mac only. The plugin and Skills CLI install routes have not been tried on a clean machine. The versions on the author's machine are listed at the end of `requirements.txt`.
+The offline suites and `demo` pass in CI on Linux, Windows and macOS. Real films have been scored on one Mac only. The plugin install route has been tried from a clean Claude Code profile: it installs, and `demo` runs from the installed copy. The Skills CLI route has not been tried on a clean machine. The versions on the author's machine are listed at the end of `requirements.txt`.
 
 ## Config (machine-specific settings)
 The config file is `~/.config/bgm-director/config.json` (the folder keeps the skill's earlier name, so setups from before the rename keep working); the tools run without it. For each setting, the environment variable takes precedence over the config file, which takes precedence over the default:
@@ -33,49 +35,49 @@ The config file is `~/.config/bgm-director/config.json` (the folder keeps the sk
 Enabling a source whose terms prohibit access or are unclear is the user's own decision and responsibility. A source not read does not mean that no one recognises (认得) the song; the rationale (理由书) must state accurately that this source was not read.
 
 ## Copyright
-`python tools/bgm.py fetch` uses YouTube. When `youtube` is not enabled in `sources`, it returns `source_off` (exit code 4) without searching or downloading. By default, use an audio file you have the right to use and put its path directly in the cue sheet's `song` field. To use `fetch`, first add `youtube` to `sources` (old Chinese key: `"来源"`) to search. To download, also set `"allow_download": true` or pass `--i-have-rights` for that run. Having rights to a song does not by itself give permission to download it from YouTube; YouTube's terms require permission from YouTube as well. The tool cannot verify rights for you.
+`bgm fetch` uses YouTube. When `youtube` is not enabled in `sources`, it returns `source_off` (exit code 4) without searching or downloading. By default, use an audio file you have the right to use and put its path directly in the cue sheet's `song` field. To use `fetch`, first add `youtube` to `sources` (old Chinese key: `"来源"`) to search. To download, also set `"allow_download": true` or pass `--i-have-rights` for that run. Turn these on only when the user says so in this conversation (hard rule 9 in `SKILL.md`). Having rights to a song does not by itself give permission to download it from YouTube; YouTube's terms require permission from YouTube as well. The tool cannot verify rights for you.
 
 ## Tools
 | Command | Module file | What it does | Output |
 |---|---|---|---|
-| `python tools/bgm.py analyze-video <video> [--subs srt]` | `analyze_video.py` | Measures shot lengths, hard cuts, gradual transitions, where the image breathes, and whether cuts follow the beat; with the optional speech detection model (see below), finds the seconds with speech and whether the original audio (原声) contains music; estimates the film type (片型); makes a shot contact sheet | `video_analysis.json`, `contact_sheet_N.jpg` |
-| `python tools/bgm.py reactions <title> [artist] [--audience zh\|en\|ja\|ko\|…] [--region US] [--aka "audience name for it"] [--refresh] [--out result.json]` | `reactions.py` | Checks how one candidate song is received by an audience. The audience argument also accepts Chinese language names such as 中文, 英文, 日文, and 韩文. By default, it reads Wikipedia only. Once the relevant sources are enabled, it can read NetEase Cloud Music top comments (热评) and Bilibili for Chinese audiences, YouTube top comments for other audiences, Melon comments for Korean, Niconico Pedia for Japanese, and Know Your Meme for English. Wikipedia includes page views, country certifications, and charts. Each source records `read`, `not_found`, `fetch_failed`, or `source_off`. Results go into the reaction cache and are not read again. | Prints results; records them in the reaction cache |
-| `python tools/bgm.py fetch <title> [artist] [--version piano] [--original-duration seconds] [--query "…"] [--search-only] [--i-have-rights]` | `fetch.py` | Searches YouTube by song title for audio and scores results (to identify the original version). Exit codes: 0 fetched / used cache / search only; 2 not found (wrong result selected); 3 fetch failed (network or download problem; retry); 4 not downloaded, or source is off. The JSON values are `source_off` / `no_match` / `fetch_failed` / `not_downloaded`; English output prints them as "off" / "no match" / "fetch failed" / "not downloaded" | Audio cache `<title_artist>/audio.m4a`, `source.json` |
-| `python tools/bgm.py analyze-track <audio> [--no-vocal-detect] [--recompute]` | `analyze_track.py` | Measures tempo, whether there is a clear beat, the time in seconds when the melody enters, sections, loudness and fullness (体量) of each section, build-up boundaries, gaps between phrases, dynamic range, proportion of vocal frequencies, texture (质感) (roughness, brightness centre, share of percussion), and how many dB may be lost on a phone. Requires at least 8 seconds; audio of 15 seconds or less yields one section only | `<audio>.analysis.json` |
-| `python tools/bgm.py lyrics <audio> <title> [artist] [--query a-few-words] [--apply-offset]` | `lyrics.py` | For songs with vocals: finds the second at which each lyric line occurs (lrclib.net). Used only to check content, find the chorus, and find windows without singing. Compares the lyric database duration with the audio on hand; a difference of 2 seconds or more is marked unreliable. The "alignment suggestion" is only a suggestion; times are not shifted by default | `<audio>.lyrics.json` |
-| `python tools/bgm.py find-repeats <audio> <second>` | `find_repeats.py` | Uses one melodic phrase as a template and finds every occurrence of the same phrase | Prints results and records them in `.analysis.json` |
-| `python tools/bgm.py beat-match <video-analysis.json> <song> --song-start seconds` | `beat_match.py` | After choosing a song, finds a starting point (optionally with a little speed change) that puts beats on cut points (切点); also measures how many matches a blind search would find, and reports no match unless the result is substantially better | Prints results |
-| `python tools/bgm.py lay <cue_sheet.json>` | `lay.py` | Lays (铺片) music according to the cue sheet: segments, pauses, skips within a song (automatically reconnecting the groove), song changes (overlap, short join, or silence), speed changes, and level steps (台阶); sets volume by film type; brings voiceover (口播) and no-dialogue (无台词) films to target loudness | Finished film or audio track, `.music.wav`, `.lay_report.json` |
-| `python tools/bgm.py check <cue_sheet.json>` | `check.py` | After laying, checks eleven items in four categories: hard faults (硬伤), reminders, fit, and design. Exits with code 1 if a hard fault did not pass. Requires laying again if the cue sheet changed afterward | `.self_check.json` |
-| `python tools/bgm.py preview <cue_sheet.json>` | `preview.py` | One command: lay, then self-check (自查) | Same as above |
-| `python tools/bgm.py config` | `config.py` | Prints the configuration in effect: cache folders, enabled sources, downloads on or off, language | — |
-| `python tools/bgm.py <command>` | `bgm.py` | Unified entry point; commands use English names, e.g. `python tools/bgm.py lay cue_sheet.json` | Output of the selected command |
+| `bgm analyze-video <video> [--subs srt]` | `analyze_video.py` | Measures shot lengths, hard cuts, gradual transitions, where the image breathes, and whether cuts follow the beat; with the optional speech detection model (see below), finds the seconds with speech and whether the original audio (原声) contains music; estimates the film type (片型); makes a shot contact sheet | `video_analysis.json`, `contact_sheet_N.jpg` |
+| `bgm reactions <title> [artist] [--audience zh\|en\|ja\|ko\|…] [--region US] [--aka "audience name for it"] [--refresh] [--out result.json]` | `reactions.py` | Checks how one candidate song is received by an audience. The audience argument also accepts Chinese language names such as 中文, 英文, 日文, and 韩文. By default, it reads Wikipedia only. Once the relevant sources are enabled, it can read NetEase Cloud Music top comments (热评) and Bilibili for Chinese audiences, YouTube top comments for other audiences, Melon comments for Korean, Niconico Pedia for Japanese, and Know Your Meme for English. Wikipedia includes page views, country certifications, and charts. Each source records `read`, `not_found`, `fetch_failed`, or `source_off`. Results go into the reaction cache and are not read again. | Prints results; records them in the reaction cache |
+| `bgm fetch <title> [artist] [--version piano] [--original-duration seconds] [--query "…"] [--search-only] [--i-have-rights]` | `fetch.py` | Searches YouTube by song title for audio and scores results (to identify the original version). Exit codes: 0 fetched / used cache / search only; 2 not found (wrong result selected); 3 fetch failed (network or download problem; retry); 4 not downloaded, or source is off. The JSON values are `source_off` / `no_match` / `fetch_failed` / `not_downloaded`; English output prints them as "off" / "no match" / "fetch failed" / "not downloaded" | Audio cache `<title_artist>/audio.m4a`, `source.json` |
+| `bgm analyze-track <audio> [--no-vocal-detect] [--recompute]` | `analyze_track.py` | Measures tempo, whether there is a clear beat, the time in seconds when the melody enters, sections, loudness and fullness (体量) of each section, build-up boundaries, gaps between phrases, dynamic range, proportion of vocal frequencies, texture (质感) (roughness, brightness centre, share of percussion), and how many dB may be lost on a phone. Requires at least 8 seconds; audio of 15 seconds or less yields one section only | `<audio>.analysis.json` |
+| `bgm lyrics <audio> <title> [artist] [--query a-few-words] [--apply-offset]` | `lyrics.py` | For songs with vocals: finds the second at which each lyric line occurs (lrclib.net). Used only to check content, find the chorus, and find windows without singing. Compares the lyric database duration with the audio on hand; a difference of 2 seconds or more is marked unreliable. The "alignment suggestion" is only a suggestion; times are not shifted by default | `<audio>.lyrics.json` |
+| `bgm find-repeats <audio> <second>` | `find_repeats.py` | Uses one melodic phrase as a template and finds every occurrence of the same phrase | Prints results and records them in `.analysis.json` |
+| `bgm beat-match <video-analysis.json> <song> --song-start seconds` | `beat_match.py` | After choosing a song, finds a starting point (optionally with a little speed change) that puts beats on cut points (切点); also measures how many matches a blind search would find, and reports no match unless the result is substantially better | Prints results |
+| `bgm lay <cue_sheet.json>` | `lay.py` | Lays (铺片) music according to the cue sheet: segments, pauses, skips within a song (automatically reconnecting the groove), song changes (overlap, short join, or silence), speed changes, and level steps (台阶); sets volume by film type; brings voiceover (口播) and no-dialogue (无台词) films to target loudness | Finished film or audio track, `.music.wav`, `.lay_report.json` |
+| `bgm check <cue_sheet.json>` | `check.py` | After laying, checks eleven items in four categories: hard faults (硬伤), reminders, fit, and design. Exits with code 1 if a hard fault did not pass. Requires laying again if the cue sheet changed afterward | `.self_check.json` |
+| `bgm preview <cue_sheet.json>` | `preview.py` | One command: lay, then self-check (自查) | Same as above |
+| `bgm config` | `config.py` | Prints the configuration in effect: cache folders, enabled sources, downloads on or off, language | — |
+| `bgm <command>` | `bgm.py` | Unified entry point; commands use English names, e.g. `bgm lay cue_sheet.json` | Output of the selected command |
 | — | `i18n.py` | Interface language layer; field names, values, and prompts follow `tools/i18n_catalog.json` | English, Chinese, or Japanese interface |
 | `python tools/check_i18n.py` | `check_i18n.py` | Checks that every message ID has English, Chinese, and Japanese versions, placeholders match, and no Chinese or Japanese text remains in the code | Prints problems, if any |
-| `python tools/bgm.py demo [folder]` | `demo.py` | Offline: uses ffmpeg to make a 12-second test film and test tone, writes an English-field cue sheet, analyzes the tone, lays it, and self-checks it. Proves only that the install works | Files stay in the folder; if omitted, a temporary folder is created |
+| `bgm demo [folder]` | `demo.py` | Offline: uses ffmpeg to make a 12-second test film and test tone, writes an English-field cue sheet, analyzes the tone, lays it, and self-checks it. Proves only that the install works | Files stay in the folder; if omitted, a temporary folder is created |
 | `python tools/run_tests.py` | `run_tests.py` | Runs every `tools/test_*.py` suite on any system; exits nonzero if any suite fails | Test results |
 | `python tools/check_docs.py` | `check_docs.py` | Checks whether each section in the three language versions has the same number of table rows | Check results |
 
-The cue sheet format and the meaning of every field are documented in `references/07_cue_sheet_format.md`. Each command has more options than the table shows; `python tools/bgm.py <command> -h` lists them all.
+The cue sheet format and the meaning of every field are documented in `references/07_cue_sheet_format.md`. Each command has more options than the table shows; `bgm <command> -h` lists them all.
 
 ## How to run one film
 ```bash
 cd <skill-directory>
-python tools/bgm.py analyze-video film.mp4 [--subs film.srt]
-python tools/bgm.py reactions "Song title" "Artist" --audience <language-code> # Who the video is for, e.g. --audience en
-python tools/bgm.py fetch "Song title" "Artist" --original-duration 153 # No need to fetch audio already on hand
-python tools/bgm.py analyze-track <audio>
-python tools/bgm.py find-repeats <audio> <second-to-align>       # When needed
-python tools/bgm.py beat-match <video-analysis.json> <audio> --song-start 12.4 # Only if the film was already cut to a beat
-python tools/bgm.py preview cue_sheet.json
+bgm analyze-video film.mp4 [--subs film.srt]
+bgm reactions "Song title" "Artist" --audience <language-code> # Who the video is for, e.g. --audience en
+bgm fetch "Song title" "Artist" --original-duration 153 # No need to fetch audio already on hand
+bgm analyze-track <audio>
+bgm find-repeats <audio> <second-to-align>       # When needed
+bgm beat-match <video-analysis.json> <audio> --song-start 12.4 # Only if the film was already cut to a beat
+bgm preview cue_sheet.json
 ```
 The result is a preview (试听片). Do not publish until a person has listened from start to finish and approved it. The self-check always has `"approval_required": true` (Chinese key `"需要人批准"`) and `"human_approved": false` (Chinese key `"有人批准过"`). Exit code 0 means only that zero hard faults failed; it does not mean the preview can be published. An automated pipeline should check these fields, and only a person may change them to record approval.
 
 ## Minimal example (no network or model needed)
 ```bash
-python tools/bgm.py demo [folder]
+bgm demo [folder]
 ```
-`python tools/bgm.py demo [folder]` uses ffmpeg to generate a 12-second test film and a test tone, writes a cue sheet with English fields, analyzes the tone, lays it under the film, and self-checks it. It uses no network, model, or real music. Files stay in the given folder; if you omit it, the tool creates a temporary folder. This proves only that the install works.
+`bgm demo [folder]` uses ffmpeg to generate a 12-second test film and a test tone, writes a cue sheet with English fields, analyzes the tone, lays it under the film, and self-checks it. It uses no network, model, or real music. Files stay in the given folder; if you omit it, the tool creates a temporary folder. This proves only that the install works.
 
 ## Speech detection model (optional)
 When no subtitles are supplied, the lay tool detects and protects the seconds containing speech in the original audio only if the optional PANNs package is installed and both model files are in place. The track analysis tool uses PANNs to estimate vocals. You need the following:
@@ -125,7 +127,7 @@ Pages consulted for the platform terms table on 2026-11-30:
 - Niconico Pedia: <https://dic.nicovideo.jp/robots.txt> (the site's rules body was not read)
 
 ## Language
-The interface language is set by `BGM_LANG` or `lang` in the config: `en` (default), `zh`, or `ja`. The unified entry point is `python tools/bgm.py <command>`; `--lang zh` on the command line also works, before or after the command.
+The interface language is set by `BGM_LANG` or `lang` in the config: `en` (default), `zh`, or `ja`. The unified entry point is `bgm <command>`; `--lang zh` on the command line also works, before or after the command.
 
 The program is written in English: file names, function names, field names, values, and output file names. The old Chinese script names are gone. `common.py` is a shared module with no command of its own.
 
@@ -153,7 +155,7 @@ Output files use the new names below. Files with the old names can still be read
 - Video analysis: "cut to the beat" was checked against only one trailer; speech detection found 5 instances of speech in a film with 7 dialogue lines.
 - Beat-matching (对拍): pairing a trailer with its own original audio reported 79% matched (a blind search usually found 39%).
 - Reactions: the Chinese path has read over two hundred songs; English, Japanese, Korean, and Spanish were each run end to end for only one or two songs.
-- **Not tested**: the plugin and Skills CLI install routes on a clean machine; real films on Windows or Linux (the offline suites and `demo` pass in CI on Linux, Windows and macOS; real films have been scored on one Mac only); long films (video and audio are read fully into memory, so films tens of minutes long use a lot of memory); how speed changes sound; voiceover in other languages.
+- **Not tested**: the Skills CLI install route on a clean machine (the plugin route was tried from a clean Claude Code profile); real films on Windows or Linux (the offline suites and `demo` pass in CI on Linux, Windows and macOS; real films have been scored on one Mac only); long films (video and audio are read fully into memory, so films tens of minutes long use a lot of memory); how speed changes sound; voiceover in other languages.
 
 ## Known limitations
 - **Cannot listen.** Every judgment comes from knowledge of the song and measured numbers.

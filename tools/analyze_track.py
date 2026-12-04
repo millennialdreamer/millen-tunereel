@@ -78,6 +78,10 @@ def analyze_vocals(audio):
         import contextlib, io
         with contextlib.redirect_stdout(io.StringIO()):       # keep the library's own start-up lines out of the output
             sed = common._load_original_audio_detector(names, weights_path)
+    except ModuleNotFoundError as ex:                    # the optional package (or torch) is not installed
+        return None, t("analyze_track.vocals_package_missing", package=ex.name or "panns-inference")
+    except FileNotFoundError:                            # the optional model files are not downloaded
+        return None, t("analyze_track.vocals_model_missing", model_dir=PANNS)
     except Exception as ex:
         return None, t("analyze_track.vocals_unmeasured", error=type(ex).__name__)
     y32 = librosa.resample(audio, orig_sr=SR, target_sr=32000); seg = 32000 * 10; out = []

@@ -760,9 +760,9 @@
 "ja": "フレーズ間の隙間: {count} か所"
 },
 "analyze_track.repeat_result_discarded": {
-"zh": "这个路径上的音频换过了：旧的\"找重复\"结果量的不是这首，已丢掉，要用就重新跑 python tools/bgm.py find-repeats <音频> <秒>",
-"en": "The audio at this path has changed. The old \"find-repeats\" result was measured from a different track and has been discarded. Run python tools/bgm.py find-repeats <audio> <second> again to use it.",
-"ja": "このパスの音声は入れ替わっている。古い \"find-repeats\" の結果は別の曲を測ったものなので破棄した。使う場合は python tools/bgm.py find-repeats <audio> <second> を再実行する。"
+"zh": "这个路径上的音频换过了：旧的\"找重复\"结果量的不是这首，已丢掉，要用就重新跑 bgm find-repeats <音频> <秒>",
+"en": "The audio at this path has changed. The old \"find-repeats\" result was measured from a different track and has been discarded. Run bgm find-repeats <audio> <second> again to use it.",
+"ja": "このパスの音声は入れ替わっている。古い \"find-repeats\" の結果は別の曲を測ったものなので破棄した。使う場合は bgm find-repeats <audio> <second> を再実行する。"
 },
 "analyze_track.rising_boundaries": {
 "zh": "变强的交界：{boundaries}",
@@ -823,6 +823,16 @@
 "zh": "没量（{error}）",
 "en": "Not measured ({error})",
 "ja": "未測定（{error}）"
+},
+"analyze_track.vocals_package_missing": {
+"zh": "没量：没装可选的包 {package}（认人声要用它，不装也能跑，见 zh/tools/README.md「认说话的模型」）",
+"en": "Not measured: the optional package {package} is not installed (vocal detection needs it; the tools run without it, see \"Speech detection model\" in tools/README.md)",
+"ja": "未測定：オプションのパッケージ {package} が入っていない（歌声の検出に使う。なくてもツールは動く。ja/tools/README.md の「発話検出モデル」を参照）"
+},
+"analyze_track.vocals_model_missing": {
+"zh": "没量：没找到可选的语音检测模型文件（在 {model_dir}；不装也能跑，见 zh/tools/README.md「认说话的模型」）",
+"en": "Not measured: the optional speech detection model files are not in {model_dir} (the tools run without them, see \"Speech detection model\" in tools/README.md)",
+"ja": "未測定：オプションの音声検出モデルのファイルが {model_dir} にない（なくてもツールは動く。ja/tools/README.md の「発話検出モデル」を参照）"
 },
 "analyze_track.vocals_warning": {
 "zh": "不可靠：实测漏判过《すずめ》（有人唱，量出来 0）。有没有人声以曲目资料为准，这个数只当旁证",
@@ -1060,9 +1070,9 @@
 "ja": "（"
 },
 "check.message_013": {
-"zh": "编排单在铺片之后改过了：现在的成片不是照这张单铺的。先重新铺片（python tools/bgm.py lay 编排单.json），再自查。",
-"en": "The cue sheet changed after the music was laid: the current film was not made from this sheet. Lay the music again (python tools/bgm.py lay cue_sheet.json), then run the self-check.",
-"ja": "音楽の敷き込み後にキューシートが変更された。現在の完成映像はこのシートに基づいていない。もう一度敷き込み（python tools/bgm.py lay cue_sheet.json）、セルフチェックを実行する。"
+"zh": "编排单在铺片之后改过了：现在的成片不是照这张单铺的。先重新铺片（bgm lay 编排单.json），再自查。",
+"en": "The cue sheet changed after the music was laid: the current film was not made from this sheet. Lay the music again (bgm lay cue_sheet.json), then run the self-check.",
+"ja": "音楽の敷き込み後にキューシートが変更された。現在の完成映像はこのシートに基づいていない。もう一度敷き込み（bgm lay cue_sheet.json）、セルフチェックを実行する。"
 },
 "check.message_020": {
 "zh": "{part_1} 句，最吃紧的一句高 {part_2} dB（要 {part_3}）",
@@ -1185,9 +1195,9 @@
 "ja": "2 最も重要な瞬間が曲の区切りに合う"
 },
 "check.message_044": {
-"zh": "没量：找不到这首歌的 .analysis.json（没跑 python tools/bgm.py analyze-track，或歌换了位置）",
-"en": "Not measured: this song's .analysis.json was not found (python tools/bgm.py analyze-track was not run, or the song moved)",
-"ja": "未測定：この曲の .analysis.json が見つからない（python tools/bgm.py analyze-track を実行していないか、曲の場所が変わった）"
+"zh": "没量：找不到这首歌的 .analysis.json（没跑 bgm analyze-track，或歌换了位置）",
+"en": "Not measured: this song's .analysis.json was not found (bgm analyze-track was not run, or the song moved)",
+"ja": "未測定：この曲の .analysis.json が見つからない（bgm analyze-track を実行していないか、曲の場所が変わった）"
 },
 "check.message_045": {
 "zh": "对上歌里 {part_1}s 的变强交界（差 {part_2}s）",
@@ -2955,9 +2965,9 @@
 "ja": "  過去 12 か月のページビュー："
 },
 "reactions.pageviews_no_reference": {
-"zh": "这种语言没有量过参照：浏览量只能拿同一种语言里你确定大家都认得的两三首歌现量一下来比（python tools/bgm.py reactions \"那首歌\" --观众 同一种）。",
-"en": "No reference has been measured for this language. Compare pageviews only with two or three songs in the same language that you know people recognise (python tools/bgm.py reactions \"that song\" --audience same-language).",
-"ja": "この言語の比較基準はまだ測定されていない。ページビューは、同じ言語で誰もが知っていると確信できる2、3曲を実測して比べる（python tools/bgm.py reactions \"曲名\" --audience 同じ言語）。"
+"zh": "这种语言没有量过参照：浏览量只能拿同一种语言里你确定大家都认得的两三首歌现量一下来比（bgm reactions \"那首歌\" --观众 同一种）。",
+"en": "No reference has been measured for this language. Compare pageviews only with two or three songs in the same language that you know people recognise (bgm reactions \"that song\" --audience same-language).",
+"ja": "この言語の比較基準はまだ測定されていない。ページビューは、同じ言語で誰もが知っていると確信できる2、3曲を実測して比べる（bgm reactions \"曲名\" --audience 同じ言語）。"
 },
 "reactions.pageviews_spanish": {
 "zh": "西班牙文维基参照：公认认得的 5 首（Despacito、Bésame mucho、La bamba…）1.9 万–5.2 万；Sweet Caroline 1.6 万；Yakety Sax 0.2 万。",

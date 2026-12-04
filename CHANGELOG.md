@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.13.2 (2026-12-04)
+
+- **One command form everywhere.** `SKILL.md` defines `bgm <command>` once at the top as short for `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` (`python3 <skill>/tools/bgm.py` without a `.venv`), and the seven steps, `references/`, `tools/README.md` and the tools' own messages now use it. Before, “Small tools” said to use the skill's `.venv` from any folder while the steps still said `python tools/bgm.py`, which works only from the skill folder.
+- `AGENTS.md` names the environment exactly: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then `.venv/bin/python tools/bgm.py demo`.
+- Where `references/08_step_details.md` and `tools/README.md` explain how to turn on YouTube, `allow_download` or `--i-have-rights`, they now add: only when the user says so in this conversation (hard rule 9).
+- `tools/README.md` said the plugin route was not tried on a clean machine; it now agrees with `README.md` and v0.13.1: it was tried from a clean Claude Code profile. The Skills CLI route is still untried.
+- The missing-package message gives Windows commands on Windows (`py -m venv .venv`, `.venv\Scripts\python`).
+- `analyze-track` (and so `demo`) printed `vocal share Not measured (ModuleNotFoundError)` when the optional panns-inference package is missing; it now says the optional package is not installed, or that the optional model files are missing. The JSON fields are unchanged.
+
 ## v0.13.1 (2026-12-04)
 
 - **Only the user turns downloading on** (new hard rule 9): the agent never passes `--i-have-rights`, sets `allow_download` or adds a source on its own; it does so only when the user says so in the conversation.

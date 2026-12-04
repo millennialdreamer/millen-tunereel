@@ -4,13 +4,13 @@ This file tells an AI agent how to install millen-tunereel and how to change it 
 
 ## What this repo is
 
-One agent skill. `SKILL.md` at the repo root is what the agent reads when it scores a video. `references/` holds the longer notes it points to, `tools/` holds small Python tools behind one entry point (`python tools/bgm.py <command>`), and `zh/` and `ja/` hold the same documents in Chinese and Japanese.
+One agent skill. `SKILL.md` at the repo root is what the agent reads when it scores a video. `references/` holds the longer notes it points to, `tools/` holds small Python tools behind one entry point (`tools/bgm.py <command>`, run with the skill's own `.venv` Python), and `zh/` and `ja/` hold the same documents in Chinese and Japanese.
 
 ## Installing it for a user
 
 1. Put the repo where the user's agent loads skills from. For Claude Code that is `~/.claude/skills/millen-tunereel`; for Codex it is `~/.agents/skills/millen-tunereel`. `npx skills add millennialdreamer/millen-tunereel` does this for most agents.
-2. The tools need Python 3.10 or newer, and `ffmpeg` and `ffprobe` on `PATH`. In the skill folder: create a virtual environment and run `pip install -r requirements.txt`.
-3. Run `python tools/bgm.py demo`. It needs no network, no model and no real music. If it ends with a preview file and a self-check, the install works.
+2. The tools need Python 3.10 or newer, and `ffmpeg` and `ffprobe` on `PATH`. In the skill folder run `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (on Windows: `py -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`). Install missing packages into this `.venv`, never into the system Python.
+3. Run `.venv/bin/python tools/bgm.py demo` (on Windows `.venv\Scripts\python tools\bgm.py demo`). It needs no network, no model and no real music. If it ends with a preview file and a self-check, the install works.
 4. Do not turn on downloads or extra reaction sources for the user. Those are off by default for reasons explained in `tools/README.md`; the user decides.
 
 ## Key files

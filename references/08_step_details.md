@@ -1,10 +1,12 @@
 # Step details
 
+Commands are written `bgm <command>`, short for `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` (`<skill>` is the skill folder; on Windows the Python is `<skill>\.venv\Scripts\python`; with no `.venv`, `python3 <skill>/tools/bgm.py`). See “Small tools” in `SKILL.md`.
+
 `SKILL.md` gives the order of work and the rules. This file holds the full tables, templates and starting values behind each step. Read the part for the step you are on; nothing here overrides `SKILL.md`.
 
 ## Rights and sources (bottom line 1 in full)
 
-**Whether you have the right to use a song is the user's responsibility, and must be considered first.** This skill selects from existing music, most of it in the form of copyrighted recordings. If you lay (铺片) it under a film and publish it, a platform may mute it, take it down, limit its reach, or a rights holder may contact you; being short, non-commercial, or using only one section does not guarantee safety. By default, use an audio file you have the right to use and put its path in `song` in the cue sheet. `python tools/bgm.py fetch` uses YouTube and is off by default. To search, first add `youtube` to `sources` (legacy Chinese key: `来源`). To download, also set `allow_download: true` or pass `--i-have-rights` for that run. Having rights to a song does not by itself give permission to download it from YouTube; YouTube's terms require permission from YouTube as well. Write one sentence in the track brief (点歌单) for each song saying “how I plan to use it legally”; if you cannot write one, mark it “authorization unresolved” and record a fallback song with a clear authorization path. Popular songs that are legal only inside a platform must be added with the platform's own feature during upload, not mixed into the finished film. By default, reactions read only Wikipedia; LRCLIB is also enabled when fetching lyrics. Other platform sources are off by default; see “Platform terms” in `tools/README.md` for the reasons. A disabled source that was not read does not mean nobody recognises (认得) the song.
+**Whether you have the right to use a song is the user's responsibility, and must be considered first.** This skill selects from existing music, most of it in the form of copyrighted recordings. If you lay (铺片) it under a film and publish it, a platform may mute it, take it down, limit its reach, or a rights holder may contact you; being short, non-commercial, or using only one section does not guarantee safety. By default, use an audio file you have the right to use and put its path in `song` in the cue sheet. `bgm fetch` uses YouTube and is off by default. To search, first add `youtube` to `sources` (legacy Chinese key: `来源`). To download, also set `allow_download: true` or pass `--i-have-rights` for that run. Turn these on only when the user says so in this conversation (hard rule 9 in `SKILL.md`). Having rights to a song does not by itself give permission to download it from YouTube; YouTube's terms require permission from YouTube as well. Write one sentence in the track brief (点歌单) for each song saying “how I plan to use it legally”; if you cannot write one, mark it “authorization unresolved” and record a fallback song with a clear authorization path. Popular songs that are legal only inside a platform must be added with the platform's own feature during upload, not mixed into the finished film. By default, reactions read only Wikipedia; LRCLIB is also enabled when fetching lyrics. Other platform sources are off by default; see “Platform terms” in `tools/README.md` for the reasons. A disabled source that was not read does not mean nobody recognises (认得) the song.
 
 ## Fit-first and recognition-first
 
@@ -30,7 +32,7 @@
 
 ## Three film types
 
-Classify the film type by **content**, and write it in the cue sheet as `"film_type"`. `python tools/bgm.py analyze-video` estimates it from “what share of the film is speech”; this is only a rough estimate (a dialogue-heavy drama (戏) may be estimated as voiceover (口播)), so use your judgment from watching the film.
+Classify the film type by **content**, and write it in the cue sheet as `"film_type"`. `bgm analyze-video` estimates it from “what share of the film is speech”; this is only a rough estimate (a dialogue-heavy drama (戏) may be estimated as voiceover (口播)), so use your judgment from watching the film.
 
 | | Drama | Voiceover | No-dialogue (无台词) |
 |---|---|---|---|
@@ -47,13 +49,13 @@ Volume numbers can be changed in the cue sheet; if the project config has values
 - **A film with only one or two scattered lines counts as no-dialogue**: treat the music as protagonist and protect those lines separately (write a step (台阶) to lower the music before the line, pause, or put it in `"dialogue_windows"`). Do not pull the music down for the whole film because of one line. If lay recognises speech but no protection was added, it will report it.
 - **A stream-of-consciousness film and a beat-matched montage are different things**:
   - Stream-of-consciousness and atmosphere films: cut points (切点) are irregular by nature. The music's job is to provide one line that sticks unrelated images into one thing. Match only two things: the music's breath with the image's breath, and the music's fullest point with the film's fullest point. Let the music flow through other cut points; **do not beat-match**.
-  - For montages with a strong beat-matching feel and trailers, `python tools/bgm.py analyze-video <video>` reports “looks cut to the beat, approximately how many BPM”. The pace must match; after choosing the song, use `python tools/bgm.py beat-match video_analysis.json <song> --song-start <seconds>` to find the start point.
+  - For montages with a strong beat-matching feel and trailers, `bgm analyze-video <video>` reports “looks cut to the beat, approximately how many BPM”. The pace must match; after choosing the song, use `bgm beat-match video_analysis.json <song> --song-start <seconds>` to find the start point.
   - Tested in practice: 64% of the cut points in one trailer fell on beats in the original music; the cut points in two AI dialogue-free shorts had no relation to the beats in the original music. Professional films are not all beat-matched.
 
 ## Step 1: read the film
 
 - Read the taste profile and project config (if they exist): what this user and this series have said, what is absolutely forbidden; if the project has its own delivery process (film review and acknowledgment of receipt), first check whether this film can be delivered now.
-- Run `python tools/bgm.py analyze-video <video>`, adding `--subs <subtitles>` when subtitles are available: inspect the contact sheet, its film-type estimate, whether the original audio contains music, whether it was cut to the beat, and where the image breathes. For a film you made yourself, also read the script; for an explainer, read the narration text.
+- Run `bgm analyze-video <video>`, adding `--subs <subtitles>` when subtitles are available: inspect the contact sheet, its film-type estimate, whether the original audio contains music, whether it was cut to the beat, and where the image breathes. For a film you made yourself, also read the script; for an explainer, read the narration text.
 - **If the original audio already contains music** (common in film edits; AI video models sometimes include it): first decide whether to mute the original audio (`"original_audio": "mute"`, which also removes sound effects and ambient sound) or whether this film should not have more music laid under it. Two songs layered together will always fight.
 - **If the original audio also has music where someone is speaking**: it cannot be separated and cannot be scored; say so plainly. Lay can only keep or remove the original audio for the whole film.
 - **Default: score it, and score the whole film** (the starting default; based on one user's feedback, “too conservative, score more”; the taste profile can change it):
@@ -61,7 +63,7 @@ Volume numbers can be changed in the cue sheet; if the project config has values
   - If it needs a pause in the middle, the film itself must provide the reason (someone says “shh”, the image becomes still, or a hard cut to a title).
   - Do not score these three, and be able to say what scoring would damage in each case: ① someone is playing or singing in the image; ② documentary material such as an interview or press conference where the person's exact words must be heard; ③ ceremonies such as a moment of silence where silence itself is the content. If unsure, make one version for a person to hear.
 - **Do not go too far**: scoring more does not mean making the music louder, denser, or more intense. Avoid upstaging by choosing the right song and setting the right volume, not by omitting music.
-- **Check the film file once first**: if `python tools/bgm.py analyze-video` reports “the audio track is shorter than the image”, the file is faulty; replace it with a good one before measuring.
+- **Check the film file once first**: if `bgm analyze-video` reports “the audio track is shorter than the image”, the file is faulty; replace it with a good one before measuring.
 - Read once with only the image, and once with only the text; places where the two readings disagree are things left unsaid.
 - Write the film profile. **Write the upper half (the whole film) first, then the lower half (opportunities).**
 
@@ -91,11 +93,11 @@ How to close:
 - For recognition-first, put forward 8 candidates and check one by one whether this audience recognises them. Filter the pool to 3 songs for the track brief (`templates/track_brief.md`), including 1 in the other direction. If the user says “no recognition-first”, make all 3 fit-first. Decide the direction first. For each song, write where each of the four layers matches, how many people in this audience recognise it, and how you plan to use it legally. For recognition-first, also say what makes the song unexpected and check it against `references/06_songs_an_audience_recognises.md`.
 - Risks of recognised songs: meme (梗), overuse (check `references/03_association_risks.md`), and copyright (bottom line 1). Record a fallback song when you settle on the song.
 - Do not reuse the same song repeatedly in the same series. Check the used-songs list (用过清单) (the file in `local/` whose name starts with `used` or `用过`; “do not use it a third time” is a starting value).
-- By default, `python tools/bgm.py reactions <title> [artist]` reads only Wikipedia; to read other platforms, first enable the corresponding sources in `sources` (legacy Chinese key: “来源”). Mark disabled sources as `source_off` (English output: “off”; Chinese output: “没开”), not as “nobody recognises the song”.
+- By default, `bgm reactions <title> [artist]` reads only Wikipedia; to read other platforms, first enable the corresponding sources in `sources` (legacy Chinese key: “来源”). Mark disabled sources as `source_off` (English output: “off”; Chinese output: “没开”), not as “nobody recognises the song”.
 
 ## Step 3: fetch the audio
 
-By default, use an audio file you have the right to use and put its path in `song` in the cue sheet. `python tools/bgm.py fetch <title> [artist]` uses YouTube; when the `youtube` source is off, it returns `source_off` (Chinese output: “没开”) with exit code 4, without searching or downloading. To search, first add `youtube` to `sources` (legacy Chinese key: “来源”); to download, also set `allow_download: true` or pass `--i-have-rights` for this run. Even if you have rights to the song, downloading it from YouTube also requires YouTube’s permission. Command: `python tools/bgm.py fetch "title" "artist" [--version instrumental] [--original-duration <seconds>]`. The JSON values are `source_off` / `no_match` / `fetch_failed` / `not_downloaded`; English output prints them as “off” / “no match” / “fetch failed” / “not downloaded”. Distinguish the results:
+By default, use an audio file you have the right to use and put its path in `song` in the cue sheet. `bgm fetch <title> [artist]` uses YouTube; when the `youtube` source is off, it returns `source_off` (Chinese output: “没开”) with exit code 4, without searching or downloading. To search, first add `youtube` to `sources` (legacy Chinese key: “来源”); to download, also set `allow_download: true` or pass `--i-have-rights` for this run. Turn these on only when the user says so in this conversation (hard rule 9 in `SKILL.md`). Even if you have rights to the song, downloading it from YouTube also requires YouTube’s permission. Command: `bgm fetch "title" "artist" [--version instrumental] [--original-duration <seconds>]`. The JSON values are `source_off` / `no_match` / `fetch_failed` / `not_downloaded`; English output prints them as “off” / “no match” / “fetch failed” / “not downloaded”. Distinguish the results:
 - **`no_match`** (Chinese output: “取不到”; everything found looks wrong): you probably chose the wrong song. Search once more using the original or English song title; if it still fails, move to the next song.
 - **`fetch_failed`** (Chinese output: “没取成”; network unavailable or download failed): this is not a problem with the song; do not cross it out, retry later.
 - **`not_downloaded` / `source_off`** (Chinese output: “没下载” / “没开”): download permission has not been confirmed, or the `youtube` source is off. See bottom line 1.
@@ -103,13 +105,13 @@ By default, use an audio file you have the right to use and put its path in `son
 
 ## Step 4: analyze and choose the song
 
-`python tools/bgm.py analyze-track <audio>` reports sections, each section's loudness and fullness, transitions where it gets stronger, gaps between phrases, whether there is a clear beat, and what share of the track’s energy falls in the vocal frequency band. Check:
+`bgm analyze-track <audio>` reports sections, each section's loudness and fullness, transitions where it gets stronger, gaps between phrases, whether there is a clear beat, and what share of the track’s energy falls in the vocal frequency band. Check:
 - **Whether the whole song's fullness and pace** fit the film (see the measure in `references/04_texture_dictionary.md`).
 - **Which sections fit and which do not** (too big, too dense, vocals, an emotional turn, an intro that is too quiet). Record unsuitable sections so arrangement can skip them or raise them a little.
 - **How large its own loudness difference is**: for a film that must meet platform loudness, the quiet sections of a classical recording with a loudness difference of 15 dB or more are inaudible on a phone—raise the quiet sections a little.
 - **Texture (质感; how harsh it is)**: roughness, brightness center of gravity, and percussion share. Harshness is here, not in fast or slow. (The measure has only one sample; see `references/04_texture_dictionary.md`.)
 - **How much disappears on a phone**: phone speakers cannot reproduce below 200 Hz; a bass-heavy song can be loud enough on the meter but too quiet and empty on a phone. Measure each section again after laying it.
-- Check the points that need alignment with `python tools/bgm.py find-repeats <audio> <second>`. The transitions from track analysis are accurate to around one second; quiet piano is worse. **Always measure the music track section by section after laying it, to confirm that the song really gets louder at the intended second.**
+- Check the points that need alignment with `bgm find-repeats <audio> <second>`. The transitions from track analysis are accurate to around one second; quiet piano is worse. **Always measure the music track section by section after laying it, to confirm that the song really gets louder at the intended second.**
 - Songs with vocals: the tool cannot reliably identify the exact seconds when someone is singing. When the film has dialogue, look for an instrumental version by default.
 
 **Choose the song**: write reasons for each candidate across the four layers (the eight aspects help make them concrete). For fit-first, all four layers must be explainable; for recognition-first, core and rhythm must be explainable, and if atmosphere or style intentionally diverges, explain clearly why. Eliminate what you cannot explain; choose the remaining song with the most solid reasons. **Do not use “the tail closes well”, “it lines up with a certain second”, or “it matches the beat” as reasons to reject a song.**
@@ -122,7 +124,7 @@ By default, use an audio file you have the right to use and put its path in `son
 | **Skip a section of the song** | That section does not fit; or you want the song's own ending to land at the end of the film | Land both ends at the end and beginning of a phrase. Lay automatically makes the join; a rhythmic song also automatically moves the start by a fraction of a second so the beats connect |
 | **Change songs** | The film has two different characters before and after, and one song cannot carry it (a short film usually changes at most once) | Change at a place where the image breathes; end the first song at the end of its own phrase. Crossfade two non-drum songs for 2–3 seconds; if the difference is large or the second song begins with a strong accent, end the first, leave 0.3 seconds, and bring the second in hard. A crossfade needs extra sound before the second song (do not start it at second 0) |
 | **Hit one climax** | The film has a turn, reveal, or decision | Land the song's “opening up” at that moment; use only weak sections before it |
-| **Beat-match** | The film was cut to the beat from the start and the images are locked | After choosing the song by fit, use `python tools/bgm.py beat-match video_analysis.json <song> --song-start <seconds>` to find the start; if needed, change speed within 3%. If it says “does not match”, do not force it and do not change songs because of it |
+| **Beat-match** | The film was cut to the beat from the start and the images are locked | After choosing the song by fit, use `bgm beat-match video_analysis.json <song> --song-start <seconds>` to find the start; if needed, change speed within 3%. If it says “does not match”, do not force it and do not change songs because of it |
 | **Do not** | An explainer with narration throughout; ordinary cuts in a stream-of-consciousness film; no such moment in the film | Manage only fit and restraint |
 
 See `references/05_arrangement_techniques.md` for detailed methods.
@@ -140,7 +142,7 @@ See the cue-sheet format in `references/07_cue_sheet_format.md`.
 ## Step 7: lay, self-check, listen, keep records
 
 ```bash
-python tools/bgm.py preview cue_sheet.json
+bgm preview cue_sheet.json
 ```
 The self-check has four categories. **Only hard faults count as “not passed”** (when there is a hard fault, the program exits with exit code 1):
 | Category | Items | What it measures |
@@ -171,19 +173,19 @@ Risk:      what is uncertain; what cannot be measured; which song is the fallbac
 
 ## Small tools and what they cannot do
 
-Run `python <skill directory>/tools/bgm.py <command>` from anywhere, the user's project folder included. Relative paths in a cue sheet are read from the cue sheet's own folder, so keep the cue sheet next to the film and write `"film": "cut.mp4"`. See `tools/README.md` for installation, dependencies, each tool’s parameters, and known limitations. Machine-specific settings, including where to cache files and whether to allow downloads, belong in the configuration file described under “Config” in `tools/README.md`.
+Run `bgm <command>` from anywhere, the user's project folder included. Relative paths in a cue sheet are read from the cue sheet's own folder, so keep the cue sheet next to the film and write `"film": "cut.mp4"`. See `tools/README.md` for installation, dependencies, each tool’s parameters, and known limitations. Machine-specific settings, including where to cache files and whether to allow downloads, belong in the configuration file described under “Config” in `tools/README.md`.
 | Step | Tool | Limitation |
 |---|---|---|
-| 1 | `python tools/bgm.py analyze-video` | Can only roughly recognise gradient transitions; misses quiet speech; film type is only a rough estimate; “cut to the beat” was checked against only one trailer |
-| 2 | `python tools/bgm.py reactions` (the response to one candidate in one audience; remembers what it has read) | The song identity match (`identity_match`) is often inaccurate; failure to read it does not mean people do not recognise it; the recognition level has no verified threshold |
-| 3 | `python tools/bgm.py fetch` | YouTube only; if the official source is not uploaded, it can fetch only a user upload or cover; matching duration does not mean it is the original |
-| 4 | `python tools/bgm.py lyrics` (check content, find the chorus, and find windows with no singing) | Lyric timings follow the album version; they will be offset if the fetched audio is not the album version |
-| 4 | `python tools/bgm.py analyze-track` and `python tools/bgm.py find-repeats` | Transitions are accurate to around one second; vocal detection is unreliable; they can measure roughness but not whether the music feels rousing |
-| 5 | `python tools/bgm.py beat-match` | Recognises hard cuts only; not reliable for songs with free tempo |
-| 6–7 | `python tools/bgm.py lay`, `python tools/bgm.py check`, and `python tools/bgm.py preview` | Cannot measure character, timbre, visual style, or association in fit; changing songs does not add transition sound effects; recordings with very sharp accents are peak-limited when brought to platform loudness (it will report this) |
-| General | `python tools/bgm.py <command>` (unified entry point, English commands) | The interface language is set by `BGM_LANG` or `lang` |
+| 1 | `bgm analyze-video` | Can only roughly recognise gradient transitions; misses quiet speech; film type is only a rough estimate; “cut to the beat” was checked against only one trailer |
+| 2 | `bgm reactions` (the response to one candidate in one audience; remembers what it has read) | The song identity match (`identity_match`) is often inaccurate; failure to read it does not mean people do not recognise it; the recognition level has no verified threshold |
+| 3 | `bgm fetch` | YouTube only; if the official source is not uploaded, it can fetch only a user upload or cover; matching duration does not mean it is the original |
+| 4 | `bgm lyrics` (check content, find the chorus, and find windows with no singing) | Lyric timings follow the album version; they will be offset if the fetched audio is not the album version |
+| 4 | `bgm analyze-track` and `bgm find-repeats` | Transitions are accurate to around one second; vocal detection is unreliable; they can measure roughness but not whether the music feels rousing |
+| 5 | `bgm beat-match` | Recognises hard cuts only; not reliable for songs with free tempo |
+| 6–7 | `bgm lay`, `bgm check`, and `bgm preview` | Cannot measure character, timbre, visual style, or association in fit; changing songs does not add transition sound effects; recordings with very sharp accents are peak-limited when brought to platform loudness (it will report this) |
+| General | `bgm <command>` (unified entry point, English commands) | The interface language is set by `BGM_LANG` or `lang` |
 | General | `i18n.py`, `i18n_catalog.json` (language layer and translation catalog) | Every prompt, warning, and error has an ID and a complete sentence in English, Chinese, and Japanese; output uses the selected interface language |
 | Maintenance | `check_i18n.py` (checks that every ID has all three languages, placeholders match, and no Chinese or Japanese text remains in the code) | Run it after changing tool messages or fields |
-| General | `python tools/bgm.py demo [folder]` (offline test run) | Requires no network, models, or real music. Uses ffmpeg to generate a 12-second test film and test audio, writes a cue sheet with English field names, then analyzes, lays the music, and runs the self-check. It only confirms the installation. Files stay in the specified folder, or in a newly created temporary folder if none is specified |
+| General | `bgm demo [folder]` (offline test run) | Requires no network, models, or real music. Uses ffmpeg to generate a 12-second test film and test audio, writes a cue sheet with English field names, then analyzes, lays the music, and runs the self-check. It only confirms the installation. Files stay in the specified folder, or in a newly created temporary folder if none is specified |
 | Maintenance | `run_tests.py` (runs all `test_*.py` suites) | On any system, exits with a nonzero status if any suite fails |
 | Maintenance | `check_docs.py` (checks table row counts in each section across the three languages) | Table row counts must match across all three languages |

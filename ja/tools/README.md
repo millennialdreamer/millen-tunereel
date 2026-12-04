@@ -1,5 +1,7 @@
 # ツール
 
+コマンドは `bgm <command>` と書きます。`<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` の略です（`<skill>` は skill のフォルダ。Windows では Python は `<skill>\.venv\Scripts\python`、`.venv` がなければ `python3 <skill>/tools/bgm.py`）。`ja/SKILL.ja.md` の「小さなツール」を参照。
+
 **これらのツールは事実を測り、キューシート（编排单）を実行するだけで、判断はしません。** 曲を選び、並べるのは、`ja/SKILL.ja.md` に従うモデルです。
 
 ## インストール
@@ -11,9 +13,9 @@
    Windows PowerShell では、`py -m venv .venv; .venv\Scripts\Activate.ps1` で環境を作成して有効にします。
 2. `ffmpeg` と `ffprobe` が `PATH` 上にあり、コマンドラインから直接実行できる必要があります。`yt-dlp` は任意で、`requirements.txt` では既定でインストールされません。必要なのは `youtube` 情報源を有効にする場合だけで、そのときは `pip install yt-dlp` でインストールし、コマンドラインから直接実行できることを確認してください。
 3. （任意）発話検出モデルについては、後述の「発話検出モデル」を参照してください。なくてもツールは動きます。
-4. 設定を確認します：`python tools/bgm.py config`。
+4. 設定を確認します：`bgm config`。
 
-オフラインのテストスイートと `demo` は、CI の Linux、Windows、macOS で通っています。実際の映像に音楽を付けたのは Mac 1台だけです。プラグインと Skills CLI によるインストールは、クリーンなマシンではまだ試していません。作者のマシンでのバージョンは `requirements.txt` の末尾に記載しています。
+オフラインのテストスイートと `demo` は、CI の Linux、Windows、macOS で通っています。実際の映像に音楽を付けたのは Mac 1台だけです。プラグインによるインストールは、クリーンな Claude Code の環境で試しました。インストールでき、インストールされたコピーから `demo` が動きます。Skills CLI によるインストールは、クリーンなマシンではまだ試していません。作者のマシンでのバージョンは `requirements.txt` の末尾に記載しています。
 
 ## 設定（マシンごとの設定）
 設定ファイルは `~/.config/bgm-director/config.json` です（フォルダ名は改名前の名前のままなので、改名前の設定もそのまま使えます）。なくてもツールは動きます。各設定は、環境変数が設定ファイルより優先され、設定ファイルが既定値より優先されます：
@@ -33,49 +35,49 @@
 利用規約がアクセスを禁じている情報源や、規約が不明確な情報源を有効にするのは、利用者自身の判断と責任です。情報源を読んでいないことは、誰もその曲に聞き覚えがない（认得）ことを意味しません。理由書（理由书）には、この情報源を読んでいないことを正確に書いてください。
 
 ## 著作権
-`python tools/bgm.py fetch` は YouTube を使います。`sources` で `youtube` を有効にしていない場合は、検索もダウンロードもせずに `source_off`（終了コード 4）を返します。既定では、使用権のある音声ファイルを用意し、そのパスをキューシートの `song` フィールドに直接書きます。`fetch` を使うには、まず `sources`（中国語の旧キー：`"来源"`）に `youtube` を追加して検索できるようにします。ダウンロードするには、さらに `"allow_download": true` を設定するか、その実行だけ `--i-have-rights` を付けます。曲の権利を持っていても、それだけで YouTube からダウンロードしてよいことにはなりません。YouTube の規約では YouTube の許可も必要です。ツールが権利を確認することはできません。
+`bgm fetch` は YouTube を使います。`sources` で `youtube` を有効にしていない場合は、検索もダウンロードもせずに `source_off`（終了コード 4）を返します。既定では、使用権のある音声ファイルを用意し、そのパスをキューシートの `song` フィールドに直接書きます。`fetch` を使うには、まず `sources`（中国語の旧キー：`"来源"`）に `youtube` を追加して検索できるようにします。ダウンロードするには、さらに `"allow_download": true` を設定するか、その実行だけ `--i-have-rights` を付けます。これらを有効にするのは、ユーザーがこの会話の中でそう言ったときだけです（`ja/SKILL.ja.md` の厳守する規則 9）。曲の権利を持っていても、それだけで YouTube からダウンロードしてよいことにはなりません。YouTube の規約では YouTube の許可も必要です。ツールが権利を確認することはできません。
 
 ## ツール
 | コマンド | モジュールファイル | 内容 | 出力 |
 |---|---|---|---|
-| `python tools/bgm.py analyze-video <video> [--subs srt]` | `analyze_video.py` | ショットの長さ、ハードカット、ディゾルブ、画が息をつく箇所、カットが拍に沿っているかを測ります。任意の発話検出モデル（後述）がある場合に限り、発話のある秒と、元の音声（原声）に音楽が含まれているかを調べます。映像タイプ（片型）を推定し、ショットのコンタクトシートを作ります | `video_analysis.json`、`contact_sheet_N.jpg` |
-| `python tools/bgm.py reactions <title> [artist] [--audience zh\|en\|ja\|ko\|…] [--region US] [--aka "その観客層での呼び名"] [--refresh] [--out result.json]` | `reactions.py` | 1つの候補曲が観客層にどう受け止められているかを調べます。観客層の引数には 中文、英文、日文、韩文 のような中国語の言語名も使えます。既定では Wikipedia だけを読みます。対応する情報源を有効にすると、中国語の観客層では NetEase Cloud Music の人気コメント（热评）と Bilibili、他の観客層では YouTube の人気コメント、韓国語では Melon のコメント、日本語ではニコニコ大百科、英語では Know Your Meme も読めます。Wikipedia からは閲覧数、国別の認定、チャートを読みます。情報源ごとに `read`、`not_found`、`fetch_failed`、`source_off` のいずれかを記録します。結果は反応キャッシュに入り、再読しません。 | 結果を表示し、反応キャッシュに記録 |
-| `python tools/bgm.py fetch <title> [artist] [--version piano] [--original-duration seconds] [--query "…"] [--search-only] [--i-have-rights]` | `fetch.py` | 曲名で YouTube の音声を検索し、結果を採点します（オリジナル版を見分けるため）。終了コード：0 取得済み／キャッシュ使用／検索のみ。2 該当なし（誤った結果が選ばれた）。3 取得失敗（ネットワークかダウンロードの問題。再試行してください）。4 未ダウンロード、または情報源がオフ。JSON の値は `source_off` / `no_match` / `fetch_failed` / `not_downloaded` で、日本語表示ではそれぞれ「オフ」「該当なし」「取得失敗」「未ダウンロード」と表示されます | 音声キャッシュ `<title_artist>/audio.m4a`、`source.json` |
-| `python tools/bgm.py analyze-track <audio> [--no-vocal-detect] [--recompute]` | `analyze_track.py` | テンポ、明確な拍の有無、旋律が入る秒、セクション、各セクションのラウドネスと音の厚み（体量）、盛り上がりの境目、フレーズ間のすき間、ダイナミックレンジ、ボーカル帯域の割合、質感（质感）（粗さ、明るさの重心、打楽器の割合）、スマートフォンで失われうる dB を測ります。最低 8 秒必要で、15 秒以下の音声はセクションが 1 つになります | `<audio>.analysis.json` |
-| `python tools/bgm.py lyrics <audio> <title> [artist] [--query a-few-words] [--apply-offset]` | `lyrics.py` | ボーカルのある曲について、歌詞の各行が何秒にあるかを調べます（lrclib.net）。内容の確認、サビ探し、歌の入らない区間探しにだけ使います。歌詞データベースの長さと手元の音声の長さを比べ、2 秒以上の差があれば信頼できないと記します。「位置合わせの提案」は提案にすぎず、既定では時刻をずらしません | `<audio>.lyrics.json` |
-| `python tools/bgm.py find-repeats <audio> <second>` | `find_repeats.py` | 1つの旋律フレーズをテンプレートにして、同じフレーズが現れる箇所をすべて探します | 結果を表示し、`.analysis.json` に記録 |
-| `python tools/bgm.py beat-match <video-analysis.json> <song> --song-start seconds` | `beat_match.py` | 曲を決めた後、拍がカット点（切点）に来る開始位置を探します（少しの速度変更を含めることも可能）。やみくもに探した場合にどれだけ合うかも測り、それより大幅によくなければ合わないと報告します | 結果を表示 |
-| `python tools/bgm.py lay <cue_sheet.json>` | `lay.py` | キューシートに従って音楽を敷き込み（铺片）ます。セグメント、停止、曲内のスキップ（グルーヴを自動でつなぎ直す）、曲の切り替え（重ねる、短くつなぐ、無音を挟む）、速度変更、レベルのステップ（台阶）に対応します。映像タイプに応じて音量を設定し、ナレーション動画（口播）とセリフなし（无台词）の映像は目標ラウドネスに合わせます | 完成した映像または音声トラック、`.music.wav`、`.lay_report.json` |
-| `python tools/bgm.py check <cue_sheet.json>` | `check.py` | 敷き込みの後、4つの区分（機械的な欠陥（硬伤）、注意、フィット、設計）にわたる11項目を確認します。機械的な欠陥に不合格があれば終了コード 1 で終了します。敷き込みの後にキューシートを変更した場合は、敷き込み直しを求めます | `.self_check.json` |
-| `python tools/bgm.py preview <cue_sheet.json>` | `preview.py` | 1つのコマンドで、敷き込みの後にセルフチェック（自查）を行います | 同上 |
-| `python tools/bgm.py config` | `config.py` | 有効な設定を表示します：キャッシュフォルダー、有効な情報源、ダウンロードのオン／オフ、表示言語 | — |
-| `python tools/bgm.py <command>` | `bgm.py` | 統一の入口です。コマンドは英語名です。例：`python tools/bgm.py lay cue_sheet.json` | 選んだコマンドの出力 |
+| `bgm analyze-video <video> [--subs srt]` | `analyze_video.py` | ショットの長さ、ハードカット、ディゾルブ、画が息をつく箇所、カットが拍に沿っているかを測ります。任意の発話検出モデル（後述）がある場合に限り、発話のある秒と、元の音声（原声）に音楽が含まれているかを調べます。映像タイプ（片型）を推定し、ショットのコンタクトシートを作ります | `video_analysis.json`、`contact_sheet_N.jpg` |
+| `bgm reactions <title> [artist] [--audience zh\|en\|ja\|ko\|…] [--region US] [--aka "その観客層での呼び名"] [--refresh] [--out result.json]` | `reactions.py` | 1つの候補曲が観客層にどう受け止められているかを調べます。観客層の引数には 中文、英文、日文、韩文 のような中国語の言語名も使えます。既定では Wikipedia だけを読みます。対応する情報源を有効にすると、中国語の観客層では NetEase Cloud Music の人気コメント（热评）と Bilibili、他の観客層では YouTube の人気コメント、韓国語では Melon のコメント、日本語ではニコニコ大百科、英語では Know Your Meme も読めます。Wikipedia からは閲覧数、国別の認定、チャートを読みます。情報源ごとに `read`、`not_found`、`fetch_failed`、`source_off` のいずれかを記録します。結果は反応キャッシュに入り、再読しません。 | 結果を表示し、反応キャッシュに記録 |
+| `bgm fetch <title> [artist] [--version piano] [--original-duration seconds] [--query "…"] [--search-only] [--i-have-rights]` | `fetch.py` | 曲名で YouTube の音声を検索し、結果を採点します（オリジナル版を見分けるため）。終了コード：0 取得済み／キャッシュ使用／検索のみ。2 該当なし（誤った結果が選ばれた）。3 取得失敗（ネットワークかダウンロードの問題。再試行してください）。4 未ダウンロード、または情報源がオフ。JSON の値は `source_off` / `no_match` / `fetch_failed` / `not_downloaded` で、日本語表示ではそれぞれ「オフ」「該当なし」「取得失敗」「未ダウンロード」と表示されます | 音声キャッシュ `<title_artist>/audio.m4a`、`source.json` |
+| `bgm analyze-track <audio> [--no-vocal-detect] [--recompute]` | `analyze_track.py` | テンポ、明確な拍の有無、旋律が入る秒、セクション、各セクションのラウドネスと音の厚み（体量）、盛り上がりの境目、フレーズ間のすき間、ダイナミックレンジ、ボーカル帯域の割合、質感（质感）（粗さ、明るさの重心、打楽器の割合）、スマートフォンで失われうる dB を測ります。最低 8 秒必要で、15 秒以下の音声はセクションが 1 つになります | `<audio>.analysis.json` |
+| `bgm lyrics <audio> <title> [artist] [--query a-few-words] [--apply-offset]` | `lyrics.py` | ボーカルのある曲について、歌詞の各行が何秒にあるかを調べます（lrclib.net）。内容の確認、サビ探し、歌の入らない区間探しにだけ使います。歌詞データベースの長さと手元の音声の長さを比べ、2 秒以上の差があれば信頼できないと記します。「位置合わせの提案」は提案にすぎず、既定では時刻をずらしません | `<audio>.lyrics.json` |
+| `bgm find-repeats <audio> <second>` | `find_repeats.py` | 1つの旋律フレーズをテンプレートにして、同じフレーズが現れる箇所をすべて探します | 結果を表示し、`.analysis.json` に記録 |
+| `bgm beat-match <video-analysis.json> <song> --song-start seconds` | `beat_match.py` | 曲を決めた後、拍がカット点（切点）に来る開始位置を探します（少しの速度変更を含めることも可能）。やみくもに探した場合にどれだけ合うかも測り、それより大幅によくなければ合わないと報告します | 結果を表示 |
+| `bgm lay <cue_sheet.json>` | `lay.py` | キューシートに従って音楽を敷き込み（铺片）ます。セグメント、停止、曲内のスキップ（グルーヴを自動でつなぎ直す）、曲の切り替え（重ねる、短くつなぐ、無音を挟む）、速度変更、レベルのステップ（台阶）に対応します。映像タイプに応じて音量を設定し、ナレーション動画（口播）とセリフなし（无台词）の映像は目標ラウドネスに合わせます | 完成した映像または音声トラック、`.music.wav`、`.lay_report.json` |
+| `bgm check <cue_sheet.json>` | `check.py` | 敷き込みの後、4つの区分（機械的な欠陥（硬伤）、注意、フィット、設計）にわたる11項目を確認します。機械的な欠陥に不合格があれば終了コード 1 で終了します。敷き込みの後にキューシートを変更した場合は、敷き込み直しを求めます | `.self_check.json` |
+| `bgm preview <cue_sheet.json>` | `preview.py` | 1つのコマンドで、敷き込みの後にセルフチェック（自查）を行います | 同上 |
+| `bgm config` | `config.py` | 有効な設定を表示します：キャッシュフォルダー、有効な情報源、ダウンロードのオン／オフ、表示言語 | — |
+| `bgm <command>` | `bgm.py` | 統一の入口です。コマンドは英語名です。例：`bgm lay cue_sheet.json` | 選んだコマンドの出力 |
 | — | `i18n.py` | 表示言語の層です。フィールド名、値、メッセージは `tools/i18n_catalog.json` に従います | 英語、中国語、日本語の表示 |
 | `python tools/check_i18n.py` | `check_i18n.py` | すべてのメッセージIDに英語、中国語、日本語の版があるか、プレースホルダーが一致するか、コードに中国語や日本語の文字列が残っていないかを確認します | 問題があれば表示 |
-| `python tools/bgm.py demo [folder]` | `demo.py` | オフライン：ffmpeg で 12 秒のテスト映像とテスト音を作り、英語フィールドのキューシートを書き、テスト音を分析して敷き込み、セルフチェックします。インストールが動くことだけを確かめるものです | ファイルはフォルダーに残る。省略すると一時フォルダーを作成 |
+| `bgm demo [folder]` | `demo.py` | オフライン：ffmpeg で 12 秒のテスト映像とテスト音を作り、英語フィールドのキューシートを書き、テスト音を分析して敷き込み、セルフチェックします。インストールが動くことだけを確かめるものです | ファイルはフォルダーに残る。省略すると一時フォルダーを作成 |
 | `python tools/run_tests.py` | `run_tests.py` | どの OS でも `tools/test_*.py` のすべてのスイートを実行し、1つでも失敗すれば 0 以外で終了します | テスト結果 |
 | `python tools/check_docs.py` | `check_docs.py` | 3言語の版で、各節の表の行数が同じかを確認します | 確認結果 |
 
-キューシートの形式と全フィールドの意味は `ja/references/07_cue_sheet_format.md` に記載しています。各コマンドには表にあるより多くのオプションがあり、`python tools/bgm.py <command> -h` ですべて表示できます。
+キューシートの形式と全フィールドの意味は `ja/references/07_cue_sheet_format.md` に記載しています。各コマンドには表にあるより多くのオプションがあり、`bgm <command> -h` ですべて表示できます。
 
 ## 1本の映像の進め方
 ```bash
 cd <skill-directory>
-python tools/bgm.py analyze-video film.mp4 [--subs film.srt]
-python tools/bgm.py reactions "曲名" "アーティスト" --audience <language-code> # 映像を誰に見せるか。例：--audience en
-python tools/bgm.py fetch "曲名" "アーティスト" --original-duration 153 # 手元にある音声は取得不要
-python tools/bgm.py analyze-track <audio>
-python tools/bgm.py find-repeats <audio> <合わせたい秒>       # 必要なとき
-python tools/bgm.py beat-match <video-analysis.json> <audio> --song-start 12.4 # 映像がすでに拍に合わせて編集されている場合だけ
-python tools/bgm.py preview cue_sheet.json
+bgm analyze-video film.mp4 [--subs film.srt]
+bgm reactions "曲名" "アーティスト" --audience <language-code> # 映像を誰に見せるか。例：--audience en
+bgm fetch "曲名" "アーティスト" --original-duration 153 # 手元にある音声は取得不要
+bgm analyze-track <audio>
+bgm find-repeats <audio> <合わせたい秒>       # 必要なとき
+bgm beat-match <video-analysis.json> <audio> --song-start 12.4 # 映像がすでに拍に合わせて編集されている場合だけ
+bgm preview cue_sheet.json
 ```
 結果は試聴版（试听片）です。人が最初から最後まで聴いて承認するまで、公開しないでください。セルフチェックには常に `"approval_required": true`（中国語のキーは `"需要人批准"`）と `"human_approved": false`（中国語のキーは `"有人批准过"`）が入ります。終了コード 0 は機械的な欠陥の不合格が 0 件だったという意味でしかなく、試聴版を公開してよいという意味ではありません。自動化したパイプラインはこれらのフィールドを確認し、承認を記録するためにこれらを変更してよいのは人だけです。
 
 ## 最小例（ネットワークもモデルも不要）
 ```bash
-python tools/bgm.py demo [folder]
+bgm demo [folder]
 ```
-`python tools/bgm.py demo [folder]` は ffmpeg で 12 秒のテスト映像とテスト音を作り、英語フィールドのキューシートを書き、テスト音を分析して映像の下に敷き込み、セルフチェックします。ネットワーク、モデル、実際の音楽は使いません。ファイルは指定したフォルダーに残ります。省略すると一時フォルダーを作成します。インストールが動くことだけを確かめるものです。
+`bgm demo [folder]` は ffmpeg で 12 秒のテスト映像とテスト音を作り、英語フィールドのキューシートを書き、テスト音を分析して映像の下に敷き込み、セルフチェックします。ネットワーク、モデル、実際の音楽は使いません。ファイルは指定したフォルダーに残ります。省略すると一時フォルダーを作成します。インストールが動くことだけを確かめるものです。
 
 ## 発話検出モデル（任意）
 字幕が指定されていない場合、敷き込みツールが元の音声で発話のある秒を検出して保護するのは、任意の PANNs パッケージをインストールし、2つのモデルファイルを配置した場合だけです。曲の分析ツールも PANNs を使ってボーカルを推定します。必要なものは次のとおりです：
@@ -125,7 +127,7 @@ python tools/check_docs.py
 - ニコニコ大百科：<https://dic.nicovideo.jp/robots.txt>（サイトの規約本文は読んでいません）
 
 ## 言語
-表示言語は `BGM_LANG` または設定の `lang` で指定します：`en`（既定）、`zh`、`ja`。統一の入口は `python tools/bgm.py <command>` です。コマンドラインで `--lang ja` も使え、コマンドの前後どちらに置いてもかまいません。
+表示言語は `BGM_LANG` または設定の `lang` で指定します：`en`（既定）、`zh`、`ja`。統一の入口は `bgm <command>` です。コマンドラインで `--lang ja` も使え、コマンドの前後どちらに置いてもかまいません。
 
 プログラムは英語で書かれています：ファイル名、関数名、フィールド名、値、出力ファイル名です。中国語の旧スクリプト名はなくなりました。`common.py` は共有モジュールで、独自のコマンドはありません。
 
@@ -153,7 +155,7 @@ python tools/check_docs.py
 - 映像分析：「拍に合わせて編集されているか」は予告編1本でしか確認していません。発話検出は、セリフ7行の映像で発話を5か所検出しました。
 - ビート合わせ（对拍）：予告編とその元の音声を組み合わせると79%が一致と報告されました（やみくもに探した場合は通常39%）。
 - 反応調査：中国語の経路では200曲以上を読みました。英語、日本語、韓国語、スペイン語は、それぞれ1、2曲で最初から最後まで通しただけです。
-- **未検証**：クリーンなマシンでのプラグインと Skills CLI によるインストール。Windows や Linux での実際の映像（オフラインのテストスイートと `demo` は CI の Linux、Windows、macOS で通っていますが、実際の映像に音楽を付けたのは Mac 1台だけです）。長い映像（映像と音声を丸ごとメモリに読み込むので、数十分の映像では大量のメモリを使います）。速度変更が聴感上どう聞こえるか。他の言語のナレーション。
+- **未検証**：クリーンなマシンでの Skills CLI によるインストール（プラグインによるインストールはクリーンな Claude Code の環境で試しました）。Windows や Linux での実際の映像（オフラインのテストスイートと `demo` は CI の Linux、Windows、macOS で通っていますが、実際の映像に音楽を付けたのは Mac 1台だけです）。長い映像（映像と音声を丸ごとメモリに読み込むので、数十分の映像では大量のメモリを使います）。速度変更が聴感上どう聞こえるか。他の言語のナレーション。
 
 ## 既知の制約
 - **音を聴けません。** すべての判断は、曲についての知識と測定値に基づいています。
