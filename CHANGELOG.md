@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.13.1 (2026-12-04)
 
+- **Only the user turns downloading on** (new hard rule 9): the agent never passes `--i-have-rights`, sets `allow_download` or adds a source on its own; it does so only when the user says so in the conversation.
+- `SKILL.md` says to run the tools with the skill's own `.venv/bin/python` and to install missing packages there; the missing-package message says how.
+- The demo notes named the wrong licence (MIT); they now say Apache-2.0, like `LICENSE`.
+- `tools/README.md` explains why the config folder keeps the old name.
 - `SKILL.md` front matter: the licence field said MIT; it now says Apache-2.0, like `LICENSE`. The description was 1,167 characters, over the 1,024 that skill loaders accept; it is now shorter and says the same things. The release check now fails on either.
 - The plugin route was tried from a clean Claude Code profile: it installs, and the offline demo runs from the installed copy.
 - **Relative paths in a cue sheet are read from the cue sheet's own folder**, so the tools can be run from anywhere. Before, they were read from the folder the command ran in, while `SKILL.md` said to run from the skill folder: an agent that did both could not find the film, or wrote the preview into the skill (inside the plugin cache, for a plugin install). A path that exists only relative to the current folder still works. A web address in a cue sheet is no longer handed to ffmpeg; it is treated as a local path.

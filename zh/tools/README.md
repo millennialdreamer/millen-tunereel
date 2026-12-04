@@ -16,7 +16,7 @@
 离线测试和 `demo` 在自动测试的 Linux、Windows、macOS 上都跑通了；真片子只在一台 Mac 上配过；插件和 Skills CLI 两种装法还没在干净机器上真装过。作者机器上的版本写在 `requirements.txt` 末尾。
 
 ## 配置（每台机器不一样的东西）
-配置文件 `~/.config/bgm-director/config.json`，没有也能跑。读取顺序：环境变量 > 配置文件 > 默认值。
+配置文件 `~/.config/bgm-director/config.json`（文件夹沿用技能改名前的名字，改名前装好的照样能用），没有也能跑。读取顺序：环境变量 > 配置文件 > 默认值。
 
 | 键 | 环境变量 | 默认 | 是什么 |
 |---|---|---|---|

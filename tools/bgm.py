@@ -33,9 +33,9 @@ _SHEET = ("lay", "check", "preview")
 _SHEET_USAGE = {"en": "usage: python bgm.py {0} <cue_sheet.json>\n\n{1}\nThe cue sheet format is in references/07_cue_sheet_format.md.",
                 "zh": "用法：python bgm.py {0} <编排单.json>\n\n{1}\n编排单怎么写见 zh/references/07_编排单格式.md。",
                 "ja": "使い方: python bgm.py {0} <cue_sheet.json>\n\n{1}\nキューシートの書き方は ja/references/07_cue_sheet_format.md を参照。"}
-_MISSING = {"en": "Python package \"{0}\" is not installed. Run: pip install -r requirements.txt",
-            "zh": "缺 Python 包「{0}」。先跑：pip install -r requirements.txt",
-            "ja": "Python パッケージ「{0}」がインストールされていません。実行: pip install -r requirements.txt"}
+_MISSING = {"en": "Python package \"{0}\" is not installed for this Python. In the skill folder run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt, then run the tools with .venv/bin/python",
+            "zh": "这个 Python 缺包「{0}」。在技能目录里跑：python3 -m venv .venv && .venv/bin/pip install -r requirements.txt，之后用 .venv/bin/python 跑工具",
+            "ja": "この Python には「{0}」パッケージがありません。skill のフォルダで python3 -m venv .venv && .venv/bin/pip install -r requirements.txt を実行し、以後は .venv/bin/python でツールを動かしてください"}
 _FAILED = {
     "not_found": {"en": "File not found: {0}", "zh": "找不到文件：{0}", "ja": "ファイルが見つかりません: {0}"},
     "bad_json": {"en": "This file is not valid JSON ({0}). Check the cue sheet for a missing comma, quote or bracket.",

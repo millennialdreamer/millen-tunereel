@@ -16,7 +16,7 @@
 The offline suites and `demo` pass in CI on Linux, Windows and macOS. Real films have been scored on one Mac only. The plugin and Skills CLI install routes have not been tried on a clean machine. The versions on the author's machine are listed at the end of `requirements.txt`.
 
 ## Config (machine-specific settings)
-The config file is `~/.config/bgm-director/config.json`; the tools run without it. For each setting, the environment variable takes precedence over the config file, which takes precedence over the default:
+The config file is `~/.config/bgm-director/config.json` (the folder keeps the skill's earlier name, so setups from before the rename keep working); the tools run without it. For each setting, the environment variable takes precedence over the config file, which takes precedence over the default:
 
 | Key (old Chinese key) | Environment variable | Default | What it controls |
 |---|---|---|---|

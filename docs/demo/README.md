@@ -94,4 +94,4 @@ The result is `scored.mp4` in the working folder.
 | Music: "Sneaky Snitch" | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `caminandes2_scored.mp4` | The film above with its soundtrack removed and the track above edited and laid under it | The two licences above apply to their parts |
 
-The repository's MIT licence covers the code and documents, not these two video files.
+The repository's Apache-2.0 licence covers the code and documents, not these two video files.

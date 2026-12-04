@@ -96,4 +96,4 @@ python <skill>/tools/bgm.py preview cue_sheet.json
 | 音乐：「Sneaky Snitch」 | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `caminandes2_scored.mp4` | 上面那部片去掉原声，铺上经过剪接的上面那首曲子 | 两部分各自适用上面两个许可 |
 
-仓库的 MIT 许可只管代码和说明，不管这两个视频文件。
+仓库的 Apache-2.0 许可只管代码和说明，不管这两个视频文件。
