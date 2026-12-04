@@ -31,6 +31,7 @@ import i18n
 from i18n import t, tprint as print
 import numpy as np
 from common import (
+    load_cue_sheet,
     load,
     rms_db,
     read_subtitles,
@@ -73,7 +74,7 @@ def find_nearest_value(item, values, tolerance=1.0):
 
 
 def check_mix(cue_sheet_path):
-    cue_sheet = i18n.load_path(cue_sheet_path)
+    cue_sheet = load_cue_sheet(cue_sheet_path)
     output_base = os.path.expanduser(cue_sheet["out"])
     lay_report = i18n.load_path(find_existing(output_base, "lay_report"))
     if lay_report.get("cue_sheet_hash"):

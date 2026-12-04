@@ -83,6 +83,7 @@ import i18n
 from i18n import t, tprint as print
 import numpy as np
 from common import (
+    load_cue_sheet,
     OUTPUT_NAMES,
     find_existing,
     out_path,
@@ -205,7 +206,7 @@ def align_transition_seam(S1, p1, S2, p2, search_range_s=0.5, lookahead_s=2.5):
 
 
 def lay_music(cue_sheet_path):
-    sheet = i18n.load_path(cue_sheet_path)
+    sheet = load_cue_sheet(cue_sheet_path)
     for field in i18n.unknown_fields(cue_sheet_path):
         print(t("lay.unknown_field", field=field))
     film_path, output_path = os.path.expanduser(sheet["film"]), os.path.expanduser(sheet["out"])

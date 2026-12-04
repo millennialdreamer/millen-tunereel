@@ -123,5 +123,37 @@ class CommonTests(unittest.TestCase):
             self.assertEqual(self.common.out_path(Path(directory) / "video.mp4", "analysis_dir"), str(Path(directory) / "_bgm_analysis_video"))
 
 
+    def test_cue_sheet_paths_are_read_from_its_own_folder(self):
+        import json
+        with tempfile.TemporaryDirectory() as project, tempfile.TemporaryDirectory() as elsewhere:
+            Path(project, "film.mp4").write_bytes(b"")
+            Path(project, "tracks").mkdir()
+            Path(project, "tracks", "a.mp3").write_bytes(b"")
+            sheet = Path(project, "cue_sheet.json")
+            sheet.write_text(json.dumps({"film": "film.mp4", "song": "tracks/a.mp3", "out": "scored.mp4",
+                                         "segments": [{"song": "http://example.com/x.mp3"}]}), encoding="utf-8")
+            here = os.getcwd()
+            try:
+                os.chdir(elsewhere)
+                loaded = self.common.load_cue_sheet(str(sheet))
+            finally:
+                os.chdir(here)
+            real = os.path.realpath
+            self.assertEqual(real(loaded["film"]), real(Path(project, "film.mp4")))
+            self.assertEqual(real(loaded["song"]), real(Path(project, "tracks", "a.mp3")))
+            self.assertEqual(real(loaded["out"]), real(Path(project, "scored.mp4")))
+            self.assertTrue(os.path.isabs(loaded["segments"][0]["song"]), "a URL must become a local path, never a network address")
+            # Before v0.14 relative paths were read from the current folder: a sheet written that way still works.
+            other = Path(elsewhere, "sheets"); other.mkdir()
+            old = other / "old.json"
+            old.write_text(json.dumps({"film": "film.mp4", "out": "scored.mp4"}), encoding="utf-8")
+            try:
+                os.chdir(project)
+                loaded = self.common.load_cue_sheet(str(old))
+            finally:
+                os.chdir(here)
+            self.assertEqual(real(loaded["film"]), real(Path(project, "film.mp4")))
+            self.assertEqual(real(loaded["out"]), real(Path(project, "scored.mp4")))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

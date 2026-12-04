@@ -62,6 +62,39 @@ def find_existing(base, kind, index=None):
     return old_path if os.path.exists(old_path) else new_path
 
 
+def load_cue_sheet(path):
+    """Read a cue sheet. Relative paths in it are read from the cue sheet's own folder, so the
+    tools can be run from anywhere (the skill folder included). A file found only relative to the
+    current folder is still used, as before v0.14; "out" then stays relative to the current folder too."""
+    sheet = i18n.load_path(path)
+    base = os.path.dirname(os.path.abspath(os.path.expanduser(path)))
+    from_cwd = False
+
+    def resolve(value, is_input=True):
+        nonlocal from_cwd
+        if not isinstance(value, str) or not value:
+            return value
+        value = os.path.expanduser(value)
+        if os.path.isabs(value):
+            return value
+        beside = os.path.join(base, value)
+        if is_input and not os.path.exists(beside) and os.path.exists(value):
+            from_cwd = True
+            return os.path.abspath(value)
+        return beside
+
+    for key in ("film", "song", "subtitles"):
+        if key in sheet:
+            sheet[key] = resolve(sheet[key])
+    for segment in sheet.get("segments") or []:
+        if isinstance(segment, dict) and "song" in segment:
+            segment["song"] = resolve(segment["song"])
+    if "out" in sheet:
+        out = os.path.expanduser(sheet["out"]) if isinstance(sheet["out"], str) else sheet["out"]
+        sheet["out"] = os.path.abspath(out) if from_cwd and isinstance(out, str) else resolve(out, is_input=False)
+    return sheet
+
+
 def ensure_audio_cache():
     ensure_configured_directory("audio_cache")
 

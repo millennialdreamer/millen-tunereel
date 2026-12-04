@@ -5,7 +5,7 @@ license: "Apache-2.0"
 compatibility: "Needs Python 3.10+ with the packages in requirements.txt, and ffmpeg and ffprobe on PATH. Network access is used only for optional lookups (Wikipedia by default)."
 ---
 
-Language: this is the authoritative English `SKILL.md`; the Chinese version has the same content. The program is written in English: file names, function names, field names, values, and output file names. The Chinese script files are gone; run tools as `python tools/bgm.py <command>`. Chinese field names and values in the cue sheet (编排单) still work and can be mixed with English. Chinese command-line parameter aliases (such as `--观众`) and old Chinese config keys still work. Old cache and analysis files with Chinese file names and fields can still be read. The interface language is set by `BGM_LANG` or `lang` in the config and can be `en` (the default), `zh`, or `ja`; to use Chinese, set `BGM_LANG=zh` or write `"lang": "zh"` in the config file. In `zh`, JSON output uses exactly the same Chinese field names and values as before. If `--audience` is omitted, the audience defaults to the interface language.
+Language: this English `SKILL.md` is authoritative; `zh/SKILL.zh.md` and `ja/SKILL.ja.md` say the same. The interface language is `BGM_LANG` or `lang` in the config: `en` (default), `zh` or `ja`; without `--audience` the audience follows it. Chinese field names in a cue sheet (编排单) still work; older Chinese names and files are covered in `tools/README.md`.
 
 # Scoring skill (配乐) (v0.13)
 
@@ -48,7 +48,7 @@ What the user says this time > project config > taste profile > the starting val
 5. **Save a song's problems with arrangement first.** If one section is too big, vocals cover dialogue lines (台词), the ending is hard to close, or the intro is too quiet: first try skipping, pausing, ending early, or raising that section a little; change songs only if that does not save it.
 6. **Even if every meter shows no fault, it may only mean that nothing went wrong.** A self-check measures hard faults, not fit.
 7. **Change only the layer that was named.** See “five layers (五层)”.
-8. **Give the user a preview they can play with one click**, not paths and links. Report only measured numbers; do not say “passed” or “verified”.
+8. **Give the user a preview they can play with one click**, not paths and links. Report only measured numbers; do not say “passed” or “verified”. A `Pass` line in the self-check means only that one measured item showed no fault; it is not a verdict on the film.
 
 ## Two directions: fit-first and recognition-first
 When “no fault and fitting” is still not enough, what is missing is the moment that makes people like the film because of the song. Choose between the two directions **before choosing songs. Record the choice in the track brief and in the cue sheet’s `"direction"` field.** In the cue sheet, `direction` is a note. The tools do not read or use it.
@@ -240,7 +240,7 @@ Risk:      what is uncertain; what cannot be measured; which song is the fallbac
 | `UPDATING.md` | What to add during regular updates | Maintenance |
 
 ## Small tools
-From the skill directory, run `python tools/bgm.py <command>`. See `tools/README.md` for installation, dependencies, each tool’s parameters, and known limitations. Machine-specific settings, including where to cache files and whether to allow downloads, belong in the configuration file described under “Config” in `tools/README.md`.
+Run `python <skill directory>/tools/bgm.py <command>` from anywhere, the user's project folder included. Relative paths in a cue sheet are read from the cue sheet's own folder, so keep the cue sheet next to the film and write `"film": "cut.mp4"`. See `tools/README.md` for installation, dependencies, each tool’s parameters, and known limitations. Machine-specific settings, including where to cache files and whether to allow downloads, belong in the configuration file described under “Config” in `tools/README.md`.
 | Step | Tool | Limitation |
 |---|---|---|
 | 1 | `python tools/bgm.py analyze-video` | Can only roughly recognise gradient transitions; misses quiet speech; film type is only a rough estimate; “cut to the beat” was checked against only one trailer |
