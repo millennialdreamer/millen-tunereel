@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.14.0 (2026-12-05)
+
+- **Method first.** `SKILL.md` (and the Chinese and Japanese versions) opens with “The method (by hand or in any tool)”: seven rules that make scoring work without the toolkit (read the film first; name one existing track, not a menu; speech stays on top; stop and breathe where the film does; one timed climax at most; listen start to finish before publishing; rights first). The `bgm` tools automate and check them. A new “Make it yours” section lists what a user can change: their own tracks and sources, levels, taste and rules, sound worlds, language and folders.
+- **A malformed cue sheet gives one line, not a traceback.** `lay`, `check` and `preview` now check the cue sheet's shape before using it: an object at the top (not an array or a string), file paths as text, `segments` as a list of objects, `steps` as a list of objects, `dialogue_windows` as `[start, end]` pairs, and numbers where numbers belong (segment times, levels, `key_moment` and the rest). A wrong shape names the field and segment and exits with code 1, in English, Chinese or Japanese. A number written in quotes (`"12.5"`) is still accepted.
+- **The demo clips no longer ship with the skill.** The two demo videos (10 MB) were copied into every install, plugin and Skills CLI included. They are now linked from tag `v0.13.2`; the demo write-up, the cue sheet and the offline `bgm demo` are unchanged. `docs/index.html`, a demo page that was never served (GitHub Pages is not on for this repository; the collection's page is millen-reels), is removed with them.
+- The demo write-up said relative paths in a cue sheet were read from the folder the command runs in; since v0.13.1 they are read from the cue sheet's own folder. It now says so. The cue sheet format notes said “as before v0.14” for the same change; they now say v0.13.1.
+- One version everywhere: `0.14.0` in the three `SKILL.md` titles, `.claude-plugin/plugin.json`, this file and the User-Agent the tools send (`VERSION` in `tools/config.py`; before, the titles said v0.13, the plugin 0.13.2 and the User-Agent 0.13). A test checks that they agree.
+- `check_i18n.py` no longer lists 18 messages as unused: they are used through a computed id (`analyze_video.change_*`), a constant (`fetch.disabled_note`) or by the tests. It now counts those uses; no message was removed.
+- `.github/dependabot.yml` keeps the GitHub Actions in the workflow up to date (weekly).
+
 ## v0.13.2 (2026-12-04)
 
 - **One command form everywhere.** `SKILL.md` defines `bgm <command>` once at the top as short for `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` (`python3 <skill>/tools/bgm.py` without a `.venv`), and the seven steps, `references/`, `tools/README.md` and the tools' own messages now use it. Before, “Small tools” said to use the skill's `.venv` from any folder while the steps still said `python tools/bgm.py`, which works only from the skill folder.

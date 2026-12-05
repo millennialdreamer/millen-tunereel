@@ -11,6 +11,8 @@ import os, sys
 from i18n import display, load, t, tprint as print
 
 
+VERSION = "0.14.0"          # the same in the SKILL.md titles, .claude-plugin/plugin.json and CHANGELOG.md
+
 # Legacy config-file and caller keys, accepted alongside the English keys.
 _KEY_ALIASES = {
     "音频缓存": "audio_cache",

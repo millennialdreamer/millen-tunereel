@@ -6,8 +6,8 @@ A real run of the seven steps on a film anyone may redistribute, with music anyo
 
 | File | What it is |
 |---|---|
-| [`caminandes2_scored.mp4`](caminandes2_scored.mp4) | The skill's result: the film's own soundtrack muted, one existing track laid under it |
-| [`caminandes2_original.mp4`](caminandes2_original.mp4) | The same seventy seconds with the film's own score and sound, for comparison |
+| [`caminandes2_scored.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4) | The skill's result: the film's own soundtrack muted, one existing track laid under it |
+| [`caminandes2_original.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4) | The same seventy seconds with the film's own score and sound, for comparison |
 | [`cue_sheet.json`](cue_sheet.json) | The cue sheet the agent wrote; `python tools/bgm.py preview cue_sheet.json` turns it into the scored file |
 
 **Read this first.** The film already has a score, written for it by Jan Morgenstern, and it won an award. This demo does not claim to beat it. It shows what the skill does when it is handed a picture and has to find something that already exists: which track it names, why, what it does with it, and what it admits it cannot judge. Whether the result is any good is for a listener to say; the tools cannot hear.
@@ -69,9 +69,9 @@ Measured afterwards on the laid music track: silent from 30.9 to 32.3 s; loudest
 
 ## Run it yourself
 
-The music and the full film are not in this repository. Get "Sneaky Snitch" from incompetech.com and the film from the Internet Archive (item `Caminandes2GranDillama`).
+The music and the full film are not in this repository, and the two clips above are not in the current tree either: they stay at tag `v0.13.2`, so that installing the skill does not copy 10 MB of video. Get "Sneaky Snitch" from incompetech.com and the film from the Internet Archive (item `Caminandes2GranDillama`).
 
-Paths in a cue sheet are read relative to the folder you run the command from, so work in a folder of your own:
+Relative paths in a cue sheet are read from the cue sheet's own folder, wherever you run the command, so keep the film and the track next to it:
 
 1. Make a working folder and copy [`cue_sheet.json`](cue_sheet.json) into it.
 2. Cut 0:55–2:05 of the film and save it there as `film.mp4`.

@@ -6,8 +6,8 @@
 
 | 文件 | 是什么 |
 |---|---|
-| [`caminandes2_scored.mp4`](caminandes2_scored.mp4) | 技能的结果：片子自己的声音静掉，铺上一首现成的曲子 |
-| [`caminandes2_original.mp4`](caminandes2_original.mp4) | 同样七十秒，带片子自己的配乐和音效，用来对照 |
+| [`caminandes2_scored.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4) | 技能的结果：片子自己的声音静掉，铺上一首现成的曲子 |
+| [`caminandes2_original.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4) | 同样七十秒，带片子自己的配乐和音效，用来对照 |
 | [`cue_sheet.json`](cue_sheet.json) | AI 写的编排单；`python tools/bgm.py preview cue_sheet.json` 照它铺出配乐后的那条 |
 
 **先读这段。** 这部片本来就有配乐，是 Jan Morgenstern 专门为它写的，还拿过奖。这个演示不说自己比它好。它展示的是：只给技能一段画面，让它去找一首已经存在的音乐时，它点了哪首、为什么、怎么用、承认自己判断不了什么。结果好不好要人听了才算，工具听不到声音。
@@ -71,9 +71,9 @@
 
 ## 自己跑一遍
 
-音乐和完整的片子不在这个仓库里。Sneaky Snitch 到 incompetech.com 取，片子到 Internet Archive 取（条目 `Caminandes2GranDillama`）。
+音乐和完整的片子不在这个仓库里；上面那两段片子现在的版本里也没有，留在标签 `v0.13.2` 下，这样装技能时不会拷进 10 MB 视频。Sneaky Snitch 到 incompetech.com 取，片子到 Internet Archive 取（条目 `Caminandes2GranDillama`）。
 
-编排单里的路径是按「你在哪个文件夹里跑命令」来找的，所以在你自己的文件夹里做：
+编排单里的相对路径按编排单所在的文件夹来找，跟在哪里跑命令无关，所以把片子和曲子放在编排单旁边：
 
 1. 建一个工作文件夹，把 [`cue_sheet.json`](cue_sheet.json) 拷进去。
 2. 把片子的 0:55–2:05 截出来，存成这个文件夹里的 `film.mp4`。

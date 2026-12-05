@@ -1,7 +1,7 @@
 {
   "name": "millen-tunereel",
   "description": "Score a video with existing music: the agent names one track, lays it under the cut, sets the levels and self-checks what a machine can measure.",
-  "version": "0.13.2",
+  "version": "0.14.0",
   "author": {
     "name": "millennialdreamer",
     "url": "https://github.com/millennialdreamer"

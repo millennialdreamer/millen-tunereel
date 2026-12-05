@@ -15,9 +15,7 @@ reactions/
 *.ogg
 *.opus
 *.srt
-# The two demo clips are the only media in the repository.
-!docs/demo/caminandes2_original.mp4
-!docs/demo/caminandes2_scored.mp4
+# No media in the repository: the demo clips are linked from tag v0.13.2 (see docs/demo/README.md).
 *.歌词.json
 *.量.json
 *.铺片报告.json

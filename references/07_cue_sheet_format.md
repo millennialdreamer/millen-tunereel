@@ -14,7 +14,7 @@ Three film types (片型) use three volume rules: drama (戏), voiceover (口播
 bgm lay <cue_sheet.json>      (normally use bgm preview, which then runs self-check (自查))
 ```
 
-Relative paths in the cue sheet (`film`, `song`, `subtitles`, `out`, a segment's `song`) are read from the cue sheet's own folder, wherever the command is run from. A path that exists only relative to the current folder is still accepted, as before v0.14. Paths must be local files; a web address is not fetched.
+Relative paths in the cue sheet (`film`, `song`, `subtitles`, `out`, a segment's `song`) are read from the cue sheet's own folder, wherever the command is run from. A path that exists only relative to the current folder is still accepted, as before v0.13.1. Paths must be local files; a web address is not fetched.
 
 ## Cue sheet (JSON)
 

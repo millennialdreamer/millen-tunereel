@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 
 from common import get_duration, out_path, save
-from config import get_config
+from config import VERSION, get_config
 from i18n import t, tprint as print
 
 
@@ -25,7 +25,7 @@ def search_lyrics(title, artist):
         "https://lrclib.net/api/search?"
         + query,
         headers={
-            "User-Agent": "millen-tunereel/0.13 (https://github.com/millennialdreamer/millen-tunereel"
+            "User-Agent": f"millen-tunereel/{VERSION} (https://github.com/millennialdreamer/millen-tunereel"
             + ("; " + contact if contact else "")
             + ") python-urllib"
         },

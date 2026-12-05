@@ -50,7 +50,7 @@ millen-tunereel は [millen-reels](https://github.com/millennialdreamer/millen-r
 
 ## 実際の映像で聴く
 
-オープンな映画『Caminandes 2』の70秒に、再配布できる3曲の中からスキルが音楽を付けました：[結果](docs/demo/caminandes2_scored.mp4)、[比較用の作品本来のサウンドトラック](docs/demo/caminandes2_original.mp4)、[実行の記録](docs/demo/README.ja.md)。記録には、どの曲を名指しし、なぜ選んだか、音楽を止めた1か所、セルフチェックが出力した内容、このデモが示していないことを書いています。
+オープンな映画『Caminandes 2』の70秒に、再配布できる3曲の中からスキルが音楽を付けました：[結果](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4)、[比較用の作品本来のサウンドトラック](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4)、[実行の記録](docs/demo/README.ja.md)。記録には、どの曲を名指しし、なぜ選んだか、音楽を止めた1か所、セルフチェックが出力した内容、このデモが示していないことを書いています。
 
 ## インストール
 
@@ -156,7 +156,7 @@ Windows PowerShell では、3行目を `py -m venv .venv; .venv\Scripts\Activate
 | `references/`（日本語版 `ja/references/`） | 方法の解説、38枚の「サウンドワールド（声音世界）」カード、連想リスク、質感辞典、曲の組み立てテクニック、観客層が聞き覚えのある曲の探し方、キューシートの形式、手順ごとの完全なチェックリスト |
 | `tools/` | `bgm.py` とその裏のツール：映像の分析、曲への反応の調査、曲の分析、映像の下への音楽の敷き込み、セルフチェック。[`ja/tools/README.md`](ja/tools/README.md) を参照 |
 | `templates/`（日本語版 `ja/templates/`） | 空のテンプレート：好みプロファイル、プロジェクト設定、使用済み曲リスト、選曲メモ（点歌单） |
-| `docs/demo/` | オープンな映画での実際の実行：音楽を付けた結果、比較用のオリジナル、キューシート、セルフチェックの出力 |
+| `docs/demo/` | オープンな映画での実際の実行：経過、キューシート、セルフチェックの出力。音楽を付けた結果と比較用のオリジナルはタグ `v0.13.2` へのリンクで、インストール時に動画はコピーされません |
 | `AGENTS.md`、`.claude-plugin/` | エージェント向けのインストールと保守の説明。Claude Code がこのリポジトリをプラグインとしてインストールするためのマニフェスト |
 | `zh/`、`ja/` | 同じ文書の中国語版と日本語版 |
 | `UPDATING.md`、`CONTRIBUTING.md`（日本語版 `ja/UPDATING.md`、`ja/CONTRIBUTING.ja.md`） | 資料を最新に保つ方法と、貢献のしかた |

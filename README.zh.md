@@ -50,7 +50,7 @@ millen-tunereel 是 [millen-reels](https://github.com/millennialdreamer/millen-r
 
 ## 在一条真片子上听听
 
-开放版权动画《Caminandes 2》里的七十秒，技能从三首可以转载的曲子里选了一首配上：[配乐后的结果](docs/demo/caminandes2_scored.mp4)、[片子自己的配乐，用来对照](docs/demo/caminandes2_original.mp4)，以及[这一次是怎么跑的](docs/demo/README.zh.md)：点了哪首、为什么，唯一停了音乐的那一处，自查打印了什么，这个演示没展示什么。
+开放版权动画《Caminandes 2》里的七十秒，技能从三首可以转载的曲子里选了一首配上：[配乐后的结果](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4)、[片子自己的配乐，用来对照](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4)，以及[这一次是怎么跑的](docs/demo/README.zh.md)：点了哪首、为什么，唯一停了音乐的那一处，自查打印了什么，这个演示没展示什么。
 
 ## 安装
 
@@ -156,7 +156,7 @@ Windows PowerShell 把第三行换成 `py -m venv .venv; .venv\Scripts\Activate.
 | `zh/references/` | 方法论、38 张声音世界卡、联想风险、质感词典、编排手法、按观众找认得的歌、编排单格式、每一步的完整清单 |
 | `tools/` | `bgm.py` 和它调用的工具：量片子、查一首歌的反应、量歌、铺片、自查。见 [`zh/tools/README.md`](zh/tools/README.md) |
 | `zh/templates/` | 空模板：口味档案、项目配置、用过清单、点歌单 |
-| `docs/demo/` | 在一条开放版权片子上真跑的一次：配乐后的结果、用来对照的原片、编排单、自查说了什么 |
+| `docs/demo/` | 在一条开放版权片子上真跑的一次：怎么跑的、编排单、自查说了什么；配乐后的结果和对照的原片链接到标签 `v0.13.2`，装技能时不拷视频 |
 | `AGENTS.md`、`.claude-plugin/` | 给 AI 助手看的安装和维护说明；让 Claude Code 把仓库当插件装的清单 |
 | `zh/`、`ja/` | 同一套文档的中文、日文版 |
 | `zh/更新办法.md`、`zh/CONTRIBUTING.zh.md` | 怎么更新笔记、怎么贡献 |

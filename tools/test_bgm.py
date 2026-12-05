@@ -68,6 +68,45 @@ class EntryPoint(unittest.TestCase):
             self.assertNotIn("Traceback", out + err, args)
             self.assertIn(expected, err, args)
 
+    def test_malformed_cue_sheets_give_one_line_not_a_traceback(self):
+        good_segment = {"film_start": 0, "film_end": 3}
+        base = {"film": "f.mp4", "song": "s.mp3", "out": "o.mp4", "segments": [good_segment]}
+        cases = {"array": ([], "JSON object"), "string": ("scored.mp4", "JSON object"), "number": (5, "JSON object"),
+                 "times": (dict(base, segments=[{"film_start": "zero", "film_end": 3}]), '"film_start" must be a number'),
+                 "bool_time": (dict(base, segments=[{"film_start": 0, "film_end": True}]), '"film_end" must be a number'),
+                 "song_start": (dict(base, segments=[{"film_start": 0, "film_end": 3, "song_start": [1]}]), '"song_start" must be a number'),
+                 "segments": (dict(base, segments={"film_start": 0}), '"segments" must be a list'),
+                 "segment": (dict(base, segments=[7]), "Segment 1 must be a JSON object"),
+                 "steps": (dict(base, segments=[dict(good_segment, steps=3)]), '"steps" must be a list'),
+                 "film": (dict(base, film=12), '"film" must be a file path'),
+                 "key_moment": (dict(base, key_moment="climax"), '"key_moment" must be a number'),
+                 "windows": (dict(base, dialogue_windows=[[1, "x"]]), '"dialogue_windows" must be a list of [start, end]')}
+        for label, (sheet, expected) in cases.items():
+            path = os.path.join(self.folder, label + ".json")
+            with open(path, "w", encoding="utf-8") as stream: json.dump(sheet, stream)
+            for command in ("lay", "check", "preview"):
+                code, out, err = run(command, path, cwd=self.folder)
+                self.assertEqual(code, 1, (label, command, out, err))
+                self.assertNotIn("Traceback", out + err, (label, command))
+                self.assertIn(expected, err, (label, command))
+        code, out, err = run("lay", os.path.join(self.folder, "times.json"), cwd=self.folder, lang="zh")
+        self.assertEqual(code, 1, err)
+        self.assertIn("片起", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_one_version_everywhere(self):
+        import re
+        root = os.path.dirname(HERE)
+        read = lambda *parts: open(os.path.join(root, *parts), encoding="utf-8").read()
+        sys.path.insert(0, HERE)
+        from config import VERSION
+        found = {"tools/config.py": VERSION,
+                 ".claude-plugin/plugin.json": json.loads(read(".claude-plugin", "plugin.json"))["version"],
+                 "CHANGELOG.md": re.search(r"^## v(\d[\w.]*)", read("CHANGELOG.md"), re.M).group(1)}
+        for name in ("SKILL.md", "zh/SKILL.zh.md", "ja/SKILL.ja.md"):
+            found[name] = re.search(r"^# .*v(\d+\.\d+\.\d+)", read(*name.split("/")), re.M).group(1)
+        self.assertEqual(len(set(found.values())), 1, found)
+
     def test_unknown_source_name_is_reported(self):
         env_backup = os.environ.get("BGM_SOURCES")
         os.environ["BGM_SOURCES"] = "wikipedia,youtub"

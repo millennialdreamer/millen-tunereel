@@ -50,7 +50,7 @@ All three can be installed from one marketplace: `/plugin marketplace add millen
 
 ## Hear it on a real film
 
-Seventy seconds of the open film *Caminandes 2*, scored by the skill from three tracks that may be redistributed: [the result](docs/demo/caminandes2_scored.mp4), [the film's own soundtrack for comparison](docs/demo/caminandes2_original.mp4), and [how the run went](docs/demo/README.md): which track it named and why, the one place it stopped the music, what the self-check printed, and what the demo does not show.
+Seventy seconds of the open film *Caminandes 2*, scored by the skill from three tracks that may be redistributed: [the result](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4), [the film's own soundtrack for comparison](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4), and [how the run went](docs/demo/README.md): which track it named and why, the one place it stopped the music, what the self-check printed, and what the demo does not show.
 
 ## Install
 
@@ -156,7 +156,7 @@ By default the tools read only Wikipedia (official API) and, for timed lyrics, L
 | `references/` | Method notes, 38 "sound world" cards, association risks, texture dictionary, arrangement techniques, finding songs an audience recognises, the cue sheet format, full checklists for each step |
 | `tools/` | `bgm.py` and the tools behind it: analyse the cut, look up reactions to a song, analyse a track, lay music under the film, self-check. See [`tools/README.md`](tools/README.md) |
 | `templates/` | Empty templates: taste profile, project config, used-songs list, track brief |
-| `docs/demo/` | A real run on an open film: the scored result, the original for comparison, the cue sheet, and what the self-check said |
+| `docs/demo/` | A real run on an open film: how it went, the cue sheet, and what the self-check said; the scored result and the original for comparison are linked from tag `v0.13.2`, so installs do not copy the video |
 | `AGENTS.md`, `.claude-plugin/` | Install and maintenance notes for agents; the manifests that let Claude Code install the repo as a plugin |
 | `zh/`, `ja/` | The same documents in Chinese and Japanese |
 | `UPDATING.md`, `CONTRIBUTING.md` | How to keep the notes current, and how to contribute |

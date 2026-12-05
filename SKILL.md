@@ -7,9 +7,23 @@ compatibility: "Needs Python 3.10+ with the packages in requirements.txt, and ff
 
 Language: this English `SKILL.md` is authoritative; `zh/SKILL.zh.md` and `ja/SKILL.ja.md` say the same. The interface language is `BGM_LANG` or `lang` in the config: `en` (default), `zh` or `ja`; without `--audience` the audience follows it. Chinese field names in a cue sheet (编排单) still work; older Chinese names and files are covered in `tools/README.md`.
 
-# Scoring skill (配乐) (v0.13)
+# Scoring skill (配乐) (v0.14.0)
 
 **Say this plainly first**: these rules grew out of a few dozen previews (试听片); most numbers were tested on only one or two samples, and the text marks them as “starting values” (起步值). AI cannot hear sound, so only a person can judge whether it works. See `CHANGELOG.md` for the update log.
+
+## The method (by hand or in any tool)
+
+These rules are the skill; the `bgm` tools only automate and measure them. They work just as well in any video editor with a track you have the right to use.
+
+1. **Read the film first.** Watch it or read the script before thinking of music: what kind of film it is (drama, voiceover, no dialogue) and what it wants the viewer to feel. The whole film first, then the one or two places that may need something.
+2. **Name one existing track for this film**, not a menu to choose from and not a fixed library: the one whose atmosphere, style, core and rhythm all fit (the four layers). Never generate music. One track in another direction is kept only as a fallback if the first is rejected.
+3. **Speech stays on top.** Under dialogue or voiceover the music stays low and steady (starting values: each line at least 15 dB above the music in drama, voiceover about 13 dB above on average), one fixed level per section, not pumping up and down with each line.
+4. **Let it stop and breathe where the film does.** Enter on the film's own change; leave at the song's own end or a phrase end. Pause, skip a section or change songs only when the film gives a reason (a “shh”, a scene change, a part of the song that does not fit).
+5. **One timed climax at most.** Line up one moment with the film's peak, or none. Never choose a track because it hits a certain second or matches the beat.
+6. **Listen from start to finish before publishing.** Meters catch hard faults, not fit: a person listens to the whole film and approves it.
+7. **Rights first.** Use only audio you have the right to use, and write down how. A song cleared only inside a platform is added there at upload, not mixed into the film.
+
+The toolkit below automates the reading, laying, levels and self-check, and checks the numbers; the judgement in rules 1, 2 and 6 stays with the agent and a listener.
 
 **Commands** are written `bgm <command>`. `bgm` is short for `<skill>/.venv/bin/python <skill>/tools/bgm.py`, where `<skill>` is the folder this file is in (on Windows the Python is `<skill>\.venv\Scripts\python`; with no `.venv`, use `python3 <skill>/tools/bgm.py`). It is not a program on `PATH`: type the full form. It works from any folder; see “Small tools”.
 
@@ -111,6 +125,14 @@ Each step has its full checklist in `references/08_step_details.md` under the sa
 
 ## Small tools
 Run the tools with the skill's own Python, as `bgm <command>` (defined at the top): `<skill>/.venv/bin/python <skill>/tools/bgm.py <command>` when the skill folder has a `.venv` (the install in `tools/README.md` makes one; on Windows `<skill>\.venv\Scripts\python`), otherwise `python3 <skill>/tools/bgm.py <command>`. If a package is missing, install it into that `.venv`, never into the system Python. Run it from anywhere, the user's project folder included. Relative paths in a cue sheet are read from the cue sheet's own folder, so keep the cue sheet next to the film and write `"film": "cut.mp4"`. Commands: `analyze-video`, `reactions`, `fetch`, `lyrics`, `analyze-track`, `find-repeats`, `beat-match`, `lay`, `check`, `preview`, `demo` (offline install check), `config`. Installation, parameters and settings: `tools/README.md`; what each tool cannot measure: `references/08_step_details.md`.
+
+## Make it yours
+
+- **Your own tracks**: `song` (and a segment's `song`) is any audio file you have the right to use; there is no built-in library. Online lookups use only Wikipedia by default; other sources (`sources`, `BGM_SOURCES`) and downloading (`allow_download`) are turned on only when the user decides to (hard rule 9). All settings: `tools/README.md`, “Config”.
+- **Levels**: every starting value is a cue sheet field (`dialogue_above_music_min_db`, `music_floor_db`, `output_loudness_lufs`, `vocal_space_cut_db` and the rest, listed in `references/07_cue_sheet_format.md`). For a series, write them once in a project config in `local/` (`templates/project_config.md`).
+- **Your rules and taste**: a taste profile in `local/` (`templates/taste_profile.md`) overrides the starting values in this file; the used-songs list (`templates/used_songs.md`) keeps a series from repeating itself. Git ignores `local/`.
+- **Your own sound worlds and no-go songs**: add a card to `references/02_sound_worlds.md` or an entry to `references/03_association_risks.md` in the same shape as the others, or name the series' fixed sound world in the project config.
+- **Language and folders**: `lang` (`BGM_LANG`) for the interface; `audio_cache` and `reaction_cache` for where files go; `BGM_DIRECTOR_CONFIG` for a config file elsewhere.
 
 ## Using it with millen-vfreel and millen-plotreel
 

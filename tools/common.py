@@ -5,6 +5,7 @@ sound detection uses panns-inference and torch. Reading media and measuring
 loudness also require ffmpeg and ffprobe on PATH.
 """
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -62,11 +63,90 @@ def find_existing(base, kind, index=None):
     return old_path if os.path.exists(old_path) else new_path
 
 
+_SHEET_PATHS = ("film", "song", "subtitles", "out", "film_analysis")
+_SHEET_NUMBERS = ("speed", "seam_s", "song_change_seam_s", "original_audio_gain_db", "output_loudness_lufs", "music_floor_db",
+                  "dialogue_above_music_min_db", "voiceover_above_music_max_db", "vocal_space_cut_db", "music_below_ambient_db",
+                  "music_loudness_without_dialogue_db", "starting_ducking_db", "film_start_fade_s", "film_end_fade_s",
+                  "pre_pause_fade_s", "resume_fade_in_s", "key_moment", "fullness_limit", "beat_match_early_s", "beat_match_late_s")
+_SEGMENT_NUMBERS = ("film_start", "film_end", "song_start", "speed", "fade_in_s", "fade_out_s", "gain_db", "seam_s")
+_STEP_NUMBERS = ("at_s", "ramp_s", "drop_db")
+
+
+def _json_kind(value):
+    """The JSON name of a value's type, for messages."""
+    if value is None: return "null"
+    if isinstance(value, bool): return "true/false"
+    if isinstance(value, (int, float)): return "number"
+    if isinstance(value, str): return "string"
+    if isinstance(value, list): return "array"
+    return "object" if isinstance(value, dict) else type(value).__name__
+
+
+def _as_number(value):
+    """A finite float, or None when the value is not one. "12.5" (a number in quotes) is accepted."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)): return None
+    try: number = float(value)
+    except ValueError: return None
+    return number if np.isfinite(number) else None
+
+
+def validate_cue_sheet(sheet, path):
+    """Check the shape of a cue sheet before any tool uses it: an object at the top, file paths as
+    text, "segments" as a list of objects, numbers where numbers belong. A wrong shape stops with one
+    line saying where (exit code 1), not a traceback. Numbers written in quotes become numbers."""
+    def name(field):                                   # the field as the user may have written it
+        return i18n.catalog()["keys"].get(field, field) if i18n.lang() == "zh" else field
+
+    def shown(value):
+        return json.dumps(value, ensure_ascii=False)[:60]
+
+    def text_path(holder, field, label):
+        value = holder.get(field)
+        if field in holder and value is not None and not (isinstance(value, str) and value.strip()):
+            raise SystemExit(t("common.cue_sheet_path_not_text", field=label, value=shown(value)))
+
+    def numbers(holder, fields, segment=None):
+        for field in fields:
+            if holder.get(field) is None: continue
+            number = _as_number(holder[field])
+            if number is None and segment is None:
+                raise SystemExit(t("common.cue_sheet_not_number", field=name(field), value=shown(holder[field])))
+            if number is None:
+                raise SystemExit(t("common.cue_sheet_segment_not_number", segment=segment, field=name(field), value=shown(holder[field])))
+            if isinstance(holder[field], str): holder[field] = number
+
+    if not isinstance(sheet, dict):
+        raise SystemExit(t("common.cue_sheet_not_object", path=path, kind=_json_kind(sheet)))
+    for field in _SHEET_PATHS: text_path(sheet, field, name(field))
+    numbers(sheet, _SHEET_NUMBERS)
+    windows = sheet.get("dialogue_windows")
+    if windows is not None:
+        if not isinstance(windows, list): windows = [windows]
+        for i, window in enumerate(windows, 1):
+            pair = [_as_number(x) for x in window] if isinstance(window, (list, tuple)) and len(window) == 2 else [None]
+            if None in pair: raise SystemExit(t("common.cue_sheet_bad_window", field=name("dialogue_windows"), index=i, value=shown(window)))
+            windows[i - 1] = pair
+    segments = sheet.get("segments")
+    if segments is not None and not isinstance(segments, list):
+        raise SystemExit(t("common.cue_sheet_segments_not_list", field=name("segments"), kind=_json_kind(segments)))
+    for i, segment in enumerate(segments or [], 1):
+        if not isinstance(segment, dict):
+            raise SystemExit(t("common.cue_sheet_segment_not_object", segment=i, kind=_json_kind(segment)))
+        text_path(segment, "song", f"{name('segments')}[{i}].{name('song')}")
+        numbers(segment, _SEGMENT_NUMBERS, i)
+        steps = segment.get("steps")
+        if steps is None: continue
+        if not isinstance(steps, list) or not all(isinstance(step, dict) for step in steps):
+            raise SystemExit(t("common.cue_sheet_steps_not_list", segment=i, field=name("steps")))
+        for step in steps: numbers(step, _STEP_NUMBERS, i)
+    return sheet
+
+
 def load_cue_sheet(path):
     """Read a cue sheet. Relative paths in it are read from the cue sheet's own folder, so the
     tools can be run from anywhere (the skill folder included). A file found only relative to the
-    current folder is still used, as before v0.14; "out" then stays relative to the current folder too."""
-    sheet = i18n.load_path(path)
+    current folder is still used, as before v0.13.1; "out" then stays relative to the current folder too."""
+    sheet = validate_cue_sheet(i18n.load_path(path), path)
     base = os.path.dirname(os.path.abspath(os.path.expanduser(path)))
     from_cwd = False
 

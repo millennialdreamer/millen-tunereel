@@ -143,7 +143,7 @@ class CommonTests(unittest.TestCase):
             self.assertEqual(real(loaded["song"]), real(Path(project, "tracks", "a.mp3")))
             self.assertEqual(real(loaded["out"]), real(Path(project, "scored.mp4")))
             self.assertTrue(os.path.isabs(loaded["segments"][0]["song"]), "a URL must become a local path, never a network address")
-            # Before v0.14 relative paths were read from the current folder: a sheet written that way still works.
+            # Before v0.13.1 relative paths were read from the current folder: a sheet written that way still works.
             other = Path(elsewhere, "sheets"); other.mkdir()
             old = other / "old.json"
             old.write_text(json.dumps({"film": "film.mp4", "out": "scored.mp4"}), encoding="utf-8")
@@ -154,6 +154,22 @@ class CommonTests(unittest.TestCase):
                 os.chdir(here)
             self.assertEqual(real(loaded["film"]), real(Path(project, "film.mp4")))
             self.assertEqual(real(loaded["out"]), real(Path(project, "scored.mp4")))
+
+    def test_cue_sheet_shape_is_checked_and_quoted_numbers_become_numbers(self):
+        sheet = {"film": "f.mp4", "segments": [{"film_start": "0", "film_end": 3, "song_start": "1.5",
+                                                 "steps": [{"at_s": "2", "ramp_s": 1}]}], "dialogue_windows": [["1", 2]]}
+        checked = self.common.validate_cue_sheet(sheet, "cue_sheet.json")
+        self.assertEqual(checked["segments"][0]["film_start"], 0.0)
+        self.assertEqual(checked["segments"][0]["song_start"], 1.5)
+        self.assertEqual(checked["segments"][0]["steps"][0]["at_s"], 2.0)
+        self.assertEqual(checked["dialogue_windows"], [[1.0, 2.0]])
+        self.assertEqual(self.common.validate_cue_sheet({"output_loudness_lufs": None}, "x")["output_loudness_lufs"], None)
+        for broken in ([], "x", {"segments": "all"}, {"segments": [None]}, {"film": ["a"]},
+                       {"segments": [{"film_start": "nan", "film_end": 2}]}, {"music_floor_db": {}}, {"dialogue_windows": [[1]]}):
+            with self.assertRaises(SystemExit, msg=broken) as caught:
+                self.common.validate_cue_sheet(broken, "cue_sheet.json")
+            self.assertIsInstance(caught.exception.code, str, broken)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1804,6 +1804,46 @@
 "en": ".",
 "ja": "。"
 },
+"common.cue_sheet_not_object": {
+"zh": "编排单 {path} 的最外层要是一个 JSON 对象（{{\"片\": …, \"段\": […]}}），现在是 {kind}。写法见 zh/references/07_编排单格式.md。",
+"en": "The cue sheet {path} must be a JSON object at the top level ({{\"film\": …, \"segments\": […]}}), not {kind}. See references/07_cue_sheet_format.md.",
+"ja": "キューシート {path} の最上位は JSON オブジェクト（{{\"film\": …, \"segments\": […]}}）でなければなりません。今は {kind} です。ja/references/07_cue_sheet_format.md を参照してください。"
+},
+"common.cue_sheet_path_not_text": {
+"zh": "编排单的\"{field}\"要写成引号里的文件路径，现在是 {value}。",
+"en": "In the cue sheet, \"{field}\" must be a file path in quotes, not {value}.",
+"ja": "キューシートの \"{field}\" は引用符で囲んだファイルパスでなければなりません。今は {value} です。"
+},
+"common.cue_sheet_not_number": {
+"zh": "编排单的\"{field}\"要是数字（秒、dB），现在是 {value}。",
+"en": "In the cue sheet, \"{field}\" must be a number (seconds or dB), not {value}.",
+"ja": "キューシートの \"{field}\" は数値（秒または dB）でなければなりません。今は {value} です。"
+},
+"common.cue_sheet_segment_not_number": {
+"zh": "第 {segment} 段的\"{field}\"要是数字（秒、dB），现在是 {value}。",
+"en": "Segment {segment}: \"{field}\" must be a number (seconds or dB), not {value}.",
+"ja": "セグメント {segment} の \"{field}\" は数値（秒または dB）でなければなりません。今は {value} です。"
+},
+"common.cue_sheet_segments_not_list": {
+"zh": "编排单的\"{field}\"要是一串段（[{{…}}, {{…}}]），现在是 {kind}。写法见 zh/references/07_编排单格式.md。",
+"en": "In the cue sheet, \"{field}\" must be a list of segments ([{{…}}, {{…}}]), not {kind}. See references/07_cue_sheet_format.md.",
+"ja": "キューシートの \"{field}\" はセグメントのリスト（[{{…}}, {{…}}]）でなければなりません。今は {kind} です。ja/references/07_cue_sheet_format.md を参照してください。"
+},
+"common.cue_sheet_segment_not_object": {
+"zh": "第 {segment} 段要是一个 JSON 对象（{{\"片起\": 0, \"片止\": 30}}），现在是 {kind}。",
+"en": "Segment {segment} must be a JSON object ({{\"film_start\": 0, \"film_end\": 30}}), not {kind}.",
+"ja": "セグメント {segment} は JSON オブジェクト（{{\"film_start\": 0, \"film_end\": 30}}）でなければなりません。今は {kind} です。"
+},
+"common.cue_sheet_steps_not_list": {
+"zh": "第 {segment} 段的\"{field}\"要是一串对象（[{{\"片秒\": 47.3, \"用时\": 2.5}}]）。",
+"en": "Segment {segment}: \"{field}\" must be a list of objects ([{{\"at_s\": 47.3, \"ramp_s\": 2.5}}]).",
+"ja": "セグメント {segment} の \"{field}\" はオブジェクトのリスト（[{{\"at_s\": 47.3, \"ramp_s\": 2.5}}]）でなければなりません。"
+},
+"common.cue_sheet_bad_window": {
+"zh": "编排单的\"{field}\"要是一串 [起, 止]（秒）；第 {index} 个是 {value}。",
+"en": "In the cue sheet, \"{field}\" must be a list of [start, end] pairs in seconds; item {index} is {value}.",
+"ja": "キューシートの \"{field}\" は [開始, 終了]（秒）のリストでなければなりません。{index} 番目は {value} です。"
+},
 "common.audio_unreadable": {
 "zh": "读不了声音：{path}\n{error}",
 "en": "Cannot read audio: {path}\n{error}",

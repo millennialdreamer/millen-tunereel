@@ -6,8 +6,8 @@
 
 | ファイル | 内容 |
 |---|---|
-| [`caminandes2_scored.mp4`](caminandes2_scored.mp4) | スキルの結果：作品本来のサウンドトラックをミュートし、既存の1曲をその下に敷いたもの |
-| [`caminandes2_original.mp4`](caminandes2_original.mp4) | 同じ70秒に、作品本来の音楽と音が付いたもの。比較用 |
+| [`caminandes2_scored.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_scored.mp4) | スキルの結果：作品本来のサウンドトラックをミュートし、既存の1曲をその下に敷いたもの |
+| [`caminandes2_original.mp4`](https://github.com/millennialdreamer/millen-tunereel/blob/v0.13.2/docs/demo/caminandes2_original.mp4) | 同じ70秒に、作品本来の音楽と音が付いたもの。比較用 |
 | [`cue_sheet.json`](cue_sheet.json) | エージェントが書いたキューシート。`python tools/bgm.py preview cue_sheet.json` で、音楽を付けたファイルが作られます |
 
 **最初にお読みください。** この作品にはもともとヤン・モルゲンシュテルン（Jan Morgenstern）がこの作品のために書いた音楽があり、賞も受けています。このデモはそれを上回るとは主張しません。示すのは、映像を渡され、すでに存在する音楽から探さなければならないときにスキルが何をするか、つまり、どの曲を名指しし、なぜ選び、それをどう使い、何を判断できないと認めるかです。結果がよいかどうかは聴く人が決めることで、ツールは音を聴けません。
@@ -71,9 +71,9 @@
 
 ## 自分で実行する
 
-音楽と作品全体はこのリポジトリに入っていません。「Sneaky Snitch」は incompetech.com から、作品は Internet Archive（アイテム `Caminandes2GranDillama`）から入手してください。
+音楽と作品全体はこのリポジトリに入っていません。上の2本のクリップも現在のツリーにはなく、タグ `v0.13.2` に残しています。skill をインストールしたときに 10 MB の動画がコピーされないようにするためです。「Sneaky Snitch」は incompetech.com から、作品は Internet Archive（アイテム `Caminandes2GranDillama`）から入手してください。
 
-キューシート内のパスは、コマンドを実行するフォルダーからの相対パスとして読まれます。そのため、自分の作業フォルダーで作業してください：
+キューシート内の相対パスは、コマンドをどこで実行しても、キューシート自身のフォルダーから読まれます。そのため、映像と曲をキューシートの隣に置いてください：
 
 1. 作業フォルダーを作り、[`cue_sheet.json`](cue_sheet.json) をそこにコピーします。
 2. 作品の 0:55–2:05 を切り出し、そこに `film.mp4` として保存します。
